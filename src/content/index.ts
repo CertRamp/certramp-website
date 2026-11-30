@@ -85,6 +85,22 @@ import { ab730Guide } from "./guides/ab-730";
 import { ab730Questions } from "./practice-questions/ab-730";
 import { iso27001LeadImplementerGuide } from "./guides/iso-27001-lead-implementer";
 import { iso27001LeadImplementerQuestions } from "./practice-questions/iso-27001-lead-implementer";
+import { comptiaSecurityPlus801Guide } from "./guides/comptia-security-plus-sy0-801";
+import { comptiaSecurityPlus801Questions } from "./practice-questions/comptia-security-plus-sy0-801";
+import { criscGuide } from "./guides/crisc";
+import { criscQuestions } from "./practice-questions/crisc";
+import { awsDvaC03Guide } from "./guides/aws-dva-c03";
+import { awsDvaC03Questions } from "./practice-questions/aws-dva-c03";
+import { awsSoaC03Guide } from "./guides/aws-soa-c03";
+import { awsSoaC03Questions } from "./practice-questions/aws-soa-c03";
+import { awsDopC02Guide } from "./guides/aws-dop-c02";
+import { awsDopC02Questions } from "./practice-questions/aws-dop-c02";
+import { awsScsC03Guide } from "./guides/aws-scs-c03";
+import { awsScsC03Questions } from "./practice-questions/aws-scs-c03";
+import { gcpCloudArchitectGuide } from "./guides/google-cloud-professional-cloud-architect";
+import { gcpCloudArchitectQuestions } from "./practice-questions/google-cloud-professional-cloud-architect";
+import { ckadGuide } from "./guides/ckad";
+import { ckadQuestions } from "./practice-questions/ckad";
 import { capmGuide } from "./guides/capm";
 import { capmQuestions } from "./practice-questions/capm";
 import { istqbCtalTaGuide } from "./guides/istqb-ctal-ta";
@@ -227,6 +243,14 @@ export const guides: ExamGuide[] = [
   ab900Guide,
   ab730Guide,
   iso27001LeadImplementerGuide,
+  comptiaSecurityPlus801Guide,
+  criscGuide,
+  awsDvaC03Guide,
+  awsSoaC03Guide,
+  awsDopC02Guide,
+  awsScsC03Guide,
+  gcpCloudArchitectGuide,
+  ckadGuide,
 ];
 
 export const questionSets: PracticeQuestionSet[] = [
@@ -302,4 +326,12 @@ export const questionSets: PracticeQuestionSet[] = [
   ab900Questions,
   ab730Questions,
   iso27001LeadImplementerQuestions,
+  comptiaSecurityPlus801Questions,
+  criscQuestions,
+  awsDvaC03Questions,
+  awsSoaC03Questions,
+  awsDopC02Questions,
+  awsScsC03Questions,
+  gcpCloudArchitectQuestions,
+  ckadQuestions,
 ];
