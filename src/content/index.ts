@@ -61,6 +61,18 @@ import { cismGuide } from "./guides/cism";
 import { cismQuestions } from "./practice-questions/cism";
 import { isc2CcGuide } from "./guides/isc2-cc";
 import { isc2CcQuestions } from "./practice-questions/isc2-cc";
+import { awsClfC02Guide } from "./guides/aws-clf-c02";
+import { awsClfC02Questions } from "./practice-questions/aws-clf-c02";
+import { awsAifC01Guide } from "./guides/aws-aif-c01";
+import { awsAifC01Questions } from "./practice-questions/aws-aif-c01";
+import { istqbCtfl4Guide } from "./guides/istqb-ctfl-4";
+import { istqbCtfl4Questions } from "./practice-questions/istqb-ctfl-4";
+import { istqbCtAiGuide } from "./guides/istqb-ct-ai";
+import { istqbCtAiQuestions } from "./practice-questions/istqb-ct-ai";
+import { isaqbCpsaFGuide } from "./guides/isaqb-cpsa-f";
+import { isaqbCpsaFQuestions } from "./practice-questions/isaqb-cpsa-f";
+import { prince27FoundationGuide } from "./guides/prince2-7-foundation";
+import { prince27FoundationQuestions } from "./practice-questions/prince2-7-foundation";
 import { capmGuide } from "./guides/capm";
 import { capmQuestions } from "./practice-questions/capm";
 import { istqbCtalTaGuide } from "./guides/istqb-ctal-ta";
@@ -191,6 +203,12 @@ export const guides: ExamGuide[] = [
   sc100Guide,
   cismGuide,
   isc2CcGuide,
+  awsClfC02Guide,
+  awsAifC01Guide,
+  istqbCtfl4Guide,
+  istqbCtAiGuide,
+  isaqbCpsaFGuide,
+  prince27FoundationGuide,
 ];
 
 export const questionSets: PracticeQuestionSet[] = [
@@ -254,4 +272,10 @@ export const questionSets: PracticeQuestionSet[] = [
   sc100Questions,
   cismQuestions,
   isc2CcQuestions,
+  awsClfC02Questions,
+  awsAifC01Questions,
+  istqbCtfl4Questions,
+  istqbCtAiQuestions,
+  isaqbCpsaFQuestions,
+  prince27FoundationQuestions,
 ];
