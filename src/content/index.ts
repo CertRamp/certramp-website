@@ -33,6 +33,12 @@ import { cisaGuide } from "./guides/cisa";
 import { cisaQuestions } from "./practice-questions/cisa";
 import { awsSapC03Guide } from "./guides/aws-sap-c03";
 import { awsSapC03Questions } from "./practice-questions/aws-sap-c03";
+import { togafOgea101Guide } from "./guides/togaf-10-foundation-ogea-101";
+import { togafOgea101Questions } from "./practice-questions/togaf-10-foundation-ogea-101";
+import { comptiaCysaPlusCs0004Guide } from "./guides/comptia-cysa-plus-cs0-004";
+import { comptiaCysaPlusCs0004Questions } from "./practice-questions/comptia-cysa-plus-cs0-004";
+import { awsAipC01Guide } from "./guides/aws-aip-c01";
+import { awsAipC01Questions } from "./practice-questions/aws-aip-c01";
 import { capmGuide } from "./guides/capm";
 import { capmQuestions } from "./practice-questions/capm";
 import { istqbCtalTaGuide } from "./guides/istqb-ctal-ta";
@@ -149,6 +155,9 @@ export const guides: ExamGuide[] = [
   isc2CisspGuide,
   cisaGuide,
   awsSapC03Guide,
+  togafOgea101Guide,
+  comptiaCysaPlusCs0004Guide,
+  awsAipC01Guide,
 ];
 
 export const questionSets: PracticeQuestionSet[] = [
@@ -198,4 +207,7 @@ export const questionSets: PracticeQuestionSet[] = [
   isc2CisspQuestions,
   cisaQuestions,
   awsSapC03Questions,
+  togafOgea101Questions,
+  comptiaCysaPlusCs0004Questions,
+  awsAipC01Questions,
 ];
