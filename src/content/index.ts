@@ -101,6 +101,18 @@ import { gcpCloudArchitectGuide } from "./guides/google-cloud-professional-cloud
 import { gcpCloudArchitectQuestions } from "./practice-questions/google-cloud-professional-cloud-architect";
 import { ckadGuide } from "./guides/ckad";
 import { ckadQuestions } from "./practice-questions/ckad";
+import { terraformAssociate004Guide } from "./guides/terraform-associate-004";
+import { terraformAssociate004Questions } from "./practice-questions/terraform-associate-004";
+import { pmiAcpGuide } from "./guides/pmi-acp";
+import { pmiAcpQuestions } from "./practice-questions/pmi-acp";
+import { pmiRmpGuide } from "./guides/pmi-rmp";
+import { pmiRmpQuestions } from "./practice-questions/pmi-rmp";
+import { dp300Guide } from "./guides/dp-300";
+import { dp300Questions } from "./practice-questions/dp-300";
+import { az700Guide } from "./guides/az-700";
+import { az700Questions } from "./practice-questions/az-700";
+import { servicenowCsaGuide } from "./guides/servicenow-csa";
+import { servicenowCsaQuestions } from "./practice-questions/servicenow-csa";
 import { capmGuide } from "./guides/capm";
 import { capmQuestions } from "./practice-questions/capm";
 import { istqbCtalTaGuide } from "./guides/istqb-ctal-ta";
@@ -251,6 +263,12 @@ export const guides: ExamGuide[] = [
   awsScsC03Guide,
   gcpCloudArchitectGuide,
   ckadGuide,
+  terraformAssociate004Guide,
+  pmiAcpGuide,
+  pmiRmpGuide,
+  dp300Guide,
+  az700Guide,
+  servicenowCsaGuide,
 ];
 
 export const questionSets: PracticeQuestionSet[] = [
@@ -334,4 +352,10 @@ export const questionSets: PracticeQuestionSet[] = [
   awsScsC03Questions,
   gcpCloudArchitectQuestions,
   ckadQuestions,
+  terraformAssociate004Questions,
+  pmiAcpQuestions,
+  pmiRmpQuestions,
+  dp300Questions,
+  az700Questions,
+  servicenowCsaQuestions,
 ];
