@@ -27,6 +27,12 @@ import { sc900Guide } from "./guides/sc-900";
 import { sc900Questions } from "./practice-questions/sc-900";
 import { sc500Guide } from "./guides/sc-500";
 import { sc500Questions } from "./practice-questions/sc-500";
+import { isc2CisspGuide } from "./guides/isc2-cissp";
+import { isc2CisspQuestions } from "./practice-questions/isc2-cissp";
+import { cisaGuide } from "./guides/cisa";
+import { cisaQuestions } from "./practice-questions/cisa";
+import { awsSapC03Guide } from "./guides/aws-sap-c03";
+import { awsSapC03Questions } from "./practice-questions/aws-sap-c03";
 import { capmGuide } from "./guides/capm";
 import { capmQuestions } from "./practice-questions/capm";
 import { istqbCtalTaGuide } from "./guides/istqb-ctal-ta";
@@ -140,6 +146,9 @@ export const guides: ExamGuide[] = [
   comptiaSecaiPlusCy0001Guide,
   isoIec42001FoundationGuide,
   databricksGenerativeAiEngineerAssociateGuide,
+  isc2CisspGuide,
+  cisaGuide,
+  awsSapC03Guide,
 ];
 
 export const questionSets: PracticeQuestionSet[] = [
@@ -186,4 +195,7 @@ export const questionSets: PracticeQuestionSet[] = [
   comptiaSecaiPlusCy0001Questions,
   isoIec42001FoundationQuestions,
   databricksGenerativeAiEngineerAssociateQuestions,
+  isc2CisspQuestions,
+  cisaQuestions,
+  awsSapC03Questions,
 ];
