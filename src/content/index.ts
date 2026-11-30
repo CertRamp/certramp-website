@@ -49,6 +49,18 @@ import { cobit7FoundationGuide } from "./guides/cobit-7-foundation";
 import { cobit7FoundationQuestions } from "./practice-questions/cobit-7-foundation";
 import { salesforceAi201Guide } from "./guides/salesforce-ai-201";
 import { salesforceAi201Questions } from "./practice-questions/salesforce-ai-201";
+import { awsSaaC03Guide } from "./guides/aws-saa-c03";
+import { awsSaaC03Questions } from "./practice-questions/aws-saa-c03";
+import { pmpGuide } from "./guides/pmp";
+import { pmpQuestions } from "./practice-questions/pmp";
+import { az305Guide } from "./guides/az-305";
+import { az305Questions } from "./practice-questions/az-305";
+import { sc100Guide } from "./guides/sc-100";
+import { sc100Questions } from "./practice-questions/sc-100";
+import { cismGuide } from "./guides/cism";
+import { cismQuestions } from "./practice-questions/cism";
+import { isc2CcGuide } from "./guides/isc2-cc";
+import { isc2CcQuestions } from "./practice-questions/isc2-cc";
 import { capmGuide } from "./guides/capm";
 import { capmQuestions } from "./practice-questions/capm";
 import { istqbCtalTaGuide } from "./guides/istqb-ctal-ta";
@@ -173,6 +185,12 @@ export const guides: ExamGuide[] = [
   dp700Guide,
   cobit7FoundationGuide,
   salesforceAi201Guide,
+  awsSaaC03Guide,
+  pmpGuide,
+  az305Guide,
+  sc100Guide,
+  cismGuide,
+  isc2CcGuide,
 ];
 
 export const questionSets: PracticeQuestionSet[] = [
@@ -230,4 +248,10 @@ export const questionSets: PracticeQuestionSet[] = [
   dp700Questions,
   cobit7FoundationQuestions,
   salesforceAi201Questions,
+  awsSaaC03Questions,
+  pmpQuestions,
+  az305Questions,
+  sc100Questions,
+  cismQuestions,
+  isc2CcQuestions,
 ];
