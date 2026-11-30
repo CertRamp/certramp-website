@@ -39,6 +39,16 @@ import { comptiaCysaPlusCs0004Guide } from "./guides/comptia-cysa-plus-cs0-004";
 import { comptiaCysaPlusCs0004Questions } from "./practice-questions/comptia-cysa-plus-cs0-004";
 import { awsAipC01Guide } from "./guides/aws-aip-c01";
 import { awsAipC01Questions } from "./practice-questions/aws-aip-c01";
+import { ab650Guide } from "./guides/ab-650";
+import { ab650Questions } from "./practice-questions/ab-650";
+import { sc401Guide } from "./guides/sc-401";
+import { sc401Questions } from "./practice-questions/sc-401";
+import { dp700Guide } from "./guides/dp-700";
+import { dp700Questions } from "./practice-questions/dp-700";
+import { cobit7FoundationGuide } from "./guides/cobit-7-foundation";
+import { cobit7FoundationQuestions } from "./practice-questions/cobit-7-foundation";
+import { salesforceAi201Guide } from "./guides/salesforce-ai-201";
+import { salesforceAi201Questions } from "./practice-questions/salesforce-ai-201";
 import { capmGuide } from "./guides/capm";
 import { capmQuestions } from "./practice-questions/capm";
 import { istqbCtalTaGuide } from "./guides/istqb-ctal-ta";
@@ -158,6 +168,11 @@ export const guides: ExamGuide[] = [
   togafOgea101Guide,
   comptiaCysaPlusCs0004Guide,
   awsAipC01Guide,
+  ab650Guide,
+  sc401Guide,
+  dp700Guide,
+  cobit7FoundationGuide,
+  salesforceAi201Guide,
 ];
 
 export const questionSets: PracticeQuestionSet[] = [
@@ -210,4 +225,9 @@ export const questionSets: PracticeQuestionSet[] = [
   togafOgea101Questions,
   comptiaCysaPlusCs0004Questions,
   awsAipC01Questions,
+  ab650Questions,
+  sc401Questions,
+  dp700Questions,
+  cobit7FoundationQuestions,
+  salesforceAi201Questions,
 ];
