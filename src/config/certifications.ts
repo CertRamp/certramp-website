@@ -321,7 +321,7 @@ export const certificationDetails: Record<string, CertificationDetails> = {
     // Verified 2026-11-25 against the PeopleCert Foundation Bridge (Version 5) exam page: 20 questions, multiple choice, 30 minutes,
     // closed book, 65% to pass, covers only the Version 5 updates, 9 exam languages (listed), prerequisite any version 4 certification
     // except two specialist modules, renewal every 3 years. Domains are the five syllabus topics on that page; no weights are published.
-    // The withdrawal date shown in examOverview is not on that page as of this check. Site naming stays neutral.
+    // The product page shows no withdrawal date; the 31 Dec 2027 retirement in examOverview comes from the PeopleCert certification FAQ (see exam-changes, verified 2026-11-09). Site naming stays neutral.
     exam: {
       officialName: "IT Service Management Foundation Bridge (Version 5)",
       examVersion: "Version 5",
@@ -4352,7 +4352,26 @@ export const certificationDetails: Record<string, CertificationDetails> = {
     description:
       "240 practice questions in six practice tests for the PECB ISO 9001:2026 Transition exam, covering the changes from ISO 9001:2015 to the 2026 edition of the quality management system standard and how to carry them into an existing QMS. Find your gaps before the real exam, with an explanation for every answer option.",
     fullName: "PECB ISO 9001:2026 Transition",
-    // Added 2026-11-25 for a newly published Udemy course. Course facts only (question count from Udemy); exam facts not yet verified, so no exam record.
+    // Added 2026-11-25 for a newly published Udemy course (question count from Udemy).
+    // Exam facts added 2026-11-30. Course length and credential: PECB ISO 9001:2026 Transition page and brochure. Closed-book multiple choice: PECB help centre
+    // ("Usually, Foundation and Transition exams are of this type"). Standard publication and transition deadline: DNV (citing the accreditation community).
+    // Question count, duration and pass mark are not published on a PECB page we could reach, so omitted.
+    exam: {
+      officialName: "PECB Certified ISO 9001:2026 Transition",
+      examVersion: "ISO 9001:2026 (published 16 September 2026; ISO 9001:2015 certificates expire after 30 September 2029)",
+      format: "Multiple choice, closed book",
+      delivery: "PECB exam after the two-day ISO 9001:2026 Transition training course",
+      prerequisites: "Completion of the ISO 9001:2026 Transition training course. Aimed at professionals who hold or maintain ISO 9001 credentials or audit and run an ISO 9001 QMS.",
+      status: "current",
+      officialCertificationUrl: "https://pecb.com/en/education-and-certification-for-individuals/iso-9001/iso-9001-transition",
+      sources: [
+        { label: "PECB: ISO 9001:2026 Transition", url: "https://pecb.com/en/education-and-certification-for-individuals/iso-9001/iso-9001-transition" },
+        { label: "PECB: ISO 9001:2026 Transition brochure", url: "https://pecb.com/pdf/brochures/iso-9001-transition-4p-en.pdf" },
+        { label: "PECB: exam types (open-book and closed-book)", url: "https://help.pecb.com/index.php/faq/examination" },
+        { label: "DNV: ISO 9001:2026 revision and transition timeline", url: "https://www.dnv.com/assurance/Management-Systems/new-iso/transition/iso-9001-revision/" },
+      ],
+      lastVerified: "2026-11-30",
+    },
     seo: {
       title: "ISO 9001:2026 Transition Mock Exams (PECB)",
       description: "240 practice questions in six timed tests for the PECB ISO 9001:2026 Transition exam, with an explanation for every answer option.",
@@ -4403,7 +4422,25 @@ export const certificationDetails: Record<string, CertificationDetails> = {
     description:
       "480 practice questions in six practice tests for ISO 14001 lead auditor exams, updated for the 2026 edition of the standard, covering environmental management system requirements and how to plan, conduct and report an EMS audit. Find your gaps before the real exam, with an explanation for every answer option.",
     fullName: "ISO 14001 Lead Auditor",
-    // Added 2026-11-25 for a newly published Udemy course. Course facts only (question count from Udemy); exam facts not yet verified, so no exam record.
+    // Added 2026-11-25 for a newly published Udemy course (question count from Udemy).
+    // Exam facts added 2026-11-30 for the PECB exam, one common provider for this course type; other certification bodies use different exams.
+    // Only facts PECB publishes for all Lead exams are included (3 hours; multiple-choice Lead exams are open book). Question count, pass mark and domains are in the
+    // PECB candidate handbook PDF (not downloaded), so omitted.
+    exam: {
+      officialName: "PECB Certified ISO 14001 Lead Auditor",
+      duration: "3 hours",
+      format: "Open book (PECB Lead exam; other certification bodies use different formats)",
+      delivery: "Proctored PECB exam, usually after a PECB-approved training course",
+      prerequisites: "None for the exam. The Lead Auditor credential needs five years of work experience (two in environmental management) and 300 hours of audit activity; Provisional Auditor needs none.",
+      status: "current",
+      officialCertificationUrl: "https://pecb.com/en/education-and-certification-for-individuals/iso-14001/iso-14001-lead-auditor",
+      sources: [
+        { label: "PECB: ISO 14001 Lead Auditor (credential requirements)", url: "https://pecb.com/en/education-and-certification-for-individuals/iso-14001/iso-14001-lead-auditor" },
+        { label: "PECB: duration of exams", url: "https://support.pecb.com/what-is-the-duration-of-an-exam" },
+        { label: "PECB: exam types (open-book and closed-book)", url: "https://help.pecb.com/index.php/faq/examination" },
+      ],
+      lastVerified: "2026-11-30",
+    },
     seo: {
       title: "ISO 14001 Lead Auditor Mock Exams",
       description: "480 practice questions in six timed tests for ISO 14001 lead auditor exams, with an explanation for every answer option.",
@@ -4413,7 +4450,25 @@ export const certificationDetails: Record<string, CertificationDetails> = {
     description:
       "480 practice questions in six practice tests for ISO 13485 lead auditor exams for medical device quality management systems, covering ISO 13485 requirements, risk-based thinking for medical devices and the audit process from planning to reporting. Find your gaps before the real exam, with an explanation for every answer option.",
     fullName: "ISO 13485 Lead Auditor",
-    // Added 2026-11-25 for a newly published Udemy course. Course facts only (question count from Udemy); exam facts not yet verified, so no exam record.
+    // Added 2026-11-25 for a newly published Udemy course (question count from Udemy).
+    // Exam facts added 2026-11-30 for the PECB exam, one common provider for this course type; other certification bodies use different exams.
+    // Only facts PECB publishes for all Lead exams are included (3 hours; multiple-choice Lead exams are open book). Question count, pass mark and domains are in the
+    // PECB candidate handbook PDF (not downloaded), so omitted.
+    exam: {
+      officialName: "PECB Certified ISO 13485 Lead Auditor",
+      duration: "3 hours",
+      format: "Open book (PECB Lead exam; other certification bodies use different formats)",
+      delivery: "Proctored PECB exam, usually after a PECB-approved training course",
+      prerequisites: "None for the exam. The Lead Auditor credential needs five years of work experience (two in medical device quality management) and 300 hours of audit activity; Provisional Auditor needs none.",
+      status: "current",
+      officialCertificationUrl: "https://pecb.com/en/education-and-certification-for-individuals/iso-13485/iso-13485-lead-auditor",
+      sources: [
+        { label: "PECB: ISO 13485 Lead Auditor (credential requirements)", url: "https://pecb.com/en/education-and-certification-for-individuals/iso-13485/iso-13485-lead-auditor" },
+        { label: "PECB: duration of exams", url: "https://support.pecb.com/what-is-the-duration-of-an-exam" },
+        { label: "PECB: exam types (open-book and closed-book)", url: "https://help.pecb.com/index.php/faq/examination" },
+      ],
+      lastVerified: "2026-11-30",
+    },
     seo: {
       title: "ISO 13485 Lead Auditor Practice Exams",
       description: "480 practice questions in six timed tests for ISO 13485 lead auditor exams for medical device quality management systems.",
@@ -4536,7 +4591,28 @@ export const certificationDetails: Record<string, CertificationDetails> = {
     description:
       "480 practice questions in six practice tests for ISO 9001 lead auditor exams, updated for the 2026 edition of the standard, covering quality management system requirements and how to plan, conduct and report a QMS audit. Find your gaps before the real exam, with an explanation for every answer option.",
     fullName: "ISO 9001 Lead Auditor",
-    // Added 2026-11-25 for a newly published Udemy course. Course facts only (question count from Udemy); exam facts not yet verified, so no exam record.
+    // Added 2026-11-25 for a newly published Udemy course (question count from Udemy).
+    // Exam facts added 2026-11-30 for the PECB exam, one common provider for this course type; other certification bodies (e.g. CQI/IRCA, Exemplar Global) use different exams.
+    // 3 hours for Lead exams: PECB support. Multiple choice, open book for Lead exams: PECB help centre. 80 questions: NSF training page for the PECB-administered exam.
+    // Credential levels: PECB ISO 9001 Lead Auditor brochure. Pass mark and domain weights are in the PECB candidate handbook PDF (not downloaded), so omitted.
+    exam: {
+      officialName: "PECB Certified ISO 9001 Lead Auditor",
+      questionCount: "80",
+      duration: "3 hours",
+      format: "Multiple choice, open book (PECB exam; other certification bodies use different formats)",
+      delivery: "Proctored PECB exam, usually after a PECB-approved training course",
+      prerequisites: "None for the exam. The Lead Auditor credential needs five years of work experience (two in quality management) and 300 hours of audit activity; lower credentials (Provisional Auditor, Auditor) need less.",
+      status: "current",
+      officialCertificationUrl: "https://pecb.com/en/education-and-certification-for-individuals/iso-9001/iso-9001-lead-auditor",
+      sources: [
+        { label: "NSF: ISO 9001 Lead Auditor (PECB exam: 80 questions, 3 hours, open book)", url: "https://www.nsf.org/training/series/iso-9001-lead-auditor" },
+        { label: "PECB: duration of exams", url: "https://support.pecb.com/what-is-the-duration-of-an-exam" },
+        { label: "PECB: exam types (open-book and closed-book)", url: "https://help.pecb.com/index.php/faq/examination" },
+        { label: "PECB: ISO 9001 Lead Auditor brochure", url: "https://pecb.com/pdf/brochures/iso-9001-lead-auditor-en.pdf" },
+        { label: "DNV: ISO 9001:2026 published 16 September 2026, transition until 30 September 2029", url: "https://www.dnv.com/assurance/Management-Systems/new-iso/transition/iso-9001-revision/" },
+      ],
+      lastVerified: "2026-11-30",
+    },
     seo: {
       title: "ISO 9001 Lead Auditor Practice Exams",
       description: "480 practice questions in six timed tests for ISO 9001 lead auditor exams, with an explanation for every answer option.",
@@ -4788,6 +4864,30 @@ export const certificationDetails: Record<string, CertificationDetails> = {
     seo: {
       title: "DP-700 Practice Tests: Fabric Data Engineer",
       description: "360 practice questions in six timed tests for Microsoft DP-700 (Fabric Data Engineer Associate), with an explanation for every answer option.",
+    },
+  },
+  "acmp-ccmp": {
+    description:
+      "900 practice questions in six practice tests for the ACMP CCMP exam, aligned to the second edition of the Standard for Change Management that applies to exams from 1 April 2026. Find your gaps before the real exam, with an explanation for every answer option.",
+    fullName: "ACMP Certified Change Management Professional (CCMP)",
+    // Added 2026-11-30 for a newly published Udemy course. Eligibility and renewal verified 2026-11-30 on acmpglobal.org/page/ccmp.
+    // The switch to the Standard's 2nd edition for exams from 1 April 2026 is from ACMP's announcement as reported by Process Excellence Network.
+    // Question count, duration and passing score are not published on an ACMP page we could reach (third-party summaries say 150 questions in 3 hours), so omitted.
+    exam: {
+      officialName: "Certified Change Management Professional (CCMP)",
+      examVersion: "Standard for Change Management, 2nd edition (exams from 1 April 2026)",
+      prerequisites: "At least 3 years of professional change management experience (based on hours) and 21 hours of change management education aligned with industry best practices. Renewed on a three-year cycle with continuing professional development.",
+      status: "current",
+      officialCertificationUrl: "https://www.acmpglobal.org/page/ccmp",
+      sources: [
+        { label: "ACMP: CCMP certification", url: "https://www.acmpglobal.org/page/ccmp" },
+        { label: "Process Excellence Network: ACMP releases new edition of the Standard for Change Management", url: "https://www.processexcellencenetwork.com/change-management/news/acmp-releases-new-edition-of-the-standard-for-change-management" },
+      ],
+      lastVerified: "2026-11-30",
+    },
+    seo: {
+      title: "CCMP Practice Exams (ACMP Standard 2nd Edition)",
+      description: "900 practice questions in six tests for the ACMP CCMP exam on the Standard for Change Management, 2nd edition, with an explanation for every answer option.",
     },
   },
   "ab-731": {
