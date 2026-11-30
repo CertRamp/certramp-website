@@ -73,6 +73,18 @@ import { isaqbCpsaFGuide } from "./guides/isaqb-cpsa-f";
 import { isaqbCpsaFQuestions } from "./practice-questions/isaqb-cpsa-f";
 import { prince27FoundationGuide } from "./guides/prince2-7-foundation";
 import { prince27FoundationQuestions } from "./practice-questions/prince2-7-foundation";
+import { comptiaAPlusCore1Guide } from "./guides/comptia-a-plus-core-1-220-1201";
+import { comptiaAPlusCore1Questions } from "./practice-questions/comptia-a-plus-core-1-220-1201";
+import { comptiaAPlusCore2Guide } from "./guides/comptia-a-plus-core-2-220-1202";
+import { comptiaAPlusCore2Questions } from "./practice-questions/comptia-a-plus-core-2-220-1202";
+import { comptiaNetworkPlusGuide } from "./guides/comptia-network-plus-n10-009";
+import { comptiaNetworkPlusQuestions } from "./practice-questions/comptia-network-plus-n10-009";
+import { ab900Guide } from "./guides/ab-900";
+import { ab900Questions } from "./practice-questions/ab-900";
+import { ab730Guide } from "./guides/ab-730";
+import { ab730Questions } from "./practice-questions/ab-730";
+import { iso27001LeadImplementerGuide } from "./guides/iso-27001-lead-implementer";
+import { iso27001LeadImplementerQuestions } from "./practice-questions/iso-27001-lead-implementer";
 import { capmGuide } from "./guides/capm";
 import { capmQuestions } from "./practice-questions/capm";
 import { istqbCtalTaGuide } from "./guides/istqb-ctal-ta";
@@ -209,6 +221,12 @@ export const guides: ExamGuide[] = [
   istqbCtAiGuide,
   isaqbCpsaFGuide,
   prince27FoundationGuide,
+  comptiaAPlusCore1Guide,
+  comptiaAPlusCore2Guide,
+  comptiaNetworkPlusGuide,
+  ab900Guide,
+  ab730Guide,
+  iso27001LeadImplementerGuide,
 ];
 
 export const questionSets: PracticeQuestionSet[] = [
@@ -278,4 +296,10 @@ export const questionSets: PracticeQuestionSet[] = [
   istqbCtAiQuestions,
   isaqbCpsaFQuestions,
   prince27FoundationQuestions,
+  comptiaAPlusCore1Questions,
+  comptiaAPlusCore2Questions,
+  comptiaNetworkPlusQuestions,
+  ab900Questions,
+  ab730Questions,
+  iso27001LeadImplementerQuestions,
 ];
