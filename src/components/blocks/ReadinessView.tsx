@@ -15,6 +15,7 @@ import { getCertification } from "@/lib/certifications";
 import { deExamChangesPath, examChangesPath } from "@/lib/exam-changes";
 import { TESTS, thresholdsFor, weightFraction } from "@/lib/readiness";
 import { faqSchema } from "@/lib/schema";
+import { readinessReviewCopy, readinessReviewPath } from "@/config/readiness-review";
 
 export const readinessCopy = {
   en: {
@@ -145,6 +146,22 @@ export function ReadinessView({ cert, data, locale }: { cert: ResolvedCertificat
           otherCerts={others}
           alert={<ExamAlertSignup slug={cert.slug} exam={cert.name} locale={locale} className="mt-6 rounded-[var(--radius-card)] border border-line bg-white p-6" />}
         />
+      </Section>
+
+      <Section className="!pt-0 print:hidden">
+        <div className="flex flex-col gap-4 rounded-[var(--radius-card)] border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="font-semibold">{locale === "de" ? "Lieber eine persönliche Einschätzung?" : "Want a person to look at your results?"}</p>
+            <p className="mt-1 text-sm text-body">
+              {locale === "de"
+                ? "Bei der Readiness-Auswertung analysiere ich deine Antworten und Fehlermuster und schicke dir eine schriftliche Einschätzung mit Lernplan."
+                : "In the Readiness Review I read your answers and error patterns and send you a written verdict with a study plan."}
+            </p>
+          </div>
+          <Link href={readinessReviewPath(locale)} className="shrink-0 font-semibold text-accent-600 underline underline-offset-4 hover:text-accent-500">
+            {readinessReviewCopy[locale].eyebrow}
+          </Link>
+        </div>
       </Section>
 
       <Section tone="surface" labelledBy="rc-how" className="print:hidden">
