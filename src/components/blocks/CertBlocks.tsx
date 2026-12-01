@@ -17,6 +17,7 @@ import {
   type Locale,
 } from "@/lib/course-data";
 import { examChangesPath } from "@/lib/exam-changes";
+import { readinessReviewPath } from "@/config/readiness-review";
 
 /* ── Shared helpers ───────────────────────────────────────────────────── */
 
@@ -414,6 +415,13 @@ export function StudyToolsSection({ cert, data, tone = "white" }: { cert: Resolv
           </li>
         ))}
       </ul>
+      <p className="mt-6 text-sm text-muted">
+        Want a person to look at your results?{" "}
+        <Link href={readinessReviewPath("en")} className="font-semibold text-accent-600 hover:underline">
+          Personal Readiness Review
+        </Link>{" "}
+        (paid): a written verdict, your error patterns and a study plan by email.
+      </p>
     </Section>
   );
 }

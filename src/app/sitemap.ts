@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { legalPages } from "@/config/legal";
+import { readinessReviewPath } from "@/config/readiness-review";
 import { absoluteUrl } from "@/config/site";
 import { getAllCertifications, isIndexable } from "@/lib/certifications";
 import { getAllGuides, getAllQuestionSets, guidePath, guidesHubPath, questionsPath } from "@/lib/content";
@@ -34,6 +35,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: getExamChanges().find((c) => c.id === p.changeId)?.verified,
     })),
     { url: absoluteUrl("/how-it-works"), changeFrequency: "monthly", priority: 0.6 },
+    { url: absoluteUrl(readinessReviewPath("en")), changeFrequency: "monthly", priority: 0.6 },
+    { url: absoluteUrl(readinessReviewPath("de")), changeFrequency: "monthly", priority: 0.5 },
     { url: absoluteUrl("/about"), changeFrequency: "yearly", priority: 0.4 },
     { url: absoluteUrl("/faq"), changeFrequency: "monthly", priority: 0.5 },
     ...(getAllCertifications().some((c) => c.courses.some((k) => k.coupon))

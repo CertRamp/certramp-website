@@ -1,3 +1,4 @@
+import { readinessReviewPath } from "@/config/readiness-review";
 import Link from "@/components/ui/Link";
 import { Logo } from "@/components/brand/Logo";
 import { Val } from "@/components/ui/Placeholder";
@@ -63,6 +64,11 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+            <li>
+              <Link className="hover:text-white" href={readinessReviewPath("en")}>
+                Readiness Review
+              </Link>
+            </li>
             {getAllDe().length > 0 && (
               <li>
                 <Link className="hover:text-white" href={deHubPath} lang="de" hrefLang="de">

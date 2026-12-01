@@ -43,6 +43,49 @@ export const legalEntity = {
   vatId: "DE295182475",
 };
 
+const termsHtml = `
+<h2>1. Scope and contracting party</h2>
+<p>These terms apply to all contracts for the Personal Readiness Review (“Review”) between Joshua Ravnjak, trading as CertRamp Learning, Hansastr. 49, 81373 München, Germany (“CertRamp”, “we”) and the customer (“you”). Deviating terms of the customer do not apply.</p>
+
+<h2>2. Service</h2>
+<p>The Review is a written analysis of the results you send us from CertRamp practice tests. It contains an assessment of your exam readiness (ready / almost ready / not yet ready), your weakest areas, observed error patterns, a study plan up to your exam date and exam strategy tips. One follow-up question by email is included. The Review is delivered by email, as a rule within the turnaround time stated on the offer page after we have received payment and your complete results.</p>
+<p>The Review is study guidance. It is not a course, tutoring or teaching of the syllabus, and it is not a prediction or guarantee of an exam result. CertRamp is independent and has no official role in any certification; exams are set and scored solely by the respective certification body.</p>
+
+<h2>3. Conclusion of contract</h2>
+<p>The offer page is not a binding offer. By sending us a request by email you ask us to make an offer. The contract is concluded when we confirm your request by email with the price and payment details and you accept by paying.</p>
+
+<h2>4. Prices and payment</h2>
+<p>The price stated on the offer page at the time of your request applies. All prices are final prices in euros including statutory VAT. Payment is due on receipt of the invoice, using the payment method stated in it.</p>
+
+<h2>5. Your cooperation</h2>
+<p>To prepare the Review we need your results (score per test and, where available, per domain), the questions you answered wrongly or were unsure about, your exam date and your available study time. If you have not sent this information within 30 days of payment, we may remind you once; after a further 14 days without a response the service is considered offered, and you may still request it within 6 months.</p>
+
+<h2>6. Right of withdrawal for consumers</h2>
+<p>If you are a consumer, you have the following right of withdrawal.</p>
+<h3>Withdrawal policy</h3>
+<p><strong>Right of withdrawal.</strong> You have the right to withdraw from this contract within fourteen days without giving any reason. The withdrawal period is fourteen days from the day of the conclusion of the contract. To exercise your right of withdrawal, you must inform us (Joshua Ravnjak, CertRamp Learning, Hansastr. 49, 81373 München, Germany, hello@certramplearning.com) of your decision to withdraw from this contract by an unequivocal statement (e.g. an email). You may use the model withdrawal form below, but it is not obligatory. To meet the withdrawal deadline, it is sufficient for you to send your communication concerning your exercise of the right of withdrawal before the withdrawal period has expired.</p>
+<p><strong>Effects of withdrawal.</strong> If you withdraw from this contract, we shall reimburse to you all payments received from you without undue delay and in any event not later than fourteen days from the day on which we are informed about your decision to withdraw. We will use the same means of payment as you used for the initial transaction, unless you have expressly agreed otherwise; in any event, you will not incur any fees as a result of such reimbursement. If you requested to begin the performance of services during the withdrawal period, you shall pay us an amount which is in proportion to what has been provided until you have communicated us your withdrawal, in comparison with the full coverage of the contract.</p>
+<p><strong>Early expiry.</strong> Your right of withdrawal expires once the service has been fully performed, if you have expressly agreed that we begin performance before the end of the withdrawal period and have acknowledged that you lose your right of withdrawal on full performance. We ask for this agreement in our confirmation email before we start.</p>
+<h3>Model withdrawal form</h3>
+<p>(If you want to withdraw from the contract, please fill in this form and return it to us.)<br>
+To: Joshua Ravnjak, CertRamp Learning, Hansastr. 49, 81373 München, Germany, hello@certramplearning.com<br>
+I hereby give notice that I withdraw from my contract for the provision of the following service: Personal Readiness Review<br>
+Ordered on: ____ / received on: ____<br>
+Name of consumer: ____<br>
+Address of consumer: ____<br>
+Date: ____<br>
+(Signature of consumer, only if this form is notified on paper)</p>
+
+<h2>7. Liability</h2>
+<p>We are liable without limitation for intent and gross negligence and for injury to life, body or health. For slight negligence we are only liable for breach of an essential contractual obligation, limited to the typical, foreseeable damage. We are not liable for the outcome of any exam.</p>
+
+<h2>8. Data</h2>
+<p>We process the information you send us only to provide the Review and for invoicing. Details are in our <a href="/legal/privacy/">Privacy Policy</a>.</p>
+
+<h2>9. Final provisions</h2>
+<p>German law applies, excluding the UN Convention on Contracts for the International Sale of Goods. For consumers, this choice of law applies only insofar as it does not deprive them of the protection of mandatory provisions of the law of the country of their habitual residence. We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.</p>
+`;
+
 const UPDATED = "2026-11-13";
 
 const imprintHtml = `
@@ -100,6 +143,7 @@ const privacyHtml = `
 ${analyticsSection}
 <h2>${5+n}. Contact by email</h2>
 <p>If you contact us by email, we process the data you send us (usually your email address, your name and the content of your message) to answer your enquiry. The legal basis is Art. 6(1)(b) GDPR where your enquiry relates to a contract or pre-contractual measures, and Art. 6(1)(f) GDPR otherwise; our legitimate interest is responding to enquiries. We delete the data once your enquiry has been dealt with, unless statutory retention obligations (for example under German commercial or tax law) require us to keep it longer.</p>
+<p><strong>Personal Readiness Review.</strong> If you request a Readiness Review, we additionally process the information you send us for it: the certification, your exam date and available study time, your practice test results, the questions you answered wrongly or were unsure about and, if you choose to send it, your official score report. We use this data only to prepare the Review, answer your follow-up question and invoice the service (Art. 6(1)(b) GDPR, and Art. 6(1)(c) GDPR for invoicing). We delete your results and correspondence six months after the Review has been delivered; invoices are kept for the statutory retention periods under German commercial and tax law.</p>
 
 <h2>${6+n}. Exam change alerts (email)</h2>
 <p>On some practice exam pages you can subscribe to an email alert for one certification exam. If you subscribe, we process your email address, the certification you chose, the page language, the time of sign-up and confirmation, and the IP address used for confirmation. Purpose: to email you when the official exam you chose changes (for example a new exam version, a new outline or a retirement), and to be able to prove your consent. The legal basis is your consent (Art. 6(1)(a) GDPR).</p>
@@ -173,19 +217,14 @@ export const legalPages: Record<LegalPageConfig["slug"], LegalPageConfig> = {
   terms: {
     slug: "terms",
     title: "Terms & Conditions",
-    description: "Terms for purchasing and using the CertRamp Exam Simulator.",
-    // Only needed once CertRamp sells directly (ClassMarker checkout). Not linked until then.
-    reviewed: false,
-    listed: false,
-    html: null,
-    checklist: [
-      "Scope and contracting party",
-      "Description of the digital product and access period",
-      "Prices, taxes and payment",
-      "Right of withdrawal for digital content (consumers) and its expiry conditions",
-      "Usage rights and prohibited sharing of test content",
-      "Disclaimer: independent practice material, no official affiliation, no pass guarantee",
-      "Liability, governing law and jurisdiction",
-    ],
+    description: "Terms for the Personal Readiness Review, a written exam-readiness analysis by CertRamp Learning.",
+    // Readiness Review (request by email, manual invoice). Reviewed 2026-12-01.
+    // Extend before selling the Exam Simulator directly (digital content, access period, usage rights).
+    reviewed: true,
+    listed: true,
+    html: termsHtml,
+    checklist: [],
+    updated: "2026-12-01",
   },
+
 };
