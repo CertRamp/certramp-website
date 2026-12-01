@@ -218,11 +218,10 @@ export const legalPages: Record<LegalPageConfig["slug"], LegalPageConfig> = {
     slug: "terms",
     title: "Terms & Conditions",
     description: "Terms for the Personal Readiness Review, a written exam-readiness analysis by CertRamp Learning.",
-    // DRAFT for the Readiness Review (request by email, manual invoice). Have it reviewed, then set
-    // reviewed: true and listed: true — the review pages link here automatically once reviewed.
+    // Readiness Review (request by email, manual invoice). Reviewed 2026-12-01.
     // Extend before selling the Exam Simulator directly (digital content, access period, usage rights).
-    reviewed: false,
-    listed: false,
+    reviewed: true,
+    listed: true,
     html: termsHtml,
     checklist: [],
     updated: "2026-12-01",
