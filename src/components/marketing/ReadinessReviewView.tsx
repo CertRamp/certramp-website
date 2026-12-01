@@ -6,6 +6,7 @@ import { Icon } from "@/components/ui/Icon";
 import Link from "@/components/ui/Link";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { readinessReview, readinessReviewCopy, readinessReviewMailto, readinessReviewPath } from "@/config/readiness-review";
+import { legalPages } from "@/config/legal";
 import { absoluteUrl, siteConfig } from "@/config/site";
 import { deHubPath } from "@/lib/content-de";
 import { faqSchema } from "@/lib/schema";
@@ -151,6 +152,13 @@ export function ReadinessReviewView({ locale }: { locale: Locale }) {
           <div className="lg:col-span-7">
             <SectionHeader id="rr-cta" invert eyebrow={l.price.label} title={l.price.intro ?? l.price.regular} />
             <p className="mt-4 text-white/70">{l.price.capacity}</p>
+            {legalPages.terms.reviewed && (
+              <p className="mt-2 text-sm text-white/60">
+                <Link href="/legal/terms" className="underline underline-offset-2 hover:text-white">
+                  {locale === "de" ? "AGB und Widerrufsbelehrung" : "Terms and withdrawal policy"}
+                </Link>
+              </p>
+            )}
           </div>
           <div className="lg:col-span-5">
             <RequestButton locale={locale} invert />
