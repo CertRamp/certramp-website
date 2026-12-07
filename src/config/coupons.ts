@@ -31,7 +31,7 @@ export const coupons: CourseCoupon[] = [
   { coursePath: "/course/ab-650-practice-exams-microsoft-365-ai-services-admin/", code: "START-AB650", ...FREE_NOV_2026 },
   { coursePath: "/course/sc-401-practice-tests-ex-sc-400-information-security/", code: "START-SC401", ...FREE_NOV_2026 },
   { coursePath: "/course/ai-200-practice-tests-2026-ex-az-204-azure-ai-developer/", code: "START-AI200", ...FREE_NOV_2026 },
-  { coursePath: "/course/dp-700-practice-tests-fabric-data-engineer-associate-w/", code: "START-DP700", ...FREE_NOV_2026 },
+  { coursePath: "/course/dp-700-practice-exams-microsoft-fabric-data-engineer-e/", code: "START-DP700NEW", ...FREE_NOV_2026, endsAt: "2027-01-07T11:34:00Z", lastDay: "2027-01-07" },
   { coursePath: "/course/aip-c01-practice-exams-aws-generative-ai-developer/", code: "START-AIPC01", ...FREE_NOV_2026 },
   { coursePath: "/course/cs0-004-practice-exams-comptia-cysa-v4-ex-cs0-003/", code: "START-CYSA4", ...FREE_NOV_2026 },
   { coursePath: "/course/aigp-practice-exams-iapp-ai-governance-professional/", code: "START-AIGP", ...FREE_NOV_2026 },
