@@ -38,9 +38,9 @@ export const coupons: CourseCoupon[] = [
   { coursePath: "/course/aaism-practice-exams-ai-security-management-exam-prep/", code: "START-AAISM", ...FREE_NOV_2026 },
   { coursePath: "/course/istqb-ct-ai-v2-0-ai-testing-certification-practice-exams/", code: "START-CTAI2", ...FREE_NOV_2026 },
   { coursePath: "/course/aws-certified-ai-business-strategist-aib-c01-practice-exams/", code: "START-AIBC01", ...FREE_NOV_2026 },
-  { coursePath: "/course/isaca-cobit-7-foundation-practice-exams-ex-cobit-2019/", code: "START-COBIT7", ...FREE_NOV_2026 },
   { coursePath: "/course/ai-201-practice-exams-salesforce-agentforce-specialist/", code: "START-AI201", ...FREE_NOV_2026 },
   { coursePath: "/course/ireb-cpre-foundation-level-330-270-uebungsfragen/", code: "START-IREB", ...FREE_NOV_2026 },
   { coursePath: "/course/cisa-practice-exams-information-systems-auditor/", code: "START-CISA", ...FREE_NOV_2026 },
   { coursePath: "/course/cissp-practice-exams-information-security-professional/", code: "START-CISSP", ...FREE_NOV_2026 },
+  { coursePath: "/course/saa-c03-practice-exams-aws-solutions-architect/", code: "START-SAAC03", ...FREE_NOV_2026, endsAt: "2026-12-31T22:17:00Z", lastDay: "2026-12-31" },
 ];

@@ -16,6 +16,7 @@ export interface Vendor {
 
 export const vendors: Record<string, Vendor> = {
   ACFE: { name: "ACFE" },
+  ACMP: { name: "ACMP" },
   Anthropic: { name: "Anthropic" },
   AWS: { name: "AWS" },
   Cisco: { name: "Cisco" },
@@ -27,6 +28,7 @@ export const vendors: Record<string, Vendor> = {
   GitHub: { name: "GitHub" },
   "Google Cloud": { name: "Google Cloud" },
   HashiCorp: { name: "HashiCorp" },
+  HRCI: { name: "HRCI" },
   IAPP: { name: "IAPP" },
   IIA: { name: "The IIA" },
   "IPMA / GPM": { name: "IPMA / GPM" },
