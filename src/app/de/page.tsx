@@ -54,6 +54,9 @@ export default function DeHubPage() {
                 <Link href={deQuestionsPath(de.slug)} className="text-accent-600 hover:underline">
                   {de.questions.questions.length} Übungsfragen
                 </Link>
+                <Link href={cert.path} hrefLang="en" className="text-accent-600 hover:underline">
+                  {cert.practiceExamCount} Übungsprüfungen<span className="sr-only"> (Seite auf Englisch)</span>
+                </Link>
               </div>
             </li>
           ))}
