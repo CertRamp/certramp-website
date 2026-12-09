@@ -108,6 +108,8 @@ export function getAllComparisons(): Comparison[] {
 
 /* ── Paths ── */
 export const glossaryPath = (slug: string, locale: Locale = "en") => (locale === "de" ? `/de/glossar/${slug}` : `/glossary/${slug}`);
+/** Near-identical glossaries: the older version points its canonical at the current one and stays out of the sitemap. */
+export const glossaryCanonical: Record<string, string> = { "comptia-security-plus-sy0-701": "comptia-security-plus-sy0-801" };
 export const readinessPath = (slug: string, locale: Locale = "en") =>
   locale === "de" ? `/de/tools/readiness-check/${slug}` : `/tools/readiness-check/${slug}`;
 export const questionsMadePath = (locale: Locale = "en") => (locale === "de" ? "/de/wie-unsere-fragen-entstehen" : "/how-our-questions-are-made");
