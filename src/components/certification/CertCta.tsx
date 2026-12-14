@@ -73,7 +73,7 @@ export function UdemyCta({
   if (!course) return null;
   const base = course.language === "English" ? "View on Udemy" : `View on Udemy (${course.languageLabel})`;
   const text =
-    label ?? (course.coupon?.kind === "free" ? `${base}: free code active` : course.coupon ? `${base}: best price code active` : base);
+    label ?? (course.coupon?.kind === "free" ? `${base}: free code active` : course.coupon ? `${base}: discount code active` : base);
   return (
     <TrackedLink
       href={course.url}
