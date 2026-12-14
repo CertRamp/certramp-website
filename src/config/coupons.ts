@@ -47,13 +47,14 @@ export const coupons: CourseCoupon[] = [
 ];
 
 /**
- * Best-price coupon for every course (Udemy coupon type "best_price": lowest allowed price, unlimited redemptions, 31 days).
+ * Best-price coupon for every course (Udemy coupon type "best_price": lowest allowed price, unlimited redemptions).
+ * Note: Udemy runs best_price coupons for 5 days only (CERTRAMP-DEC26: 2026-12-14 03:00 PST to 2026-12-19 03:00 PST).
  * Uploaded with the bulk coupon tool for all courses listed in best-price-courses.json.
- * A course-specific coupon above (e.g. a free code) takes precedence. Renew monthly with a new code and dates.
+ * A course-specific coupon above (e.g. a free code) takes precedence. For longer runs use a custom_price coupon (31 days), as each new coupon uses one of 3 monthly slots per course.
  */
 export const bestPriceCoupon: Omit<CourseCoupon, "coursePath"> = {
   code: "CERTRAMP-DEC26",
   kind: "discount",
-  endsAt: "2027-01-14T08:00:00Z",
-  lastDay: "2027-01-13",
+  endsAt: "2026-12-19T11:00:00Z",
+  lastDay: "2026-12-18",
 };
