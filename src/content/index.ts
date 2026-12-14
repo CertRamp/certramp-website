@@ -99,6 +99,10 @@ import { iso9001LeadAuditorGuide } from "./guides/iso-9001-lead-auditor";
 import { iso9001LeadAuditorQuestions } from "./practice-questions/iso-9001-lead-auditor";
 import { pmiCpmaiGuide } from "./guides/pmi-cpmai";
 import { pmiCpmaiQuestions } from "./practice-questions/pmi-cpmai";
+import { salesforceDataCon101Guide } from "./guides/salesforce-data-con-101";
+import { salesforceDataCon101Questions } from "./practice-questions/salesforce-data-con-101";
+import { salesforcePlatArch202Guide } from "./guides/salesforce-plat-arch-202";
+import { salesforcePlatArch202Questions } from "./practice-questions/salesforce-plat-arch-202";
 import { iso27001LeadImplementerGuide } from "./guides/iso-27001-lead-implementer";
 import { iso27001LeadImplementerQuestions } from "./practice-questions/iso-27001-lead-implementer";
 import { comptiaSecurityPlus801Guide } from "./guides/comptia-security-plus-sy0-801";
@@ -271,6 +275,8 @@ export const guides: ExamGuide[] = [
   ab900Guide,
   ab730Guide,
   iso27001LeadImplementerGuide,
+  salesforceDataCon101Guide,
+  salesforcePlatArch202Guide,
   pmiCpmaiGuide,
   iso14001LeadAuditorGuide,
   iso13485LeadAuditorGuide,
@@ -368,6 +374,8 @@ export const questionSets: PracticeQuestionSet[] = [
   ab900Questions,
   ab730Questions,
   iso27001LeadImplementerQuestions,
+  salesforceDataCon101Questions,
+  salesforcePlatArch202Questions,
   pmiCpmaiQuestions,
   iso14001LeadAuditorQuestions,
   iso13485LeadAuditorQuestions,

@@ -4795,7 +4795,33 @@ export const certificationDetails: Record<string, CertificationDetails> = {
     description:
       "360 practice questions in six practice tests for the Salesforce Data-Con-101 exam for Data 360 (formerly Data Cloud), covering data ingestion and modeling, identity resolution, segmentation and activation, and Data 360 administration. Find your gaps before the real exam, with an explanation for every answer option.",
     fullName: "Salesforce Data 360 Consultant (Data-Con-101)",
-    // Added 2026-11-25 for a newly published Udemy course. Course facts only (question count from Udemy); exam facts not yet verified, so no exam record.
+    // Added 2026-11-25 for a newly published Udemy course. Exam facts verified 2026-12-14 in the browser: Trailhead Academy exam page (exam-data-cloud---Data-Con-101)
+    // and the Salesforce Help exam guide opened from it (60 questions plus up to five unscored, 105 minutes, 70% to pass, Spring '26 release, six sections with weights).
+    exam: {
+      officialName: "Salesforce Certified Data 360 Consultant",
+      examCode: "Data-Con-101",
+      examVersion: "Exam questions align to the Spring '26 release",
+      questionCount: "60 questions plus up to five unscored",
+      duration: "105 minutes",
+      passingScore: "70%",
+      prerequisites: "None. Salesforce recommends the Platform Administrator certification first.",
+      status: "current",
+      officialCertificationUrl: "https://trailhead.salesforce.com/credentials/data360consultant",
+      officialExamUrl: "https://trailheadacademy.salesforce.com/certificate/exam-data-cloud---Data-Con-101",
+      domains: [
+        { id: "d1", name: "Solution Positioning", weight: "14%" },
+        { id: "d2", name: "Data 360 Setup and Administration", weight: "13%" },
+        { id: "d3", name: "Data Source Connection and Ingestion", weight: "18%" },
+        { id: "d4", name: "Harmonization and Unification", weight: "17%" },
+        { id: "d5", name: "Data Enhancements, Sharing, and Analysis", weight: "18%" },
+        { id: "d6", name: "Data Activations and Utilization", weight: "20%" },
+      ],
+      sources: [
+        { label: "Trailhead Academy: Data 360 Consultant exam (Data-Con-101)", url: "https://trailheadacademy.salesforce.com/certificate/exam-data-cloud---Data-Con-101" },
+        { label: "Trailhead: Salesforce Certified Data 360 Consultant", url: "https://trailhead.salesforce.com/credentials/data360consultant" },
+      ],
+      lastVerified: "2026-12-14",
+    },
     seo: {
       title: "Salesforce Data 360 (Data-Con-101) Practice Exams",
       description: "360 practice questions in six timed tests for the Salesforce Data-Con-101 exam for Data 360 (formerly Data Cloud).",
@@ -7160,11 +7186,13 @@ export const certificationDetails: Record<string, CertificationDetails> = {
       "Practice exams for the Salesforce Certified Platform Development Lifecycle and Deployment Architect (Plat-Arch-202), on DevOps, application lifecycle management and governance on the Salesforce Platform. Find your gaps before the exam.",
     fullName: "Salesforce Certified Platform Development Lifecycle and Deployment Architect",
     // Verified 2026-11-05 in the browser against the Trailhead Academy exam page (exam-dev-lifecycle---Plat-Arch-202): 60 multiple-choice/multiple-select questions, 105 minutes, registration USD 400 / JPY 60,000, retake USD 200, prerequisite none, languages English and Japanese. Name from the Trailhead credential page.
-    // Exam guide (weights, passing score) is behind "Prüfungsleitfaden abrufen" and was not read, so domains and passing score are omitted.
+    // Exam guide read 2026-12-14 in the browser (Salesforce Help article 005298968): 60 questions plus up to five unscored, 65% to pass, questions align to the Spring '23 release, eight sections with weights.
     exam: {
       officialName: "Salesforce Certified Platform Development Lifecycle and Deployment Architect",
       examCode: "Plat-Arch-202",
-      questionCount: "60 questions",
+      examVersion: "Exam questions align to the Spring '23 release",
+      questionCount: "60 questions plus up to five unscored",
+      passingScore: "65%",
       duration: "105 minutes",
       questionTypes: "Multiple choice and multiple select",
       languages: ["English", "Japanese"],
@@ -7172,11 +7200,22 @@ export const certificationDetails: Record<string, CertificationDetails> = {
       status: "current",
       officialCertificationUrl: "https://trailhead.salesforce.com/en/credentials/platformdevelopmentlifecycledeploymentarchitect",
       officialExamUrl: "https://trailheadacademy.salesforce.com/certificate/exam-dev-lifecycle---Plat-Arch-202",
+      domains: [
+        { id: "d1", name: "Application Lifecycle Management", weight: "8%" },
+        { id: "d2", name: "Planning", weight: "13%" },
+        { id: "d3", name: "System Design", weight: "15%" },
+        { id: "d4", name: "Building", weight: "14%" },
+        { id: "d5", name: "Deploying", weight: "14%" },
+        { id: "d6", name: "Testing", weight: "13%" },
+        { id: "d7", name: "Releasing", weight: "13%" },
+        { id: "d8", name: "Operating", weight: "10%" },
+      ],
       sources: [
         { label: "Trailhead Academy: Plat-Arch-202 exam", url: "https://trailheadacademy.salesforce.com/certificate/exam-dev-lifecycle---Plat-Arch-202" },
+        { label: "Salesforce Help: Platform Development Lifecycle and Deployment Architect exam guide", url: "https://help.salesforce.com/s/articleView?id=005298968&type=1" },
         { label: "Trailhead: Platform Development Lifecycle and Deployment Architect", url: "https://trailhead.salesforce.com/en/credentials/platformdevelopmentlifecycledeploymentarchitect" },
       ],
-      lastVerified: "2026-11-05",
+      lastVerified: "2026-12-14",
     },
     seo: {
       title: "Plat-Arch-202 Practice Exams: Deployment Architect",
