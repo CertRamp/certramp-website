@@ -85,6 +85,8 @@ import { ab730Guide } from "./guides/ab-730";
 import { ab730Questions } from "./practice-questions/ab-730";
 import { iso14001LeadAuditorGuide } from "./guides/iso-14001-lead-auditor";
 import { iso14001LeadAuditorQuestions } from "./practice-questions/iso-14001-lead-auditor";
+import { iso13485LeadAuditorGuide } from "./guides/iso-13485-lead-auditor";
+import { iso13485LeadAuditorQuestions } from "./practice-questions/iso-13485-lead-auditor";
 import { iso27001LeadImplementerGuide } from "./guides/iso-27001-lead-implementer";
 import { iso27001LeadImplementerQuestions } from "./practice-questions/iso-27001-lead-implementer";
 import { comptiaSecurityPlus801Guide } from "./guides/comptia-security-plus-sy0-801";
@@ -258,6 +260,7 @@ export const guides: ExamGuide[] = [
   ab730Guide,
   iso27001LeadImplementerGuide,
   iso14001LeadAuditorGuide,
+  iso13485LeadAuditorGuide,
   comptiaSecurityPlus801Guide,
   criscGuide,
   awsDvaC03Guide,
@@ -348,6 +351,7 @@ export const questionSets: PracticeQuestionSet[] = [
   ab730Questions,
   iso27001LeadImplementerQuestions,
   iso14001LeadAuditorQuestions,
+  iso13485LeadAuditorQuestions,
   comptiaSecurityPlus801Questions,
   criscQuestions,
   awsDvaC03Questions,
