@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ExamFactsList } from "@/components/content/ExamFactsList";
 import { StudyResources } from "@/components/content/StudyResources";
 import { UdemyCta, CertCta } from "@/components/certification/CertCta";
+import { NewsletterSignup } from "@/components/blocks/NewsletterSignup";
 import { VendorDisclaimer } from "@/components/certification/VendorDisclaimer";
 import { PageHero } from "@/components/layout/PageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -225,6 +226,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
       <Section tone="surface" labelledBy="more-title">
         <SectionHeader id="more-title" eyebrow="Keep preparing" title={`More ${cert.name} preparation`} />
         <StudyResources cert={cert} current="guide" className="mt-10" />
+        <NewsletterSignup location="guide" className="mt-10 max-w-xl rounded-[var(--radius-card)] border border-line bg-white p-6" />
       </Section>
 
       <AuthorSection tone="white" certSlug={cert.slug} location="guide" />

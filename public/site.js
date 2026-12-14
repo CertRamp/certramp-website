@@ -63,7 +63,7 @@
     });
   }
 
-  /* ── Exam change alert forms (Brevo double opt-in) ── */
+  /* ── Brevo double opt-in forms: exam change alerts and newsletter ── */
   function initAlerts() {
     var forms = document.querySelectorAll("form[data-alert-form]");
     for (var i = 0; i < forms.length; i++) {
@@ -80,7 +80,7 @@
           .then(function (j) {
             var ok = j && j.success;
             if (status) status.textContent = form.getAttribute(ok ? "data-ok" : "data-err");
-            if (ok) { form.reset(); send("exam_alert_signup", { location: location.pathname }); }
+            if (ok) { form.reset(); send(form.getAttribute("data-event") || "exam_alert_signup", { location: form.getAttribute("data-location") || location.pathname }); }
           })
           .catch(function () { form.submit(); })
           .then(function () { if (btn) btn.disabled = false; });
