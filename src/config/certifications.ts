@@ -520,6 +520,32 @@ export const certificationDetails: Record<string, CertificationDetails> = {
       { title: "Good AI governance and capability models" },
       { title: "Regulation and other frameworks" },
     ],
+    // Exam record added 2026-12-14 from the PeopleCert exam page (40 MC, 90 min, 70%, open book, English, eight syllabus modules; no weights published there).
+    exam: {
+      officialName: "ITIL AI Governance (Version 5)",
+      questionCount: "40",
+      duration: "90 minutes",
+      format: "Multiple choice, open book",
+      passingScore: "70%",
+      languages: ["English"],
+      prerequisites: "None stated for the first attempt. Retakes require training through an accredited partner or ITIL Official eLearning.",
+      status: "current",
+      officialExamUrl: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-ai-governance-version-5-4234",
+      domains: [
+        { id: "d1", name: "ITIL, AI Governance, and AI Fundamentals" },
+        { id: "d2", name: "AI Opportunities and Threats" },
+        { id: "d3", name: "AI in Organizational Contexts" },
+        { id: "d4", name: "Good AI Governance" },
+        { id: "d5", name: "The ITIL AI Capability Model" },
+        { id: "d6", name: "The ITIL AI Governance Improvement Model" },
+        { id: "d7", name: "How Regulation Shapes AI Governance" },
+        { id: "d8", name: "AI Governance and Other Frameworks" },
+      ],
+      sources: [
+        { label: "PeopleCert: ITIL AI Governance (Version 5) exam page", url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-ai-governance-version-5-4234" },
+      ],
+      lastVerified: "2026-12-14",
+    },
     seo: {
       title: "AI Governance V5 Practice Exams",
       description:
@@ -4434,8 +4460,18 @@ export const certificationDetails: Record<string, CertificationDetails> = {
       prerequisites: "None for the exam. The Lead Auditor credential needs five years of work experience (two in environmental management) and 300 hours of audit activity; Provisional Auditor needs none.",
       status: "current",
       officialCertificationUrl: "https://pecb.com/en/education-and-certification-for-individuals/iso-14001/iso-14001-lead-auditor",
+      // Competency domains from the PECB course page (checked 2026-12-14). PECB publishes no weights there.
+      domains: [
+        { id: "d1", name: "Fundamental principles and concepts of an environmental management system" },
+        { id: "d2", name: "Environmental management system requirements" },
+        { id: "d3", name: "Fundamental audit concepts and principles" },
+        { id: "d4", name: "Preparing an ISO 14001 audit" },
+        { id: "d5", name: "Conducting an ISO 14001 audit" },
+        { id: "d6", name: "Closing an ISO 14001 audit" },
+        { id: "d7", name: "Managing an ISO 14001 audit program" },
+      ],
       sources: [
-        { label: "PECB: ISO 14001 Lead Auditor (credential requirements)", url: "https://pecb.com/en/education-and-certification-for-individuals/iso-14001/iso-14001-lead-auditor" },
+        { label: "PECB: ISO 14001 Lead Auditor (competency domains, credential requirements)", url: "https://pecb.com/en/education-and-certification-for-individuals/iso-14001/iso-14001-lead-auditor" },
         { label: "PECB: duration of exams", url: "https://support.pecb.com/what-is-the-duration-of-an-exam" },
         { label: "PECB: exam types (open-book and closed-book)", url: "https://help.pecb.com/index.php/faq/examination" },
       ],
@@ -4462,8 +4498,18 @@ export const certificationDetails: Record<string, CertificationDetails> = {
       prerequisites: "None for the exam. The Lead Auditor credential needs five years of work experience (two in medical device quality management) and 300 hours of audit activity; Provisional Auditor needs none.",
       status: "current",
       officialCertificationUrl: "https://pecb.com/en/education-and-certification-for-individuals/iso-13485/iso-13485-lead-auditor",
+      // Competency domains from the PECB course page (checked 2026-12-14). PECB publishes no weights there.
+      domains: [
+        { id: "d1", name: "Fundamental principles and concepts of a Medical Devices Quality Management System (MDQMS)" },
+        { id: "d2", name: "Medical Devices Quality Management System (MDQMS)" },
+        { id: "d3", name: "Fundamental audit concepts and principles" },
+        { id: "d4", name: "Preparation of an ISO 13485 audit" },
+        { id: "d5", name: "Conducting an ISO 13485 audit" },
+        { id: "d6", name: "Closing an ISO 13485 audit" },
+        { id: "d7", name: "Managing an ISO 13485 audit program" },
+      ],
       sources: [
-        { label: "PECB: ISO 13485 Lead Auditor (credential requirements)", url: "https://pecb.com/en/education-and-certification-for-individuals/iso-13485/iso-13485-lead-auditor" },
+        { label: "PECB: ISO 13485 Lead Auditor (competency domains, credential requirements)", url: "https://pecb.com/en/education-and-certification-for-individuals/iso-13485/iso-13485-lead-auditor" },
         { label: "PECB: duration of exams", url: "https://support.pecb.com/what-is-the-duration-of-an-exam" },
         { label: "PECB: exam types (open-book and closed-book)", url: "https://help.pecb.com/index.php/faq/examination" },
       ],
@@ -4604,8 +4650,19 @@ export const certificationDetails: Record<string, CertificationDetails> = {
       prerequisites: "None for the exam. The Lead Auditor credential needs five years of work experience (two in quality management) and 300 hours of audit activity; lower credentials (Provisional Auditor, Auditor) need less.",
       status: "current",
       officialCertificationUrl: "https://pecb.com/en/education-and-certification-for-individuals/iso-9001/iso-9001-lead-auditor",
+      // Competency domains from the PECB course page (checked 2026-12-14). PECB publishes no weights there.
+      domains: [
+        { id: "d1", name: "Fundamental principles and concepts of a quality management system" },
+        { id: "d2", name: "Quality management system (QMS) requirements" },
+        { id: "d3", name: "Fundamental audit concepts and principles" },
+        { id: "d4", name: "Preparing an ISO 9001 audit" },
+        { id: "d5", name: "Conducting an ISO 9001 audit" },
+        { id: "d6", name: "Closing an ISO 9001 audit" },
+        { id: "d7", name: "Managing an ISO 9001 audit program" },
+      ],
       sources: [
         { label: "NSF: ISO 9001 Lead Auditor (PECB exam: 80 questions, 3 hours, open book)", url: "https://www.nsf.org/training/series/iso-9001-lead-auditor" },
+        { label: "PECB: ISO 9001 Lead Auditor (competency domains, credential requirements)", url: "https://pecb.com/en/education-and-certification-for-individuals/iso-9001/iso-9001-lead-auditor" },
         { label: "PECB: duration of exams", url: "https://support.pecb.com/what-is-the-duration-of-an-exam" },
         { label: "PECB: exam types (open-book and closed-book)", url: "https://help.pecb.com/index.php/faq/examination" },
         { label: "PECB: ISO 9001 Lead Auditor brochure", url: "https://pecb.com/pdf/brochures/iso-9001-lead-auditor-en.pdf" },
@@ -4622,7 +4679,36 @@ export const certificationDetails: Record<string, CertificationDetails> = {
     description:
       "420 practice questions in six practice tests for the Claude Certified Architect: Professional exam (CCAR-P), covering designing, building and operating production systems with Claude. Find your gaps before the real exam, with an explanation for every answer option.",
     fullName: "Claude Certified Architect: Professional (CCAR-P)",
-    // Added 2026-11-25 for a newly published Udemy course. Course facts only (question count from Udemy); exam facts not yet verified, so no exam record.
+    // Added 2026-11-25 for a newly published Udemy course. Exam facts verified 2026-12-14 against Anthropic's exam guide v1.1 (effective November 2026) and the Partner Academy certification FAQ.
+    // Domain weights omitted on purpose: guide v1.1 lists 17/13/19/16/14/14/7%, but several third-party sources report adjusted weights from 7 December 2026 that no official document read here confirms.
+    exam: {
+      officialName: "Claude Certified Architect – Professional",
+      examCode: "CCAR-P",
+      examVersion: "Exam guide version 1.1 (effective November 2026)",
+      questionCount: "63 items",
+      duration: "120 minutes (about 135 minutes total seat time)",
+      passingScore: "720 (scaled, 100–1,000)",
+      questionTypes: "Multiple choice and multiple response (each item states how many responses to select)",
+      delivery: "Pearson: online proctored (OnVUE) or at a Pearson test center",
+      prerequisites: "No mandatory prerequisites. Open only to staff of Claude Partner Network organizations. Recommended: 3+ years in systems architecture or platform engineering and 6+ months of hands-on production work with Claude or comparable LLM systems.",
+      status: "current",
+      officialCertificationUrl: "https://anthropic-partners.skilljar.com/claude-certified-architect-professional-certification",
+      officialExamUrl: "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf",
+      domains: [
+        { id: "d1", name: "Solution Design & Architecture" },
+        { id: "d2", name: "Claude Models, Prompting & Context Engineering" },
+        { id: "d3", name: "Integration" },
+        { id: "d4", name: "Evaluation, Testing & Optimization" },
+        { id: "d5", name: "Governance, Safety & Risk Management" },
+        { id: "d6", name: "Stakeholder Communication & Lifecycle Management" },
+        { id: "d7", name: "Developer Productivity & Operational Enablement" },
+      ],
+      sources: [
+        { label: "Anthropic: Claude Certified Architect – Professional Exam Guide v1.1 (PDF)", url: "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf" },
+        { label: "Anthropic Partner Academy: Certification FAQ", url: "https://anthropic-partners.skilljar.com/page/faq-certifications" },
+      ],
+      lastVerified: "2026-12-14",
+    },
     seo: {
       title: "CCAR-P Practice Exams: Claude Architect Professional",
       description: "420 practice questions in six timed tests for the Claude Certified Architect: Professional exam (CCAR-P), with an explanation for every answer option.",
@@ -4711,10 +4797,20 @@ export const certificationDetails: Record<string, CertificationDetails> = {
       prerequisites: "None. Google recommends 3+ years of industry experience including 1 or more years designing and managing solutions using Google Cloud. Certification valid for 2 years.",
       status: "current",
       officialCertificationUrl: "https://cloud.google.com/learn/certification/machine-learning-engineer",
+      // Sections and weights from the current exam guide PDF (checked 2026-12-14).
+      domains: [
+        { id: "d1", name: "Architecting low-code AI solutions", weight: "~13%" },
+        { id: "d2", name: "Collaborating within and across teams to manage data and models", weight: "~16%" },
+        { id: "d3", name: "Scaling prototypes into ML models", weight: "~21%" },
+        { id: "d4", name: "Serving and scaling models", weight: "~20%" },
+        { id: "d5", name: "Automating and orchestrating ML pipelines", weight: "~18%" },
+        { id: "d6", name: "Monitoring AI solutions", weight: "~13%" },
+      ],
       sources: [
         { label: "Google Cloud: Professional Machine Learning Engineer certification", url: "https://cloud.google.com/learn/certification/machine-learning-engineer" },
+        { label: "Google Cloud: Professional Machine Learning Engineer exam guide (PDF)", url: "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf" },
       ],
-      lastVerified: "2026-11-25",
+      lastVerified: "2026-12-14",
     },
     seo: {
       title: "Google Cloud PMLE Practice Exams",
@@ -4725,7 +4821,33 @@ export const certificationDetails: Record<string, CertificationDetails> = {
     description:
       "360 practice questions in six practice tests for the Salesforce Data-Con-101 exam for Data 360 (formerly Data Cloud), covering data ingestion and modeling, identity resolution, segmentation and activation, and Data 360 administration. Find your gaps before the real exam, with an explanation for every answer option.",
     fullName: "Salesforce Data 360 Consultant (Data-Con-101)",
-    // Added 2026-11-25 for a newly published Udemy course. Course facts only (question count from Udemy); exam facts not yet verified, so no exam record.
+    // Added 2026-11-25 for a newly published Udemy course. Exam facts verified 2026-12-14 in the browser: Trailhead Academy exam page (exam-data-cloud---Data-Con-101)
+    // and the Salesforce Help exam guide opened from it (60 questions plus up to five unscored, 105 minutes, 70% to pass, Spring '26 release, six sections with weights).
+    exam: {
+      officialName: "Salesforce Certified Data 360 Consultant",
+      examCode: "Data-Con-101",
+      examVersion: "Exam questions align to the Spring '26 release",
+      questionCount: "60 questions plus up to five unscored",
+      duration: "105 minutes",
+      passingScore: "70%",
+      prerequisites: "None. Salesforce recommends the Platform Administrator certification first.",
+      status: "current",
+      officialCertificationUrl: "https://trailhead.salesforce.com/credentials/data360consultant",
+      officialExamUrl: "https://trailheadacademy.salesforce.com/certificate/exam-data-cloud---Data-Con-101",
+      domains: [
+        { id: "d1", name: "Solution Positioning", weight: "14%" },
+        { id: "d2", name: "Data 360 Setup and Administration", weight: "13%" },
+        { id: "d3", name: "Data Source Connection and Ingestion", weight: "18%" },
+        { id: "d4", name: "Harmonization and Unification", weight: "17%" },
+        { id: "d5", name: "Data Enhancements, Sharing, and Analysis", weight: "18%" },
+        { id: "d6", name: "Data Activations and Utilization", weight: "20%" },
+      ],
+      sources: [
+        { label: "Trailhead Academy: Data 360 Consultant exam (Data-Con-101)", url: "https://trailheadacademy.salesforce.com/certificate/exam-data-cloud---Data-Con-101" },
+        { label: "Trailhead: Salesforce Certified Data 360 Consultant", url: "https://trailhead.salesforce.com/credentials/data360consultant" },
+      ],
+      lastVerified: "2026-12-14",
+    },
     seo: {
       title: "Salesforce Data 360 (Data-Con-101) Practice Exams",
       description: "360 practice questions in six timed tests for the Salesforce Data-Con-101 exam for Data 360 (formerly Data Cloud).",
@@ -4775,10 +4897,20 @@ export const certificationDetails: Record<string, CertificationDetails> = {
       prerequisites: "None. Google recommends 3+ years of industry experience including 1+ years designing and managing production systems using Google Cloud. Certification valid for 2 years.",
       status: "current",
       officialCertificationUrl: "https://cloud.google.com/learn/certification/cloud-devops-engineer",
+      examVersion: "New exam guide for exams on or after 23 November 2026",
+      // Sections and weights from the new exam guide PDF (checked 2026-12-14).
+      domains: [
+        { id: "d1", name: "Establishing and bootstrapping foundational infrastructure and organizational governance", weight: "~18%" },
+        { id: "d2", name: "Building, implementing, and maintaining CI/CD pipelines, including continuous testing, for application, infrastructure, and ML workloads", weight: "~30%" },
+        { id: "d3", name: "Applying site reliability engineering practices", weight: "~18%" },
+        { id: "d4", name: "Implementing observability practices and troubleshooting issues", weight: "~22%" },
+        { id: "d5", name: "Optimizing performance and cost", weight: "~12%" },
+      ],
       sources: [
         { label: "Google Cloud: Professional Cloud DevOps Engineer certification", url: "https://cloud.google.com/learn/certification/cloud-devops-engineer" },
+        { label: "Google Cloud: Professional Cloud DevOps Engineer exam guide from 23 Nov 2026 (PDF)", url: "https://services.google.com/fh/files/misc/112326_professional_cloud_devops_engineer_exam_guide_english.pdf" },
       ],
-      lastVerified: "2026-11-25",
+      lastVerified: "2026-12-14",
     },
     seo: {
       title: "Google Cloud DevOps Engineer Practice Exams",
@@ -4793,14 +4925,25 @@ export const certificationDetails: Record<string, CertificationDetails> = {
     // Added 2026-11-25 for a newly published Udemy course. Exam length and time verified 2026-11-25 on the PMI-CPMAI product page on pmi.org. Domains and weights are in the Exam Content Outline PDF, which was not downloaded, so omitted.
     exam: {
       officialName: "PMI Certified Professional in Managing AI (PMI-CPMAI)",
-      questionCount: "120",
+      questionCount: "120 (100 scored, 20 unscored)",
       duration: "160 minutes",
+      examVersion: "Examination Content Outline, September 2025",
+      prerequisites: "Completion of the PMI-CPMAI Exam Prep Course is required to schedule the exam. No prior project management, technical or AI experience required; PMI membership not required.",
       status: "current",
       officialCertificationUrl: "https://www.pmi.org/shop/p-/digital-product/cognitive-project-management-in-ai-(cpmai)-v7---training-,-a-,-certification/cpmai-b-01",
+      // Domains, weights and eligibility from the Examination Content Outline PDF (checked 2026-12-14).
+      domains: [
+        { id: "d1", name: "Support Responsible and Trustworthy AI Efforts", weight: "15%" },
+        { id: "d2", name: "Identify Business Needs and Solutions", weight: "26%" },
+        { id: "d3", name: "Identify Data Needs", weight: "26%" },
+        { id: "d4", name: "Manage AI Model Development and Evaluation", weight: "16%" },
+        { id: "d5", name: "Operationalize AI Solution", weight: "17%" },
+      ],
       sources: [
         { label: "PMI: PMI-CPMAI certification and exam", url: "https://www.pmi.org/shop/p-/digital-product/cognitive-project-management-in-ai-(cpmai)-v7---training-,-a-,-certification/cpmai-b-01" },
+        { label: "PMI: PMI-CPMAI Examination Content Outline and Specifications (September 2025, PDF)", url: "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/pmicpmai-exam-content-outline2025-updated.pdf" },
       ],
-      lastVerified: "2026-11-25",
+      lastVerified: "2026-12-14",
     },
     seo: {
       title: "PMI-CPMAI Practice Exams",
@@ -7069,11 +7212,13 @@ export const certificationDetails: Record<string, CertificationDetails> = {
       "Practice exams for the Salesforce Certified Platform Development Lifecycle and Deployment Architect (Plat-Arch-202), on DevOps, application lifecycle management and governance on the Salesforce Platform. Find your gaps before the exam.",
     fullName: "Salesforce Certified Platform Development Lifecycle and Deployment Architect",
     // Verified 2026-11-05 in the browser against the Trailhead Academy exam page (exam-dev-lifecycle---Plat-Arch-202): 60 multiple-choice/multiple-select questions, 105 minutes, registration USD 400 / JPY 60,000, retake USD 200, prerequisite none, languages English and Japanese. Name from the Trailhead credential page.
-    // Exam guide (weights, passing score) is behind "Prüfungsleitfaden abrufen" and was not read, so domains and passing score are omitted.
+    // Exam guide read 2026-12-14 in the browser (Salesforce Help article 005298968): 60 questions plus up to five unscored, 65% to pass, questions align to the Spring '23 release, eight sections with weights.
     exam: {
       officialName: "Salesforce Certified Platform Development Lifecycle and Deployment Architect",
       examCode: "Plat-Arch-202",
-      questionCount: "60 questions",
+      examVersion: "Exam questions align to the Spring '23 release",
+      questionCount: "60 questions plus up to five unscored",
+      passingScore: "65%",
       duration: "105 minutes",
       questionTypes: "Multiple choice and multiple select",
       languages: ["English", "Japanese"],
@@ -7081,11 +7226,22 @@ export const certificationDetails: Record<string, CertificationDetails> = {
       status: "current",
       officialCertificationUrl: "https://trailhead.salesforce.com/en/credentials/platformdevelopmentlifecycledeploymentarchitect",
       officialExamUrl: "https://trailheadacademy.salesforce.com/certificate/exam-dev-lifecycle---Plat-Arch-202",
+      domains: [
+        { id: "d1", name: "Application Lifecycle Management", weight: "8%" },
+        { id: "d2", name: "Planning", weight: "13%" },
+        { id: "d3", name: "System Design", weight: "15%" },
+        { id: "d4", name: "Building", weight: "14%" },
+        { id: "d5", name: "Deploying", weight: "14%" },
+        { id: "d6", name: "Testing", weight: "13%" },
+        { id: "d7", name: "Releasing", weight: "13%" },
+        { id: "d8", name: "Operating", weight: "10%" },
+      ],
       sources: [
         { label: "Trailhead Academy: Plat-Arch-202 exam", url: "https://trailheadacademy.salesforce.com/certificate/exam-dev-lifecycle---Plat-Arch-202" },
+        { label: "Salesforce Help: Platform Development Lifecycle and Deployment Architect exam guide", url: "https://help.salesforce.com/s/articleView?id=005298968&type=1" },
         { label: "Trailhead: Platform Development Lifecycle and Deployment Architect", url: "https://trailhead.salesforce.com/en/credentials/platformdevelopmentlifecycledeploymentarchitect" },
       ],
-      lastVerified: "2026-11-05",
+      lastVerified: "2026-12-14",
     },
     seo: {
       title: "Plat-Arch-202 Practice Exams: Deployment Architect",
