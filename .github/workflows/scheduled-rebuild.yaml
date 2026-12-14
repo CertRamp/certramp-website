@@ -27,7 +27,7 @@ jobs:
   trigger:
     runs-on: ubuntu-latest
     steps:
-      - name: Start "Deploy Now: Orchestration"
+      - name: 'Start "Deploy Now: Orchestration"'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run certramp-website-orchestration.yaml --repo "${{ github.repository }}" --ref "${{ github.event.repository.default_branch }}"
