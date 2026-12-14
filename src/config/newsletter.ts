@@ -12,6 +12,9 @@
  * the `action` attribute, https://….sibforms.com/serve/…) into `formUrl` and set `live: true`.
  * The sign-up stays hidden until both are set.
  *
+ * Set up 14 Dec 2026: list #138 "CertRamp News (Double Opt-in)", form "CertRamp news"
+ * (duplicated from "Free access codes alert"), double opt-in with the standard Brevo template.
+ *
  * Every link in newsletter emails to a Udemy course should be the course's referral URL
  * from data/udemy-courses.csv (column "Referral URL"), so sales count as your own promotion.
  */
@@ -22,8 +25,9 @@ export const newsletterConfig: {
   formUrl: string;
 } = {
   provider: "brevo",
-  live: false,
-  formUrl: "",
+  live: true,
+  formUrl:
+    "https://11007e05.sibforms.com/serve/MUIFAPjqKDaAHaJ1mZGzkXzZdQw9-t9vj60DMysSEKkl8Gm0d8Sq-0cPHqoYCs5XSkrVJ3fMPCH8RPYc8ydrdbq3sJTV4jL3kc4K0w4DfDiyPHW1rTRvMlLTyObjZcPi3QYdLv1ITJwTZ0kV3Zae7eQY9guqIdyiSmEhNb0YvuEr6PYTgSK3S76l5vv9vd4f5xXFDaKdRhoDE7VteQ==",
 };
 
 export function newsletterFormUrl(): string | null {
