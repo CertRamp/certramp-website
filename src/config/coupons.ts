@@ -40,9 +40,21 @@ export const coupons: CourseCoupon[] = [
   { coursePath: "/course/aaism-practice-exams-ai-security-management-exam-prep/", code: "START-AAISM", ...FREE_NOV_2026 },
   { coursePath: "/course/istqb-ct-ai-v2-0-ai-testing-certification-practice-exams/", code: "START-CTAI2", ...FREE_NOV_2026 },
   { coursePath: "/course/aws-certified-ai-business-strategist-aib-c01-practice-exams/", code: "START-AIBC01", ...FREE_NOV_2026 },
-  { coursePath: "/course/isaca-cobit-7-foundation-practice-exams-ex-cobit-2019/", code: "START-COBIT7", ...FREE_NOV_2026 },
   { coursePath: "/course/ai-201-practice-exams-salesforce-agentforce-specialist/", code: "START-AI201", ...FREE_NOV_2026 },
   { coursePath: "/course/ireb-cpre-foundation-level-330-270-uebungsfragen/", code: "START-IREB", ...FREE_NOV_2026 },
   { coursePath: "/course/cisa-practice-exams-information-systems-auditor/", code: "START-CISA", ...FREE_NOV_2026 },
   { coursePath: "/course/cissp-practice-exams-information-security-professional/", code: "START-CISSP", ...FREE_NOV_2026 },
 ];
+
+/**
+ * Best-price coupon for every course (Udemy coupon type "best_price": lowest allowed price, unlimited redemptions).
+ * Note: Udemy runs best_price coupons for 5 days only (CERTRAMP-DEC26: 2026-12-14 03:00 PST to 2026-12-19 03:00 PST).
+ * Uploaded with the bulk coupon tool for all courses listed in best-price-courses.json.
+ * A course-specific coupon above (e.g. a free code) takes precedence. For longer runs use a custom_price coupon (31 days), as each new coupon uses one of 3 monthly slots per course.
+ */
+export const bestPriceCoupon: Omit<CourseCoupon, "coursePath"> = {
+  code: "CERTRAMP-DEC26",
+  kind: "discount",
+  endsAt: "2026-12-19T11:00:00Z",
+  lastDay: "2026-12-18",
+};

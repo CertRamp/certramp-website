@@ -14,7 +14,7 @@ import { buildMetadata } from "@/lib/seo";
  */
 function activeOffers() {
   return getAllCertifications()
-    .flatMap((cert) => cert.courses.filter((c) => c.coupon).map((course) => ({ cert, course, coupon: course.coupon! })))
+    .flatMap((cert) => cert.courses.filter((c) => c.coupon?.kind === "free").map((course) => ({ cert, course, coupon: course.coupon! })))
     .sort((a, b) => a.cert.name.localeCompare(b.cert.name));
 }
 
