@@ -57,7 +57,7 @@ export function RampChart({
             return (
               <li key={step.number} className="flex h-full flex-col justify-end">
                 <span className="sr-only">
-                  Test {step.number}: {step.name} ({step.goal})
+                  Test {step.number}: {step.name}{compact ? "" : ` (${step.goal})`}
                   {at ? " (real exam level)" : above ? " (above exam level)" : ""}
                 </span>
                 <div

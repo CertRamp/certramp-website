@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { TrackedLink } from "@/components/analytics/Tracked";
 import { Icon } from "@/components/ui/Icon";
+import Link from "@/components/ui/Link";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { about } from "@/config/about";
 import { cn } from "@/lib/cn";
@@ -50,12 +51,15 @@ export function AuthorSection({
   tone = "white",
   certSlug,
   location,
+  compact = false,
 }: {
   lang?: Lang;
   tone?: "white" | "surface" | "navy";
   /** When this is the book's certification, the book is shown prominently. */
   certSlug?: string;
   location: string;
+  /** Short byline with a link to the full profile, for pages where the full block would repeat site-wide. */
+  compact?: boolean;
 }) {
   const t = copy[lang];
   const f = about.founder;
@@ -64,6 +68,25 @@ export function AuthorSection({
   const position = lang === "de" ? f.positionDe : f.position;
   const bio = lang === "de" ? f.bioDe : f.bio;
   const more = lang === "de" ? f.moreCredentialsDe : f.moreCredentials;
+
+  if (compact && !prominent) {
+    return (
+      <Section tone={tone === "navy" ? "white" : tone} labelledBy={`author-title-${location}`} className="!py-10 sm:!py-12">
+        <div lang={lang} className="flex items-center gap-4">
+          {f.photo && (
+            <Image src={f.photo} alt={f.photoAlt} width={96} height={96} className="size-14 shrink-0 rounded-xl object-cover" />
+          )}
+          <p id={`author-title-${location}`} className="text-[0.9375rem] leading-relaxed text-body">
+            {lang === "de" ? "Erstellt und geprüft von " : "Written and reviewed by "}
+            <span className="font-semibold text-ink">{f.name}</span>, {position}.{" "}
+            <Link href="/about" className="font-semibold text-accent-600 hover:underline">
+              {lang === "de" ? "Mehr zum Autor" : "About the author"}
+            </Link>
+          </p>
+        </div>
+      </Section>
+    );
+  }
 
   return (
     <Section tone={tone === "navy" ? "white" : tone} labelledBy={`author-title-${location}`} className="!py-16 sm:!py-20">

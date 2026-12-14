@@ -7,7 +7,6 @@ import {
   hasDirectOffer,
   LastReviewed,
   MobileStickyCta,
-  QuestionMethodology,
 } from "@/components/certification/CertSections";
 import { ExamChangeNotice } from "@/components/certification/ExamChangeNotice";
 import {
@@ -21,7 +20,7 @@ import { getCourseData } from "@/lib/course-data";
 import { VendorDisclaimer } from "@/components/certification/VendorDisclaimer";
 import { StudyResources } from "@/components/content/StudyResources";
 import { CertificationCard } from "@/components/marketing/CertificationCard";
-import { MethodologyGrid } from "@/components/marketing/Methodology";
+import Link from "@/components/ui/Link";
 import { FinalCta } from "@/components/marketing/Sections";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FaqList } from "@/components/ui/FaqList";
@@ -63,13 +62,15 @@ export default async function CertificationPage({ params }: { params: Promise<Pa
   if (!cert) notFound();
 
   const direct = hasDirectOffer(cert);
-  const faq = [
-    ...cert.faq,
-    ...certificationFaqTemplate.map((f) => ({
-      question: fill(f.question, { name: cert.name }),
-      answer: fill(f.answer, { name: cert.name }),
-    })),
-  ];
+  // Certification-specific FAQ only; the generic template is a fallback for exams without their own questions,
+  // so the same answers do not repeat across 130+ exam pages.
+  const faq =
+    cert.faq.length > 0
+      ? cert.faq
+      : certificationFaqTemplate.map((f) => ({
+          question: fill(f.question, { name: cert.name }),
+          answer: fill(f.answer, { name: cert.name }),
+        }));
   const faqLd = faqSchema(faq);
   const productLd = certificationProductSchema(cert);
   const credentialLd = credentialSchema(cert);
@@ -202,17 +203,22 @@ export default async function CertificationPage({ params }: { params: Promise<Pa
         </Section>
       )}
 
-      {/* Six-test progression */}
-      <Section tone={cert.topics.length > 0 ? "white" : "surface"} labelledBy="progression-title">
+      {/* Method in brief: the full explanation lives on /how-it-works and /how-our-questions-are-made */}
+      <Section tone={cert.topics.length > 0 ? "white" : "surface"} labelledBy="progression-title" className="!py-14 sm:!py-16">
         <SectionHeader
           id="progression-title"
           eyebrow="Six tests that grow with you"
           title={`Your ${cert.name} ramp, test by test`}
-          intro="Start with a diagnostic, reach real exam level at Test 4, then go beyond it. Take the tests in order and let each result guide your revision."
+          intro={`Test 1 shows where you start, Test 4 matches the level of the real ${cert.name} exam, and Tests 5 and 6 go beyond it.`}
         />
-        <div className="mt-12">
-          <MethodologyGrid />
-        </div>
+        <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-display font-semibold">
+          <Link href="/how-it-works" className="text-accent-600 hover:underline">
+            How the six-test ramp works
+          </Link>
+          <Link href="/how-our-questions-are-made" className="text-accent-600 hover:underline">
+            How our questions are written
+          </Link>
+        </p>
       </Section>
 
       {/* How to get it */}
@@ -225,14 +231,6 @@ export default async function CertificationPage({ params }: { params: Promise<Pa
         />
         <div className="mt-12">
           <CertOffer cert={cert} />
-        </div>
-      </Section>
-
-      {/* Methodology */}
-      <Section tone={cert.topics.length > 0 ? "white" : "surface"} labelledBy="method-title">
-        <SectionHeader id="method-title" eyebrow="Question & exam methodology" title="How the practice exams are built" />
-        <div className="mt-12">
-          <QuestionMethodology cert={cert} />
         </div>
       </Section>
 
@@ -266,7 +264,7 @@ export default async function CertificationPage({ params }: { params: Promise<Pa
       )}
 
       {/* Disclaimer */}
-      <AuthorSection tone="surface" certSlug={cert.slug} location="exam-page" />
+      <AuthorSection tone="surface" certSlug={cert.slug} location="exam-page" compact />
 
       <section aria-label="Disclaimer" className="bg-white pb-4 pt-16 sm:pt-20">
         <div className="container-page">

@@ -54,7 +54,7 @@ export function ExamWatchSection({ cert, tone = "white" }: { cert: ResolvedCerti
             id="watch-title"
             eyebrow="Exam changes"
             title={`${cert.name} change log`}
-            intro="We check the official sources regularly and record every change to the exam here, even when nothing has changed."
+            intro={`Every change to the official ${cert.name} exam, recorded from the sources below.`}
           />
           <p className="mt-6 text-sm">
             <Link href={examChangesPath} className="font-semibold text-accent-600 hover:underline">
