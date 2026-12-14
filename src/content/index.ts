@@ -91,6 +91,8 @@ import { gcpPmleGuide } from "./guides/google-cloud-professional-machine-learnin
 import { gcpPmleQuestions } from "./practice-questions/google-cloud-professional-machine-learning-engineer";
 import { ccarPGuide } from "./guides/claude-certified-architect-ccar-p";
 import { ccarPQuestions } from "./practice-questions/claude-certified-architect-ccar-p";
+import { gcpDevopsGuide } from "./guides/google-cloud-professional-cloud-devops-engineer";
+import { gcpDevopsQuestions } from "./practice-questions/google-cloud-professional-cloud-devops-engineer";
 import { iso27001LeadImplementerGuide } from "./guides/iso-27001-lead-implementer";
 import { iso27001LeadImplementerQuestions } from "./practice-questions/iso-27001-lead-implementer";
 import { comptiaSecurityPlus801Guide } from "./guides/comptia-security-plus-sy0-801";
@@ -267,6 +269,7 @@ export const guides: ExamGuide[] = [
   iso13485LeadAuditorGuide,
   gcpPmleGuide,
   ccarPGuide,
+  gcpDevopsGuide,
   comptiaSecurityPlus801Guide,
   criscGuide,
   awsDvaC03Guide,
@@ -360,6 +363,7 @@ export const questionSets: PracticeQuestionSet[] = [
   iso13485LeadAuditorQuestions,
   gcpPmleQuestions,
   ccarPQuestions,
+  gcpDevopsQuestions,
   comptiaSecurityPlus801Questions,
   criscQuestions,
   awsDvaC03Questions,
