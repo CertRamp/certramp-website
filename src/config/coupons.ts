@@ -40,9 +40,20 @@ export const coupons: CourseCoupon[] = [
   { coursePath: "/course/aaism-practice-exams-ai-security-management-exam-prep/", code: "START-AAISM", ...FREE_NOV_2026 },
   { coursePath: "/course/istqb-ct-ai-v2-0-ai-testing-certification-practice-exams/", code: "START-CTAI2", ...FREE_NOV_2026 },
   { coursePath: "/course/aws-certified-ai-business-strategist-aib-c01-practice-exams/", code: "START-AIBC01", ...FREE_NOV_2026 },
-  { coursePath: "/course/isaca-cobit-7-foundation-practice-exams-ex-cobit-2019/", code: "START-COBIT7", ...FREE_NOV_2026 },
   { coursePath: "/course/ai-201-practice-exams-salesforce-agentforce-specialist/", code: "START-AI201", ...FREE_NOV_2026 },
   { coursePath: "/course/ireb-cpre-foundation-level-330-270-uebungsfragen/", code: "START-IREB", ...FREE_NOV_2026 },
   { coursePath: "/course/cisa-practice-exams-information-systems-auditor/", code: "START-CISA", ...FREE_NOV_2026 },
   { coursePath: "/course/cissp-practice-exams-information-security-professional/", code: "START-CISSP", ...FREE_NOV_2026 },
 ];
+
+/**
+ * Best-price coupon for every course (Udemy coupon type "best_price": lowest allowed price, unlimited redemptions, 31 days).
+ * Uploaded with the bulk coupon tool for all courses listed in best-price-courses.json.
+ * A course-specific coupon above (e.g. a free code) takes precedence. Renew monthly with a new code and dates.
+ */
+export const bestPriceCoupon: Omit<CourseCoupon, "coursePath"> = {
+  code: "CERTRAMP-DEC26",
+  kind: "discount",
+  endsAt: "2027-01-14T08:00:00Z",
+  lastDay: "2027-01-13",
+};

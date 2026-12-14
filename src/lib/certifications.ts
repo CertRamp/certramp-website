@@ -11,7 +11,8 @@ import courses from "@/data/udemy-courses.json";
 import { categoryList, getCategoryByCsvName } from "@/config/categories";
 import { certificationDetails } from "@/config/certifications";
 import { getVendor } from "@/config/vendors";
-import { coupons, type CourseCoupon } from "@/config/coupons";
+import { bestPriceCoupon, coupons, type CourseCoupon } from "@/config/coupons";
+import bestPriceCourses from "@/config/best-price-courses.json";
 
 import type {
   CertificationStatus,
@@ -36,7 +37,11 @@ function withCoupon(url: string): { url: string; coupon: CourseCoupon | null } {
   } catch {
     return { url, coupon: null };
   }
-  const coupon = coupons.find((k) => parsed.pathname === k.coursePath && Date.parse(k.endsAt) > BUILD_TIME) ?? null;
+  const coupon =
+    coupons.find((k) => parsed.pathname === k.coursePath && Date.parse(k.endsAt) > BUILD_TIME) ??
+    (bestPriceCourses.includes(parsed.pathname) && Date.parse(bestPriceCoupon.endsAt) > BUILD_TIME
+      ? { ...bestPriceCoupon, coursePath: parsed.pathname }
+      : null);
   if (!coupon) return { url, coupon: null };
   parsed.searchParams.set("couponCode", coupon.code);
   return { url: parsed.toString(), coupon };
