@@ -25,6 +25,9 @@ export interface CourseCoupon {
 // Free targeted coupons created 2026-11-26 for the A-tier push list (start 2026-11-26 00:00 PST, end 2026-12-27 00:00 PST).
 const FREE_NOV_2026 = { kind: "free" as const, maxUses: 100, endsAt: "2026-12-27T08:00:00Z", lastDay: "2026-12-26" };
 
+// Free targeted coupons created 2026-12-14 for courses with traffic but no reviews yet (100 redemptions, 31 days, end 2027-01-14 ~16:16 UTC).
+const FREE_DEC_2026 = { kind: "free" as const, maxUses: 100, endsAt: "2027-01-14T16:00:00Z", lastDay: "2027-01-13" };
+
 export const coupons: CourseCoupon[] = [
   { coursePath: "/course/sap-c03-practice-exams-ex-sap-c02-aws-sa-pro/", code: "START-SAPC03", ...FREE_NOV_2026 },
   { coursePath: "/course/pmi-cpmai-practice-exams-ex-cpmai-v7-managing-ai/", code: "START-CPMAI", ...FREE_NOV_2026 },
@@ -46,6 +49,16 @@ export const coupons: CourseCoupon[] = [
   { coursePath: "/course/ireb-cpre-foundation-level-330-270-uebungsfragen/", code: "START-IREB", ...FREE_NOV_2026 },
   { coursePath: "/course/cisa-practice-exams-information-systems-auditor/", code: "START-CISA", ...FREE_NOV_2026 },
   { coursePath: "/course/cissp-practice-exams-information-security-professional/", code: "START-CISSP", ...FREE_NOV_2026 },
+  // Added 2026-12-14: first reviews for courses with traffic but no ratings.
+  { coursePath: "/course/sc-300-practice-exams-identity-and-access-admin/", code: "START-SC300", ...FREE_DEC_2026 },
+  { coursePath: "/course/ccao-f-practice-exams-claude-certified-associate/", code: "START-CCAOF", ...FREE_DEC_2026 },
+  { coursePath: "/course/az-305-practice-tests-azure-solutions-architect-expert/", code: "START-AZ305", ...FREE_DEC_2026 },
+  { coursePath: "/course/ccna-200-301-practice-exams-v20-cisco-ccna-mock-tests/", code: "START-CCNA2", ...FREE_DEC_2026 },
+  { coursePath: "/course/itil-4-foundation-6-simulacros-de-examen-en-espanol/", code: "START-ITIL4ES", ...FREE_DEC_2026 },
+  { coursePath: "/course/ab-900-praxistests-microsoft-365-copilot-admin/", code: "START-AB900DE", ...FREE_DEC_2026 },
+  { coursePath: "/course/itsm-foundation-v5-practice-exams-2026-240-questions/", code: "START-ITSM5", ...FREE_DEC_2026 },
+  { coursePath: "/course/sc-500-practice-exams-2026-cloud-ai-security-engineer/", code: "START-SC500", ...FREE_DEC_2026 },
+  { coursePath: "/course/isc2-cc-certified-in-cybersecurity-practice-exams-2026/", code: "START-ISC2CC", ...FREE_DEC_2026 },
 ];
 
 /**
