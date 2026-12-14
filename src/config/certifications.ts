@@ -7324,6 +7324,79 @@ export const certificationDetails: Record<string, CertificationDetails> = {
       description: "Databricks Data Engineer Professional practice exams: 60 questions, 120 minutes, Delta Lake, Unity Catalog, Lakeflow, streaming and CI/CD.",
     },
   },
+  // Descriptions added 14 Dec 2026 so these pages can be indexed. Based on the Udemy course content only; no exam facts claimed.
+  "ab-250": {
+    description:
+      "360 practice questions in six progressive mock exams for Microsoft AB-250: Dynamics 365 Contact Center AI Engineer. Practise channel setup, unified routing and Copilot decisions, and find out where you stand before you book the real exam.",
+    seo: {
+      title: "AB-250 Practice Exams: Dynamics 365 Contact Center AI Engineer",
+      description: "360 Microsoft AB-250 practice questions in six progressive mock exams: channels, unified routing, queues and Copilot in Dynamics 365 Contact Center, with explanations.",
+    },
+  },
+  "snowpro-mlops-mla-c01": {
+    description:
+      "390 practice questions in six progressive mock exams for Snowflake SnowPro Specialty: MLOps (MLA-C01, formerly MLA-B01). Work through feature engineering, the Feature Store, training compute and the Model Registry, from a first level check up to above exam level.",
+    seo: {
+      title: "SnowPro MLOps MLA-C01 Practice Exams",
+      description: "390 Snowflake MLA-C01 practice questions in six progressive mock exams: Feature Store, compute pools, ML Jobs, Model Registry and inference, with explanations.",
+    },
+  },
+  "isaca-cdpse": {
+    description:
+      "720 practice questions in six progressive mock exams for ISACA CDPSE: Certified Data Privacy Solutions Engineer. The questions cover all four domains of the exam content outline, from privacy-enhancing techniques to privacy by design across the data life cycle.",
+    seo: {
+      title: "CDPSE Practice Exams: Data Privacy Solutions Engineer",
+      description: "720 ISACA CDPSE practice questions in six progressive mock exams across all four domains: privacy-enhancing techniques, privacy by design and the data life cycle.",
+    },
+  },
+  "iso-22301-lead-implementer": {
+    description:
+      "480 scenario questions in six progressive mock exams for the PECB ISO 22301 Lead Implementer. Apply ISO 22301:2019 to real implementation decisions, from business impact analysis and RTO/RPO to exercising and improving a business continuity management system.",
+    seo: {
+      title: "ISO 22301 Lead Implementer Practice Exams",
+      description: "480 ISO 22301 Lead Implementer practice questions in six progressive mock exams: BCMS clauses, BIA, RTO, RPO and continuity strategies, with explanations.",
+    },
+  },
+  "ascm-cpim": {
+    description:
+      "900 practice questions in six progressive mock exams for ASCM CPIM 9.0: Certified in Planning and Inventory Management. The questions cover all nine content areas, including S&OP, master scheduling, MRP, capacity and inventory calculations.",
+    seo: {
+      title: "CPIM 9.0 Practice Exams: Planning and Inventory Management",
+      description: "900 ASCM CPIM 9.0 practice questions in six progressive mock exams: S&OP, MPS, MRP, capacity and inventory calculations, with explanations.",
+    },
+  },
+  "hrci-phr": {
+    description:
+      "690 scenario-based practice questions in six progressive mock exams for the HRCI PHR: Professional in Human Resources. Practise all seven domains of the 2024 outline and apply U.S. employment law such as FLSA, FMLA, ADA and Title VII to realistic workplace cases.",
+    seo: {
+      title: "PHR Practice Exams: Professional in Human Resources",
+      description: "690 HRCI PHR practice questions in six progressive mock exams on the 2024 outline: U.S. employment law, case studies and all seven domains, with explanations.",
+    },
+  },
+  "pl-300": {
+    description:
+      "360 practice questions in French in six progressive mock exams for Microsoft PL-300: Power BI Data Analyst. Practise Power Query, star-schema semantic models and DAX measures, from a first level check up to above exam level.",
+    seo: {
+      title: "PL-300 Practice Exams in French: Power BI Data Analyst",
+      description: "360 Microsoft PL-300 practice questions in French, in six progressive mock exams: Power Query, data modelling and DAX, with explanations.",
+    },
+  },
+  "databricks-machine-learning-associate": {
+    description:
+      "270 practice questions in six progressive mock exams for the Databricks Certified Machine Learning Associate. Practise MLflow experiment tracking, the Unity Catalog model registry, feature tables and Spark data preparation, from a first level check up to above exam level.",
+    seo: {
+      title: "Databricks Machine Learning Associate Practice Exams",
+      description: "270 Databricks ML Associate practice questions in six progressive mock exams: MLflow, Unity Catalog, feature tables and Spark ML, with explanations.",
+    },
+  },
+  "snowpro-architect-ara-c02": {
+    description:
+      "390 practice questions in six progressive mock exams for Snowflake SnowPro Advanced: Architect (ARA-C02, formerly ARA-C01). Make architecture decisions on security and governance, data sharing, recovery, and loading and transformation designs, up to above exam level.",
+    seo: {
+      title: "SnowPro Architect ARA-C02 Practice Exams",
+      description: "390 Snowflake ARA-C02 practice questions in six progressive mock exams: security, governance, data sharing, replication and data pipelines, with explanations.",
+    },
+  },
 };
 
 /* ───────────────────────────────────────────────────────────────────────────

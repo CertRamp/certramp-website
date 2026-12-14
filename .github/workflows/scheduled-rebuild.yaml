@@ -1,0 +1,33 @@
+# Rebuilds and redeploys the static site on a schedule, so time-based content
+# (coupon codes in src/config/coupons.ts, "last day" dates) switches without a manual push.
+#
+# It starts the existing IONOS "Deploy Now: Orchestration" workflow via workflow_dispatch,
+# so the IONOS-managed workflow files stay untouched.
+#
+# Times (UTC): coupons switch at 11:00 UTC and free coupons end at 08:00 UTC,
+# so the site is rebuilt shortly after each of these.
+
+name: "Scheduled rebuild"
+
+on:
+  schedule:
+    - cron: "17 8 * * *"
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: scheduled-rebuild
+  cancel-in-progress: false
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start "Deploy Now: Orchestration"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run certramp-website-orchestration.yaml --repo "${{ github.repository }}" --ref "${{ github.event.repository.default_branch }}"

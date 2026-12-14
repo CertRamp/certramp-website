@@ -4,6 +4,7 @@ import Link from "@/components/ui/Link";
 import { notFound } from "next/navigation";
 import { CertCta, UdemyCta } from "@/components/certification/CertCta";
 import { CourseNudge } from "@/components/certification/CourseNudge";
+import { NewsletterSignup } from "@/components/blocks/NewsletterSignup";
 import { VendorDisclaimer } from "@/components/certification/VendorDisclaimer";
 import { QuestionCard } from "@/components/content/QuestionCard";
 import { SourceList } from "@/components/content/ExamFactsList";
@@ -195,6 +196,7 @@ export default async function PracticeQuestionsPage({ params }: { params: Promis
       <Section tone="surface" labelledBy="more-title">
         <SectionHeader id="more-title" eyebrow="Keep preparing" title={`More ${cert.name} preparation`} />
         <StudyResources cert={cert} current="questions" className="mt-10" />
+        <NewsletterSignup location="practice-questions" className="mt-10 max-w-xl rounded-[var(--radius-card)] border border-line bg-white p-6" />
       </Section>
 
       <AuthorSection tone="white" certSlug={cert.slug} location="questions" />

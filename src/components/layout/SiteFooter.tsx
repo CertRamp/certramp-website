@@ -1,6 +1,8 @@
 import { readinessReviewPath } from "@/config/readiness-review";
 import Link from "@/components/ui/Link";
 import { Logo } from "@/components/brand/Logo";
+import { NewsletterSignup } from "@/components/blocks/NewsletterSignup";
+import { newsletterEnabled } from "@/config/newsletter";
 import { Val } from "@/components/ui/Placeholder";
 import { categoryList } from "@/config/categories";
 import { legalNav, mainNav, siteConfig } from "@/config/site";
@@ -103,6 +105,14 @@ export function SiteFooter() {
           </ul>
         </nav>
       </div>
+
+      {newsletterEnabled && (
+        <div className="border-t border-white/10">
+          <div className="container-page py-12">
+            <NewsletterSignup tone="dark" location="footer" className="max-w-xl" />
+          </div>
+        </div>
+      )}
 
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col gap-4 py-8 text-xs leading-relaxed sm:flex-row sm:items-start sm:justify-between">
