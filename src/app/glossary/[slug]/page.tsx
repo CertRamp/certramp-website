@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GlossaryView, glossaryCopy } from "@/components/blocks/GlossaryView";
 import { getCertification } from "@/lib/certifications";
-import { getAllCourseData, getCourseData, glossaryPath } from "@/lib/course-data";
+import { getAllCourseData, getCourseData, glossaryCanonical, glossaryPath } from "@/lib/course-data";
 import { buildMetadata } from "@/lib/seo";
 
 type Params = { slug: string };
@@ -24,9 +24,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return buildMetadata({
     title: l.seoTitle(cert.name),
     description: l.description(cert.name, data.glossary.terms.length),
-    path: glossaryPath(slug, locale),
+    path: glossaryPath(glossaryCanonical[slug] ?? slug, locale),
     locale,
-    languages: { en: glossaryPath(slug, "en"), de: glossaryPath(slug, "de") },
+    languages: { en: glossaryPath(glossaryCanonical[slug] ?? slug, "en"), de: glossaryPath(glossaryCanonical[slug] ?? slug, "de") },
   });
 }
 
