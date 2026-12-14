@@ -103,6 +103,8 @@ import { salesforceDataCon101Guide } from "./guides/salesforce-data-con-101";
 import { salesforceDataCon101Questions } from "./practice-questions/salesforce-data-con-101";
 import { salesforcePlatArch202Guide } from "./guides/salesforce-plat-arch-202";
 import { salesforcePlatArch202Questions } from "./practice-questions/salesforce-plat-arch-202";
+import { aiGovernanceV5Guide } from "./guides/ai-governance-v5";
+import { aiGovernanceV5Questions } from "./practice-questions/ai-governance-v5";
 import { iso27001LeadImplementerGuide } from "./guides/iso-27001-lead-implementer";
 import { iso27001LeadImplementerQuestions } from "./practice-questions/iso-27001-lead-implementer";
 import { comptiaSecurityPlus801Guide } from "./guides/comptia-security-plus-sy0-801";
@@ -275,6 +277,7 @@ export const guides: ExamGuide[] = [
   ab900Guide,
   ab730Guide,
   iso27001LeadImplementerGuide,
+  aiGovernanceV5Guide,
   salesforceDataCon101Guide,
   salesforcePlatArch202Guide,
   pmiCpmaiGuide,
@@ -374,6 +377,7 @@ export const questionSets: PracticeQuestionSet[] = [
   ab900Questions,
   ab730Questions,
   iso27001LeadImplementerQuestions,
+  aiGovernanceV5Questions,
   salesforceDataCon101Questions,
   salesforcePlatArch202Questions,
   pmiCpmaiQuestions,

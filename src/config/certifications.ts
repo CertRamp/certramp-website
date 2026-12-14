@@ -520,6 +520,32 @@ export const certificationDetails: Record<string, CertificationDetails> = {
       { title: "Good AI governance and capability models" },
       { title: "Regulation and other frameworks" },
     ],
+    // Exam record added 2026-12-14 from the PeopleCert exam page (40 MC, 90 min, 70%, open book, English, eight syllabus modules; no weights published there).
+    exam: {
+      officialName: "ITIL AI Governance (Version 5)",
+      questionCount: "40",
+      duration: "90 minutes",
+      format: "Multiple choice, open book",
+      passingScore: "70%",
+      languages: ["English"],
+      prerequisites: "None stated for the first attempt. Retakes require training through an accredited partner or ITIL Official eLearning.",
+      status: "current",
+      officialExamUrl: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-ai-governance-version-5-4234",
+      domains: [
+        { id: "d1", name: "ITIL, AI Governance, and AI Fundamentals" },
+        { id: "d2", name: "AI Opportunities and Threats" },
+        { id: "d3", name: "AI in Organizational Contexts" },
+        { id: "d4", name: "Good AI Governance" },
+        { id: "d5", name: "The ITIL AI Capability Model" },
+        { id: "d6", name: "The ITIL AI Governance Improvement Model" },
+        { id: "d7", name: "How Regulation Shapes AI Governance" },
+        { id: "d8", name: "AI Governance and Other Frameworks" },
+      ],
+      sources: [
+        { label: "PeopleCert: ITIL AI Governance (Version 5) exam page", url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-ai-governance-version-5-4234" },
+      ],
+      lastVerified: "2026-12-14",
+    },
     seo: {
       title: "AI Governance V5 Practice Exams",
       description:
