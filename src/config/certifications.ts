@@ -4873,14 +4873,25 @@ export const certificationDetails: Record<string, CertificationDetails> = {
     // Added 2026-11-25 for a newly published Udemy course. Exam length and time verified 2026-11-25 on the PMI-CPMAI product page on pmi.org. Domains and weights are in the Exam Content Outline PDF, which was not downloaded, so omitted.
     exam: {
       officialName: "PMI Certified Professional in Managing AI (PMI-CPMAI)",
-      questionCount: "120",
+      questionCount: "120 (100 scored, 20 unscored)",
       duration: "160 minutes",
+      examVersion: "Examination Content Outline, September 2025",
+      prerequisites: "Completion of the PMI-CPMAI Exam Prep Course is required to schedule the exam. No prior project management, technical or AI experience required; PMI membership not required.",
       status: "current",
       officialCertificationUrl: "https://www.pmi.org/shop/p-/digital-product/cognitive-project-management-in-ai-(cpmai)-v7---training-,-a-,-certification/cpmai-b-01",
+      // Domains, weights and eligibility from the Examination Content Outline PDF (checked 2026-12-14).
+      domains: [
+        { id: "d1", name: "Support Responsible and Trustworthy AI Efforts", weight: "15%" },
+        { id: "d2", name: "Identify Business Needs and Solutions", weight: "26%" },
+        { id: "d3", name: "Identify Data Needs", weight: "26%" },
+        { id: "d4", name: "Manage AI Model Development and Evaluation", weight: "16%" },
+        { id: "d5", name: "Operationalize AI Solution", weight: "17%" },
+      ],
       sources: [
         { label: "PMI: PMI-CPMAI certification and exam", url: "https://www.pmi.org/shop/p-/digital-product/cognitive-project-management-in-ai-(cpmai)-v7---training-,-a-,-certification/cpmai-b-01" },
+        { label: "PMI: PMI-CPMAI Examination Content Outline and Specifications (September 2025, PDF)", url: "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/pmicpmai-exam-content-outline2025-updated.pdf" },
       ],
-      lastVerified: "2026-11-25",
+      lastVerified: "2026-12-14",
     },
     seo: {
       title: "PMI-CPMAI Practice Exams",
