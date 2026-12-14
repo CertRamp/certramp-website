@@ -95,6 +95,8 @@ import { gcpDevopsGuide } from "./guides/google-cloud-professional-cloud-devops-
 import { gcpDevopsQuestions } from "./practice-questions/google-cloud-professional-cloud-devops-engineer";
 import { ab410Guide } from "./guides/ab-410";
 import { ab410Questions } from "./practice-questions/ab-410";
+import { iso9001LeadAuditorGuide } from "./guides/iso-9001-lead-auditor";
+import { iso9001LeadAuditorQuestions } from "./practice-questions/iso-9001-lead-auditor";
 import { iso27001LeadImplementerGuide } from "./guides/iso-27001-lead-implementer";
 import { iso27001LeadImplementerQuestions } from "./practice-questions/iso-27001-lead-implementer";
 import { comptiaSecurityPlus801Guide } from "./guides/comptia-security-plus-sy0-801";
@@ -273,6 +275,7 @@ export const guides: ExamGuide[] = [
   ccarPGuide,
   gcpDevopsGuide,
   ab410Guide,
+  iso9001LeadAuditorGuide,
   comptiaSecurityPlus801Guide,
   criscGuide,
   awsDvaC03Guide,
@@ -368,6 +371,7 @@ export const questionSets: PracticeQuestionSet[] = [
   ccarPQuestions,
   gcpDevopsQuestions,
   ab410Questions,
+  iso9001LeadAuditorQuestions,
   comptiaSecurityPlus801Questions,
   criscQuestions,
   awsDvaC03Questions,
