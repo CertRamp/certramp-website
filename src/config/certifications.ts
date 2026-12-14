@@ -4604,8 +4604,19 @@ export const certificationDetails: Record<string, CertificationDetails> = {
       prerequisites: "None for the exam. The Lead Auditor credential needs five years of work experience (two in quality management) and 300 hours of audit activity; lower credentials (Provisional Auditor, Auditor) need less.",
       status: "current",
       officialCertificationUrl: "https://pecb.com/en/education-and-certification-for-individuals/iso-9001/iso-9001-lead-auditor",
+      // Competency domains from the PECB course page (checked 2026-12-14). PECB publishes no weights there.
+      domains: [
+        { id: "d1", name: "Fundamental principles and concepts of a quality management system" },
+        { id: "d2", name: "Quality management system (QMS) requirements" },
+        { id: "d3", name: "Fundamental audit concepts and principles" },
+        { id: "d4", name: "Preparing an ISO 9001 audit" },
+        { id: "d5", name: "Conducting an ISO 9001 audit" },
+        { id: "d6", name: "Closing an ISO 9001 audit" },
+        { id: "d7", name: "Managing an ISO 9001 audit program" },
+      ],
       sources: [
         { label: "NSF: ISO 9001 Lead Auditor (PECB exam: 80 questions, 3 hours, open book)", url: "https://www.nsf.org/training/series/iso-9001-lead-auditor" },
+        { label: "PECB: ISO 9001 Lead Auditor (competency domains, credential requirements)", url: "https://pecb.com/en/education-and-certification-for-individuals/iso-9001/iso-9001-lead-auditor" },
         { label: "PECB: duration of exams", url: "https://support.pecb.com/what-is-the-duration-of-an-exam" },
         { label: "PECB: exam types (open-book and closed-book)", url: "https://help.pecb.com/index.php/faq/examination" },
         { label: "PECB: ISO 9001 Lead Auditor brochure", url: "https://pecb.com/pdf/brochures/iso-9001-lead-auditor-en.pdf" },
