@@ -11,7 +11,7 @@ import courses from "@/data/udemy-courses.json";
 import { categoryList, getCategoryByCsvName } from "@/config/categories";
 import { certificationDetails } from "@/config/certifications";
 import { getVendor } from "@/config/vendors";
-import { bestPriceCoupon, coupons, type CourseCoupon } from "@/config/coupons";
+import { coupons, siteWideCoupons, type CourseCoupon } from "@/config/coupons";
 import bestPriceCourses from "@/config/best-price-courses.json";
 
 import type {
@@ -39,9 +39,17 @@ function withCoupon(url: string): { url: string; coupon: CourseCoupon | null } {
   }
   const coupon =
     coupons.find((k) => parsed.pathname === k.coursePath && Date.parse(k.endsAt) > BUILD_TIME) ??
-    (bestPriceCourses.includes(parsed.pathname) && Date.parse(bestPriceCoupon.endsAt) > BUILD_TIME
-      ? { ...bestPriceCoupon, coursePath: parsed.pathname }
-      : null);
+    (() => {
+      if (!bestPriceCourses.includes(parsed.pathname)) return null;
+      // CERTRAMP-WINTER has no slot on the new DP-700 course (it keeps its free code until 2027-01-06).
+      const site = siteWideCoupons.find(
+        (k) =>
+          (!k.startsAt || Date.parse(k.startsAt) <= BUILD_TIME) &&
+          Date.parse(k.endsAt) > BUILD_TIME &&
+          !(k.code === "CERTRAMP-WINTER" && parsed.pathname === "/course/dp-700-practice-exams-microsoft-fabric-data-engineer-e/"),
+      );
+      return site ? { ...site, coursePath: parsed.pathname } : null;
+    })();
   if (!coupon) return { url, coupon: null };
   parsed.searchParams.set("couponCode", coupon.code);
   return { url: parsed.toString(), coupon };

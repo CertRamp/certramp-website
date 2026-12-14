@@ -14,6 +14,8 @@ export interface CourseCoupon {
   kind: "free" | "discount";
   /** Maximum redemptions, if limited. */
   maxUses?: number;
+  /** ISO timestamp when Udemy starts the coupon (optional; ignored before this time). */
+  startsAt?: string;
   /** ISO timestamp when Udemy ends the coupon. */
   endsAt: string;
   /** Last day the offer can be used, for display (YYYY-MM-DD). */
@@ -47,14 +49,13 @@ export const coupons: CourseCoupon[] = [
 ];
 
 /**
- * Best-price coupon for every course (Udemy coupon type "best_price": lowest allowed price, unlimited redemptions).
- * Note: Udemy runs best_price coupons for 5 days only (CERTRAMP-DEC26: 2026-12-14 03:00 PST to 2026-12-19 03:00 PST).
- * Uploaded with the bulk coupon tool for all courses listed in best-price-courses.json.
- * A course-specific coupon above (e.g. a free code) takes precedence. For longer runs use a custom_price coupon (31 days), as each new coupon uses one of 3 monthly slots per course.
+ * Site-wide discount coupons for every course in best-price-courses.json, uploaded with the bulk coupon tool.
+ * The first coupon active at build time is used; a course-specific coupon above (e.g. a free code) takes precedence.
+ * - CERTRAMP-DEC26: type best_price ($9.99 / €9.99), Udemy runs these for 5 days only.
+ * - CERTRAMP-WINTER: type custom_price 12.99, 31 days (not on the new DP-700 course, which had no coupon slot left in December).
+ * The site is static: rebuild after a switch date so the new code appears.
  */
-export const bestPriceCoupon: Omit<CourseCoupon, "coursePath"> = {
-  code: "CERTRAMP-DEC26",
-  kind: "discount",
-  endsAt: "2026-12-19T11:00:00Z",
-  lastDay: "2026-12-18",
-};
+export const siteWideCoupons: Omit<CourseCoupon, "coursePath">[] = [
+  { code: "CERTRAMP-DEC26", kind: "discount", startsAt: "2026-12-14T11:00:00Z", endsAt: "2026-12-19T11:00:00Z", lastDay: "2026-12-18" },
+  { code: "CERTRAMP-WINTER", kind: "discount", startsAt: "2026-12-19T11:00:00Z", endsAt: "2027-01-19T11:00:00Z", lastDay: "2027-01-18" },
+];
