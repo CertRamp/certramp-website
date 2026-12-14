@@ -4434,8 +4434,18 @@ export const certificationDetails: Record<string, CertificationDetails> = {
       prerequisites: "None for the exam. The Lead Auditor credential needs five years of work experience (two in environmental management) and 300 hours of audit activity; Provisional Auditor needs none.",
       status: "current",
       officialCertificationUrl: "https://pecb.com/en/education-and-certification-for-individuals/iso-14001/iso-14001-lead-auditor",
+      // Competency domains from the PECB course page (checked 2026-12-14). PECB publishes no weights there.
+      domains: [
+        { id: "d1", name: "Fundamental principles and concepts of an environmental management system" },
+        { id: "d2", name: "Environmental management system requirements" },
+        { id: "d3", name: "Fundamental audit concepts and principles" },
+        { id: "d4", name: "Preparing an ISO 14001 audit" },
+        { id: "d5", name: "Conducting an ISO 14001 audit" },
+        { id: "d6", name: "Closing an ISO 14001 audit" },
+        { id: "d7", name: "Managing an ISO 14001 audit program" },
+      ],
       sources: [
-        { label: "PECB: ISO 14001 Lead Auditor (credential requirements)", url: "https://pecb.com/en/education-and-certification-for-individuals/iso-14001/iso-14001-lead-auditor" },
+        { label: "PECB: ISO 14001 Lead Auditor (competency domains, credential requirements)", url: "https://pecb.com/en/education-and-certification-for-individuals/iso-14001/iso-14001-lead-auditor" },
         { label: "PECB: duration of exams", url: "https://support.pecb.com/what-is-the-duration-of-an-exam" },
         { label: "PECB: exam types (open-book and closed-book)", url: "https://help.pecb.com/index.php/faq/examination" },
       ],
