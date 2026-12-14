@@ -4622,7 +4622,36 @@ export const certificationDetails: Record<string, CertificationDetails> = {
     description:
       "420 practice questions in six practice tests for the Claude Certified Architect: Professional exam (CCAR-P), covering designing, building and operating production systems with Claude. Find your gaps before the real exam, with an explanation for every answer option.",
     fullName: "Claude Certified Architect: Professional (CCAR-P)",
-    // Added 2026-11-25 for a newly published Udemy course. Course facts only (question count from Udemy); exam facts not yet verified, so no exam record.
+    // Added 2026-11-25 for a newly published Udemy course. Exam facts verified 2026-12-14 against Anthropic's exam guide v1.1 (effective November 2026) and the Partner Academy certification FAQ.
+    // Domain weights omitted on purpose: guide v1.1 lists 17/13/19/16/14/14/7%, but several third-party sources report adjusted weights from 7 December 2026 that no official document read here confirms.
+    exam: {
+      officialName: "Claude Certified Architect – Professional",
+      examCode: "CCAR-P",
+      examVersion: "Exam guide version 1.1 (effective November 2026)",
+      questionCount: "63 items",
+      duration: "120 minutes (about 135 minutes total seat time)",
+      passingScore: "720 (scaled, 100–1,000)",
+      questionTypes: "Multiple choice and multiple response (each item states how many responses to select)",
+      delivery: "Pearson: online proctored (OnVUE) or at a Pearson test center",
+      prerequisites: "No mandatory prerequisites. Open only to staff of Claude Partner Network organizations. Recommended: 3+ years in systems architecture or platform engineering and 6+ months of hands-on production work with Claude or comparable LLM systems.",
+      status: "current",
+      officialCertificationUrl: "https://anthropic-partners.skilljar.com/claude-certified-architect-professional-certification",
+      officialExamUrl: "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf",
+      domains: [
+        { id: "d1", name: "Solution Design & Architecture" },
+        { id: "d2", name: "Claude Models, Prompting & Context Engineering" },
+        { id: "d3", name: "Integration" },
+        { id: "d4", name: "Evaluation, Testing & Optimization" },
+        { id: "d5", name: "Governance, Safety & Risk Management" },
+        { id: "d6", name: "Stakeholder Communication & Lifecycle Management" },
+        { id: "d7", name: "Developer Productivity & Operational Enablement" },
+      ],
+      sources: [
+        { label: "Anthropic: Claude Certified Architect – Professional Exam Guide v1.1 (PDF)", url: "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf" },
+        { label: "Anthropic Partner Academy: Certification FAQ", url: "https://anthropic-partners.skilljar.com/page/faq-certifications" },
+      ],
+      lastVerified: "2026-12-14",
+    },
     seo: {
       title: "CCAR-P Practice Exams: Claude Architect Professional",
       description: "420 practice questions in six timed tests for the Claude Certified Architect: Professional exam (CCAR-P), with an explanation for every answer option.",
