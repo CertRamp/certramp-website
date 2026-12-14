@@ -4711,10 +4711,20 @@ export const certificationDetails: Record<string, CertificationDetails> = {
       prerequisites: "None. Google recommends 3+ years of industry experience including 1 or more years designing and managing solutions using Google Cloud. Certification valid for 2 years.",
       status: "current",
       officialCertificationUrl: "https://cloud.google.com/learn/certification/machine-learning-engineer",
+      // Sections and weights from the current exam guide PDF (checked 2026-12-14).
+      domains: [
+        { id: "d1", name: "Architecting low-code AI solutions", weight: "~13%" },
+        { id: "d2", name: "Collaborating within and across teams to manage data and models", weight: "~16%" },
+        { id: "d3", name: "Scaling prototypes into ML models", weight: "~21%" },
+        { id: "d4", name: "Serving and scaling models", weight: "~20%" },
+        { id: "d5", name: "Automating and orchestrating ML pipelines", weight: "~18%" },
+        { id: "d6", name: "Monitoring AI solutions", weight: "~13%" },
+      ],
       sources: [
         { label: "Google Cloud: Professional Machine Learning Engineer certification", url: "https://cloud.google.com/learn/certification/machine-learning-engineer" },
+        { label: "Google Cloud: Professional Machine Learning Engineer exam guide (PDF)", url: "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf" },
       ],
-      lastVerified: "2026-11-25",
+      lastVerified: "2026-12-14",
     },
     seo: {
       title: "Google Cloud PMLE Practice Exams",
