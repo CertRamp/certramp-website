@@ -4775,10 +4775,20 @@ export const certificationDetails: Record<string, CertificationDetails> = {
       prerequisites: "None. Google recommends 3+ years of industry experience including 1+ years designing and managing production systems using Google Cloud. Certification valid for 2 years.",
       status: "current",
       officialCertificationUrl: "https://cloud.google.com/learn/certification/cloud-devops-engineer",
+      examVersion: "New exam guide for exams on or after 23 November 2026",
+      // Sections and weights from the new exam guide PDF (checked 2026-12-14).
+      domains: [
+        { id: "d1", name: "Establishing and bootstrapping foundational infrastructure and organizational governance", weight: "~18%" },
+        { id: "d2", name: "Building, implementing, and maintaining CI/CD pipelines, including continuous testing, for application, infrastructure, and ML workloads", weight: "~30%" },
+        { id: "d3", name: "Applying site reliability engineering practices", weight: "~18%" },
+        { id: "d4", name: "Implementing observability practices and troubleshooting issues", weight: "~22%" },
+        { id: "d5", name: "Optimizing performance and cost", weight: "~12%" },
+      ],
       sources: [
         { label: "Google Cloud: Professional Cloud DevOps Engineer certification", url: "https://cloud.google.com/learn/certification/cloud-devops-engineer" },
+        { label: "Google Cloud: Professional Cloud DevOps Engineer exam guide from 23 Nov 2026 (PDF)", url: "https://services.google.com/fh/files/misc/112326_professional_cloud_devops_engineer_exam_guide_english.pdf" },
       ],
-      lastVerified: "2026-11-25",
+      lastVerified: "2026-12-14",
     },
     seo: {
       title: "Google Cloud DevOps Engineer Practice Exams",
