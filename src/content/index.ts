@@ -121,6 +121,12 @@ import { az140Guide } from "./guides/az-140";
 import { az140Questions } from "./practice-questions/az-140";
 import { databricksDeProGuide } from "./guides/databricks-data-engineer-professional";
 import { databricksDeProQuestions } from "./practice-questions/databricks-data-engineer-professional";
+import { terraformPro002Guide } from "./guides/terraform-professional-002";
+import { terraformPro002Questions } from "./practice-questions/terraform-professional-002";
+import { cloudPlusCv0004Guide } from "./guides/comptia-cloud-plus-cv0-004";
+import { cloudPlusCv0004Questions } from "./practice-questions/comptia-cloud-plus-cv0-004";
+import { paloAltoNgfwEngineerGuide } from "./guides/palo-alto-ngfw-engineer";
+import { paloAltoNgfwEngineerQuestions } from "./practice-questions/palo-alto-ngfw-engineer";
 import { iso27001LeadImplementerGuide } from "./guides/iso-27001-lead-implementer";
 import { iso27001LeadImplementerQuestions } from "./practice-questions/iso-27001-lead-implementer";
 import { comptiaSecurityPlus801Guide } from "./guides/comptia-security-plus-sy0-801";
@@ -293,6 +299,9 @@ export const guides: ExamGuide[] = [
   ab900Guide,
   ab730Guide,
   iso27001LeadImplementerGuide,
+  terraformPro002Guide,
+  cloudPlusCv0004Guide,
+  paloAltoNgfwEngineerGuide,
   gcpPcseGuide,
   snowproCoreGuide,
   az140Guide,
@@ -401,6 +410,9 @@ export const questionSets: PracticeQuestionSet[] = [
   ab900Questions,
   ab730Questions,
   iso27001LeadImplementerQuestions,
+  terraformPro002Questions,
+  cloudPlusCv0004Questions,
+  paloAltoNgfwEngineerQuestions,
   gcpPcseQuestions,
   snowproCoreQuestions,
   az140Questions,
