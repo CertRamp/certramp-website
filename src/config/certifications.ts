@@ -7378,6 +7378,36 @@ export const certificationDetails: Record<string, CertificationDetails> = {
   "iso-22301-lead-implementer": {
     description:
       "480 scenario questions in six progressive mock exams for the PECB ISO 22301 Lead Implementer. Apply ISO 22301:2019 to real implementation decisions, from business impact analysis and RTO/RPO to exercising and improving a business continuity management system.",
+    fullName: "PECB Certified ISO 22301 Lead Implementer",
+    // Verified 2026-12-15 against the PECB ISO 22301 Lead Implementer course page and Candidate Handbook (multiple-choice, version 5.3).
+    // Duration and languages not stated on the pages read, so omitted. Weights derived from questions per domain (e.g. 18 of 80 = 22.5%).
+    exam: {
+      officialName: "PECB Certified ISO 22301 Lead Implementer",
+      examVersion: "Candidate Handbook version 5.3",
+      questionCount: "80",
+      format: "Multiple choice, open book (hard copy of ISO 22301, training course materials, personal notes and a hard copy dictionary allowed)",
+      passingScore: "70%",
+      questionTypes: "Multiple-choice questions with three options; standalone and scenario-based",
+      prerequisites:
+        "None to take the exam. The Lead Implementer credential requires 5 years of professional experience (2 in business continuity management), 300 hours of BCMS project activity and signing the PECB Code of Ethics; candidates with less experience can hold the Provisional Implementer or Implementer credential.",
+      status: "current",
+      officialCertificationUrl: "https://pecb.com/en/education-and-certification-for-individuals/iso-22301/iso-22301-lead-implementer",
+      officialExamUrl: "https://pecb.com/pdf/candidate-handbooks/pecb-candidate-handbook-iso-22301-lead-implementer-mc.pdf",
+      domains: [
+        { id: "d1", name: "Fundamental principles and concepts of a BCMS", weight: "10%" },
+        { id: "d2", name: "Initiation of a BCMS implementation", weight: "8.75%" },
+        { id: "d3", name: "Planning of a BCMS implementation based on ISO 22301", weight: "22.5%" },
+        { id: "d4", name: "Implementation of a BCMS based on ISO 22301", weight: "22.5%" },
+        { id: "d5", name: "Evaluation of the performance of a BCMS based on ISO 22301", weight: "15%" },
+        { id: "d6", name: "Continual improvement of a BCMS based on ISO 22301", weight: "12.5%" },
+        { id: "d7", name: "Preparation for a BCMS certification audit", weight: "8.75%" },
+      ],
+      sources: [
+        { label: "PECB: ISO 22301 Lead Implementer", url: "https://pecb.com/en/education-and-certification-for-individuals/iso-22301/iso-22301-lead-implementer" },
+        { label: "PECB: ISO 22301 Lead Implementer Candidate Handbook (PDF)", url: "https://pecb.com/pdf/candidate-handbooks/pecb-candidate-handbook-iso-22301-lead-implementer-mc.pdf" },
+      ],
+      lastVerified: "2026-12-15",
+    },
     seo: {
       title: "ISO 22301 Lead Implementer Practice Exams",
       description: "480 ISO 22301 Lead Implementer practice questions in six progressive mock exams: BCMS clauses, BIA, RTO, RPO and continuity strategies, with explanations.",
@@ -7394,6 +7424,27 @@ export const certificationDetails: Record<string, CertificationDetails> = {
   "hrci-phr": {
     description:
       "690 scenario-based practice questions in six progressive mock exams for the HRCI PHR: Professional in Human Resources. Practise all seven domains of the 2024 outline and apply U.S. employment law such as FLSA, FMLA, ADA and Title VII to realistic workplace cases.",
+    fullName: "HRCI Professional in Human Resources (PHR)",
+    // Verified 2026-12-15 against the HRCI PHR page. Not on the page, so omitted: passing score, outline effective date.
+    exam: {
+      officialName: "Professional in Human Resources (PHR)",
+      questionCount: "90 scored + 25 pretest questions",
+      duration: "2 hours, plus 30 minutes administration time",
+      prerequisites: "One of: at least 1 year of professional-level HR experience and a master's degree or higher; at least 2 years and a bachelor's degree; or at least 4 years of professional-level HR experience.",
+      status: "current",
+      officialCertificationUrl: "https://www.hrci.org/our-programs/our-certifications/phr",
+      domains: [
+        { id: "d1", name: "Business Management", weight: "14%", objectives: [] },
+        { id: "d2", name: "Workforce Planning and Talent Acquisition", weight: "14%", objectives: [] },
+        { id: "d3", name: "Learning and Development", weight: "10%", objectives: [] },
+        { id: "d4", name: "Total Rewards", weight: "15%", objectives: [] },
+        { id: "d5", name: "Employee Engagement", weight: "17%", objectives: [] },
+        { id: "d6", name: "Employee and Labor Relations", weight: "20%", objectives: [] },
+        { id: "d7", name: "HR Information Management", weight: "10%", objectives: [] },
+      ],
+      sources: [{ label: "HRCI: Professional in Human Resources (PHR)", url: "https://www.hrci.org/our-programs/our-certifications/phr" }],
+      lastVerified: "2026-12-15",
+    },
     seo: {
       title: "PHR Practice Exams: Professional in Human Resources",
       description: "690 HRCI PHR practice questions in six progressive mock exams on the 2024 outline: U.S. employment law, case studies and all seven domains, with explanations.",
