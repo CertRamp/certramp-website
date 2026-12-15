@@ -7376,6 +7376,34 @@ export const certificationDetails: Record<string, CertificationDetails> = {
   "pl-300": {
     description:
       "360 practice questions in French in six progressive mock exams for Microsoft PL-300: Power BI Data Analyst. Practise Power Query, star-schema semantic models and DAX measures, from a first level check up to above exam level.",
+    fullName: "Microsoft Certified: Power BI Data Analyst Associate",
+    // Verified 2026-12-15 against the Microsoft Learn PL-300 study guide (skills measured as of 20 April 2026)
+    // and the Power BI Data Analyst Associate certification page. No retirement notice.
+    // Not published, so omitted: question count, question types.
+    exam: {
+      officialName: "Exam PL-300: Microsoft Power BI Data Analyst",
+      examCode: "PL-300",
+      examVersion: "Skills measured as of 20 April 2026",
+      duration: "100 minutes",
+      passingScore: "700 or greater (scaled score)",
+      languages: ["English", "Japanese", "Chinese (Simplified)", "Korean", "German", "French", "Spanish", "Portuguese (Brazil)", "Chinese (Traditional)", "Italian"],
+      delivery: "Proctored exam",
+      prerequisites: "No formal prerequisites listed. The certification must be renewed every 12 months (free online assessment).",
+      status: "current",
+      officialCertificationUrl: "https://learn.microsoft.com/en-us/credentials/certifications/power-bi-data-analyst-associate/",
+      officialExamUrl: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300",
+      domains: [
+        { id: "d1", name: "Prepare the data", weight: "25–30%", objectives: ["Get or connect to data", "Profile and clean the data", "Transform and load the data"] },
+        { id: "d2", name: "Model the data", weight: "25–30%", objectives: ["Design and implement a data model", "Create model calculations by using DAX", "Optimize model performance"] },
+        { id: "d3", name: "Visualize and analyze the data", weight: "25–30%", objectives: ["Create reports", "Enhance reports for usability and storytelling", "Identify patterns and trends"] },
+        { id: "d4", name: "Manage and secure Power BI", weight: "15–20%", objectives: ["Create and manage workspaces and assets", "Secure and govern Power BI items"] },
+      ],
+      sources: [
+        { label: "Microsoft Learn: PL-300 study guide", url: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300" },
+        { label: "Microsoft Learn: Power BI Data Analyst Associate certification", url: "https://learn.microsoft.com/en-us/credentials/certifications/power-bi-data-analyst-associate/" },
+      ],
+      lastVerified: "2026-12-15",
+    },
     seo: {
       title: "PL-300 Practice Exams in French: Power BI Data Analyst",
       description: "360 Microsoft PL-300 practice questions in French, in six progressive mock exams: Power Query, data modelling and DAX, with explanations.",
