@@ -131,6 +131,10 @@ import { pl300Guide } from "./guides/pl-300";
 import { pl300Questions } from "./practice-questions/pl-300";
 import { cdpseGuide } from "./guides/isaca-cdpse";
 import { cdpseQuestions } from "./practice-questions/isaca-cdpse";
+import { phrGuide } from "./guides/hrci-phr";
+import { phrQuestions } from "./practice-questions/hrci-phr";
+import { iso22301LeadImplementerGuide } from "./guides/iso-22301-lead-implementer";
+import { iso22301LeadImplementerQuestions } from "./practice-questions/iso-22301-lead-implementer";
 import { iso27001LeadImplementerGuide } from "./guides/iso-27001-lead-implementer";
 import { iso27001LeadImplementerQuestions } from "./practice-questions/iso-27001-lead-implementer";
 import { comptiaSecurityPlus801Guide } from "./guides/comptia-security-plus-sy0-801";
@@ -303,6 +307,8 @@ export const guides: ExamGuide[] = [
   ab900Guide,
   ab730Guide,
   iso27001LeadImplementerGuide,
+  phrGuide,
+  iso22301LeadImplementerGuide,
   cdpseGuide,
   pl300Guide,
   terraformPro002Guide,
@@ -416,6 +422,8 @@ export const questionSets: PracticeQuestionSet[] = [
   ab900Questions,
   ab730Questions,
   iso27001LeadImplementerQuestions,
+  phrQuestions,
+  iso22301LeadImplementerQuestions,
   cdpseQuestions,
   pl300Questions,
   terraformPro002Questions,
