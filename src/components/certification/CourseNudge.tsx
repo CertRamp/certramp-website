@@ -16,20 +16,24 @@ export function CourseNudge({
   locale = "en",
   location,
   className,
+  text: customText,
 }: {
   cert: ResolvedCertification;
   course?: ResolvedCourse | null;
   locale?: "en" | "de";
   location: string;
   className?: string;
+  /** Replaces the default "How did you do?" text, e.g. on guide pages where nothing was answered yet. */
+  text?: string;
 }) {
   if (!course) return null;
   const questions = course.questions ?? cert.questionCount;
   const tests = cert.practiceExamCount;
   const text =
-    locale === "de"
+    customText ??
+    (locale === "de"
       ? `Wie sicher warst du? Die vollständigen Übungsprüfungen haben ${questions ? `${questions} Fragen in ` : ""}${tests} Tests: vom Einstufungstest über Prüfungsniveau (Test 4) bis darüber hinaus.`
-      : `How did you do? The full practice exams have ${questions ? `${questions} questions in ` : ""}${tests} tests: from a diagnostic start to real exam level (Test 4) and beyond.`;
+      : `How did you do? The full practice exams have ${questions ? `${questions} questions in ` : ""}${tests} tests: from a diagnostic start to real exam level (Test 4) and beyond.`);
   return (
     <aside
       aria-label={locale === "de" ? "Vollständige Übungsprüfungen" : "Full practice exams"}

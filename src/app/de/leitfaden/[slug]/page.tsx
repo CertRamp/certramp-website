@@ -1,3 +1,4 @@
+import { CourseNudge } from "@/components/certification/CourseNudge";
 import type { Metadata } from "next";
 import { OutlineBadge } from "@/components/certification/CertSections";
 import { AuthorSection } from "@/components/marketing/AuthorSection";
@@ -245,6 +246,18 @@ export default async function DeGuidePage({
                       </li>
                     ))}
                   </ol>
+                )}
+                {s.id === "study-plan" && (
+                  <CourseNudge
+                    cert={cert}
+                    course={germanCourse}
+                    locale="de"
+                    location="de-guide-inline"
+                    className="mt-6"
+                    text={`Üben unter Prüfungsbedingungen ist der Schritt, den die meisten Lernpläne auslassen. Die vollständigen ${name}-Übungsprüfungen bieten dir ${
+                      (germanCourse.questions ?? cert.questionCount) ? `${germanCourse.questions ?? cert.questionCount} Fragen in ` : ""
+                    }${cert.practiceExamCount} Tests, vom Einstufungstest bis über Prüfungsniveau.`}
+                  />
                 )}
               </section>
             ))}
