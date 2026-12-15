@@ -30,7 +30,7 @@ import { Section, SectionHeader } from "@/components/ui/Section";
 import { certificationFaqTemplate } from "@/config/faq";
 import { getAllCertifications, getCertification, isIndexable, toCardData } from "@/lib/certifications";
 import { fill, formatDate } from "@/lib/format";
-import { getResources } from "@/lib/content";
+import { getGuide, getQuestionSet, getResources } from "@/lib/content";
 import { getDe } from "@/lib/content-de";
 import { getExamChanges } from "@/lib/exam-changes";
 import { certificationProductSchema, credentialSchema, faqSchema } from "@/lib/schema";
@@ -75,6 +75,10 @@ export default async function CertificationPage({ params }: { params: Promise<Pa
   const productLd = certificationProductSchema(cert);
   const credentialLd = credentialSchema(cert);
   const resources = getResources(cert.slug);
+  // Exam-specific text for the resources block: the guide summary and one sample question (the first of
+  // the free set), so each exam page carries content of its own instead of only shared template text.
+  const guide = getGuide(cert.slug);
+  const sample = getQuestionSet(cert.slug)?.questions[0];
   const data = getCourseData(cert.slug);
   const hasResources = Boolean(resources.guide || resources.questions || getDe(cert.slug));
   // Rotate through the category (the next certs after this one, wrapping around) so every exam page
@@ -170,9 +174,28 @@ export default async function CertificationPage({ params }: { params: Promise<Pa
             id="resources-title"
             eyebrow="Free study resources"
             title={`Free ${cert.name} exam prep`}
-            intro="Start with the exam guide and free practice questions before you take the full practice exams."
+            intro={guide?.summary ?? "Start with the exam guide and free practice questions before you take the full practice exams."}
           />
           <StudyResources cert={cert} current="exam" className="mt-10" />
+          {sample && (
+            <div className="mt-10 max-w-3xl rounded-[var(--radius-card)] border border-line bg-white p-6 sm:p-8">
+              <p className="font-display text-sm font-semibold text-accent-600">Sample question</p>
+              <p className="mt-3 text-lg font-semibold text-ink">{sample.question}</p>
+              <ol className="mt-4 space-y-2 text-[0.9375rem] leading-relaxed text-body">
+                {sample.options.map((o) => (
+                  <li key={o.id}>
+                    <span className="font-semibold">{o.id}.</span> {o.text}
+                  </li>
+                ))}
+              </ol>
+              <details className="mt-5">
+                <summary className="cursor-pointer font-display font-semibold text-accent-600">Show answer</summary>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-body">
+                  <span className="font-semibold text-ink">Answer {sample.answer}.</span> {sample.explanation}
+                </p>
+              </details>
+            </div>
+          )}
         </Section>
       )}
 
