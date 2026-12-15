@@ -147,6 +147,10 @@ import { ab731Guide } from "./guides/ab-731";
 import { ab731Questions } from "./practice-questions/ab-731";
 import { ab400Guide } from "./guides/ab-400";
 import { ab400Questions } from "./practice-questions/ab-400";
+import { paloAltoNetsecAnalystGuide } from "./guides/palo-alto-netsec-analyst";
+import { paloAltoNetsecAnalystQuestions } from "./practice-questions/palo-alto-netsec-analyst";
+import { paloAltoNetsecProGuide } from "./guides/palo-alto-netsec-pro";
+import { paloAltoNetsecProQuestions } from "./practice-questions/palo-alto-netsec-pro";
 import { iso27001LeadImplementerGuide } from "./guides/iso-27001-lead-implementer";
 import { iso27001LeadImplementerQuestions } from "./practice-questions/iso-27001-lead-implementer";
 import { comptiaSecurityPlus801Guide } from "./guides/comptia-security-plus-sy0-801";
@@ -319,6 +323,8 @@ export const guides: ExamGuide[] = [
   ab900Guide,
   ab730Guide,
   iso27001LeadImplementerGuide,
+  paloAltoNetsecAnalystGuide,
+  paloAltoNetsecProGuide,
   az802Guide,
   ab731Guide,
   ab400Guide,
@@ -440,6 +446,8 @@ export const questionSets: PracticeQuestionSet[] = [
   ab900Questions,
   ab730Questions,
   iso27001LeadImplementerQuestions,
+  paloAltoNetsecAnalystQuestions,
+  paloAltoNetsecProQuestions,
   az802Questions,
   ab731Questions,
   ab400Questions,
