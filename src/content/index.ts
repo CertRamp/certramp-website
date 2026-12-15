@@ -113,6 +113,14 @@ import { awsDeaC01Guide } from "./guides/aws-dea-c01";
 import { awsDeaC01Questions } from "./practice-questions/aws-dea-c01";
 import { ccarFGuide } from "./guides/claude-certified-architect-ccar-f";
 import { ccarFQuestions } from "./practice-questions/claude-certified-architect-ccar-f";
+import { gcpPcseGuide } from "./guides/google-cloud-professional-cloud-security-engineer";
+import { gcpPcseQuestions } from "./practice-questions/google-cloud-professional-cloud-security-engineer";
+import { snowproCoreGuide } from "./guides/snowpro-core-cof-c03";
+import { snowproCoreQuestions } from "./practice-questions/snowpro-core-cof-c03";
+import { az140Guide } from "./guides/az-140";
+import { az140Questions } from "./practice-questions/az-140";
+import { databricksDeProGuide } from "./guides/databricks-data-engineer-professional";
+import { databricksDeProQuestions } from "./practice-questions/databricks-data-engineer-professional";
 import { iso27001LeadImplementerGuide } from "./guides/iso-27001-lead-implementer";
 import { iso27001LeadImplementerQuestions } from "./practice-questions/iso-27001-lead-implementer";
 import { comptiaSecurityPlus801Guide } from "./guides/comptia-security-plus-sy0-801";
@@ -285,6 +293,10 @@ export const guides: ExamGuide[] = [
   ab900Guide,
   ab730Guide,
   iso27001LeadImplementerGuide,
+  gcpPcseGuide,
+  snowproCoreGuide,
+  az140Guide,
+  databricksDeProGuide,
   ckaGuide,
   cksGuide,
   awsDeaC01Guide,
@@ -389,6 +401,10 @@ export const questionSets: PracticeQuestionSet[] = [
   ab900Questions,
   ab730Questions,
   iso27001LeadImplementerQuestions,
+  gcpPcseQuestions,
+  snowproCoreQuestions,
+  az140Questions,
+  databricksDeProQuestions,
   ckaQuestions,
   cksQuestions,
   awsDeaC01Questions,
