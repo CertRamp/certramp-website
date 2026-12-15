@@ -141,6 +141,12 @@ import { dp750Guide } from "./guides/dp-750";
 import { dp750Questions } from "./practice-questions/dp-750";
 import { dp800Guide } from "./guides/dp-800";
 import { dp800Questions } from "./practice-questions/dp-800";
+import { az802Guide } from "./guides/az-802";
+import { az802Questions } from "./practice-questions/az-802";
+import { ab731Guide } from "./guides/ab-731";
+import { ab731Questions } from "./practice-questions/ab-731";
+import { ab400Guide } from "./guides/ab-400";
+import { ab400Questions } from "./practice-questions/ab-400";
 import { iso27001LeadImplementerGuide } from "./guides/iso-27001-lead-implementer";
 import { iso27001LeadImplementerQuestions } from "./practice-questions/iso-27001-lead-implementer";
 import { comptiaSecurityPlus801Guide } from "./guides/comptia-security-plus-sy0-801";
@@ -313,6 +319,9 @@ export const guides: ExamGuide[] = [
   ab900Guide,
   ab730Guide,
   iso27001LeadImplementerGuide,
+  az802Guide,
+  ab731Guide,
+  ab400Guide,
   ai300Guide,
   dp750Guide,
   dp800Guide,
@@ -431,6 +440,9 @@ export const questionSets: PracticeQuestionSet[] = [
   ab900Questions,
   ab730Questions,
   iso27001LeadImplementerQuestions,
+  az802Questions,
+  ab731Questions,
+  ab400Questions,
   ai300Questions,
   dp750Questions,
   dp800Questions,
