@@ -127,6 +127,8 @@ import { cloudPlusCv0004Guide } from "./guides/comptia-cloud-plus-cv0-004";
 import { cloudPlusCv0004Questions } from "./practice-questions/comptia-cloud-plus-cv0-004";
 import { paloAltoNgfwEngineerGuide } from "./guides/palo-alto-ngfw-engineer";
 import { paloAltoNgfwEngineerQuestions } from "./practice-questions/palo-alto-ngfw-engineer";
+import { pl300Guide } from "./guides/pl-300";
+import { pl300Questions } from "./practice-questions/pl-300";
 import { iso27001LeadImplementerGuide } from "./guides/iso-27001-lead-implementer";
 import { iso27001LeadImplementerQuestions } from "./practice-questions/iso-27001-lead-implementer";
 import { comptiaSecurityPlus801Guide } from "./guides/comptia-security-plus-sy0-801";
@@ -299,6 +301,7 @@ export const guides: ExamGuide[] = [
   ab900Guide,
   ab730Guide,
   iso27001LeadImplementerGuide,
+  pl300Guide,
   terraformPro002Guide,
   cloudPlusCv0004Guide,
   paloAltoNgfwEngineerGuide,
@@ -410,6 +413,7 @@ export const questionSets: PracticeQuestionSet[] = [
   ab900Questions,
   ab730Questions,
   iso27001LeadImplementerQuestions,
+  pl300Questions,
   terraformPro002Questions,
   cloudPlusCv0004Questions,
   paloAltoNgfwEngineerQuestions,
