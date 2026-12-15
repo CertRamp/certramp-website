@@ -105,6 +105,14 @@ import { salesforcePlatArch202Guide } from "./guides/salesforce-plat-arch-202";
 import { salesforcePlatArch202Questions } from "./practice-questions/salesforce-plat-arch-202";
 import { aiGovernanceV5Guide } from "./guides/ai-governance-v5";
 import { aiGovernanceV5Questions } from "./practice-questions/ai-governance-v5";
+import { ckaGuide } from "./guides/cka";
+import { ckaQuestions } from "./practice-questions/cka";
+import { cksGuide } from "./guides/cks";
+import { cksQuestions } from "./practice-questions/cks";
+import { awsDeaC01Guide } from "./guides/aws-dea-c01";
+import { awsDeaC01Questions } from "./practice-questions/aws-dea-c01";
+import { ccarFGuide } from "./guides/claude-certified-architect-ccar-f";
+import { ccarFQuestions } from "./practice-questions/claude-certified-architect-ccar-f";
 import { iso27001LeadImplementerGuide } from "./guides/iso-27001-lead-implementer";
 import { iso27001LeadImplementerQuestions } from "./practice-questions/iso-27001-lead-implementer";
 import { comptiaSecurityPlus801Guide } from "./guides/comptia-security-plus-sy0-801";
@@ -277,6 +285,10 @@ export const guides: ExamGuide[] = [
   ab900Guide,
   ab730Guide,
   iso27001LeadImplementerGuide,
+  ckaGuide,
+  cksGuide,
+  awsDeaC01Guide,
+  ccarFGuide,
   aiGovernanceV5Guide,
   salesforceDataCon101Guide,
   salesforcePlatArch202Guide,
@@ -377,6 +389,10 @@ export const questionSets: PracticeQuestionSet[] = [
   ab900Questions,
   ab730Questions,
   iso27001LeadImplementerQuestions,
+  ckaQuestions,
+  cksQuestions,
+  awsDeaC01Questions,
+  ccarFQuestions,
   aiGovernanceV5Questions,
   salesforceDataCon101Questions,
   salesforcePlatArch202Questions,
