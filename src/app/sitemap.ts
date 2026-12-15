@@ -14,6 +14,23 @@ import { getAllComparisons, getAllCourseData, glossaryCanonical, glossaryPath, q
  * sitemap.xml — generated from the certification catalogue.
  * Placeholder certifications and unreviewed legal pages are excluded automatically.
  */
+/**
+ * Last material change to a page TEMPLATE, as opposed to its data. A page's <lastmod> is the newer of
+ * its own date and its template's, so template-wide content changes reach search engines and IndexNow
+ * (scripts/indexnow.mjs only submits URLs whose <lastmod> changed). Bump only for changes readers see.
+ *   examPage 2026-12-15: shared boilerplate cut (#45), guide summary and sample question (#60)
+ *   guide    2026-12-15: inline course pointer after the study plan (#61)
+ */
+const TEMPLATE_UPDATED = { examPage: "2026-12-15", guide: "2026-12-15" } as const;
+
+function newest(...dates: (string | Date | null | undefined)[]): string | undefined {
+  const iso = dates
+    .filter((d): d is string | Date => Boolean(d))
+    .map((d) => (typeof d === "string" ? d : d.toISOString()).slice(0, 10))
+    .sort();
+  return iso.at(-1);
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const certs = getAllCertifications().filter(isIndexable);
   const latest = certs
@@ -46,7 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const certPages: MetadataRoute.Sitemap = certs.map((c) => ({
     url: absoluteUrl(c.path),
-    ...(c.lastReviewed ? { lastModified: c.lastReviewed } : {}),
+    lastModified: newest(c.lastReviewed, TEMPLATE_UPDATED.examPage),
     changeFrequency: "monthly",
     priority: 0.9,
   }));
@@ -57,7 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const guides: MetadataRoute.Sitemap = getAllGuides().map(({ guide }) => ({
     url: absoluteUrl(guidePath(guide.slug)),
-    lastModified: guide.updated,
+    lastModified: newest(guide.updated, TEMPLATE_UPDATED.guide),
     changeFrequency: "monthly",
     priority: 0.8,
   }));
@@ -73,7 +90,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ? [
         { url: absoluteUrl(deHubPath), changeFrequency: "monthly", priority: 0.7 },
         ...de.flatMap(({ de: d }) => [
-          { url: absoluteUrl(deGuidePath(d.slug)), lastModified: d.guide.updated, changeFrequency: "monthly" as const, priority: 0.8 },
+          { url: absoluteUrl(deGuidePath(d.slug)), lastModified: newest(d.guide.updated, TEMPLATE_UPDATED.guide), changeFrequency: "monthly" as const, priority: 0.8 },
           { url: absoluteUrl(deQuestionsPath(d.slug)), lastModified: d.questions.updated, changeFrequency: "monthly" as const, priority: 0.8 },
         ]),
       ]
