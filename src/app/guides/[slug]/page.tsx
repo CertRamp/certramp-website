@@ -1,3 +1,4 @@
+import { CourseNudge } from "@/components/certification/CourseNudge";
 import type { Metadata } from "next";
 import { AuthorSection } from "@/components/marketing/AuthorSection";
 import Link from "@/components/ui/Link";
@@ -188,9 +189,18 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
                   </ol>
                 )}
                 {s.id === "study-plan" && (
-                  <p className="mt-5 text-[0.9375rem] leading-relaxed text-muted">
-                    The CertRamp {cert.name} practice exams follow the same idea: six tests whose difficulty rises from a diagnostic to
-                    beyond exam level. <Link href={cert.path} className="font-semibold text-accent-600 underline-offset-2 hover:underline">See how the {cert.name} practice exams work</Link>.
+                  <CourseNudge
+                    cert={cert}
+                    location="guide-inline"
+                    className="mt-6"
+                    text={`Practising under exam conditions is the step most study plans skip. The full ${cert.name} practice exams give you ${
+                      (cert.primaryCourse?.questions ?? cert.questionCount) ? `${cert.primaryCourse?.questions ?? cert.questionCount} questions in ` : ""
+                    }${cert.practiceExamCount} tests, from a diagnostic start to real exam level and beyond.`}
+                  />
+                )}
+                {s.id === "study-plan" && (
+                  <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">
+                    <Link href={cert.path} className="font-semibold text-accent-600 underline-offset-2 hover:underline">See how the {cert.name} practice exams work</Link>
                   </p>
                 )}
               </section>
