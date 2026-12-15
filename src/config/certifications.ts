@@ -7344,6 +7344,32 @@ export const certificationDetails: Record<string, CertificationDetails> = {
   "isaca-cdpse": {
     description:
       "720 practice questions in six progressive mock exams for ISACA CDPSE: Certified Data Privacy Solutions Engineer. The questions cover all four domains of the exam content outline, from privacy-enhancing techniques to privacy by design across the data life cycle.",
+    fullName: "ISACA Certified Data Privacy Solutions Engineer (CDPSE)",
+    // Verified 2026-12-15 against the ISACA CDPSE page, the CDPSE exam content outline page (4 domains, effective 2025)
+    // and the ISACA Exam Candidate Guide v1.26. No announced change.
+    exam: {
+      officialName: "Certified Data Privacy Solutions Engineer (CDPSE)",
+      questionCount: "120 multiple-choice questions",
+      duration: "3.5 hours (210 minutes)",
+      passingScore: "450 or higher (scale 200–800)",
+      languages: ["English", "Chinese (Simplified)"],
+      prerequisites: "None to sit the exam. To apply for certification (within five years of passing): three or more years of experience in privacy governance, privacy risk management and compliance, data life cycle management and/or privacy engineering.",
+      status: "current",
+      officialCertificationUrl: "https://www.isaca.org/credentialing/cdpse",
+      officialExamUrl: "https://www.isaca.org/credentialing/cdpse/cdpse-exam-content-outline",
+      domains: [
+        { id: "d1", name: "Privacy Governance", weight: "20%", objectives: ["Privacy Governance", "Privacy Operations"] },
+        { id: "d2", name: "Privacy Risk Management and Compliance", weight: "18%", objectives: ["Risk Management", "Compliance"] },
+        { id: "d3", name: "Data Life Cycle Management", weight: "23%", objectives: ["Data Collection and Processing", "Data Persistence and Destruction"] },
+        { id: "d4", name: "Privacy Engineering", weight: "39%", objectives: ["Technology Stacks", "Privacy-Related Security Controls", "Privacy Controls"] },
+      ],
+      sources: [
+        { label: "ISACA: CDPSE certification", url: "https://www.isaca.org/credentialing/cdpse" },
+        { label: "ISACA: CDPSE exam content outline", url: "https://www.isaca.org/credentialing/cdpse/cdpse-exam-content-outline" },
+        { label: "ISACA: Exam Candidate Guide (PDF)", url: "https://www.isaca.org/en/credentialing/-/media/fa494652c5f149289af38cef18328650.ashx" },
+      ],
+      lastVerified: "2026-12-15",
+    },
     seo: {
       title: "CDPSE Practice Exams: Data Privacy Solutions Engineer",
       description: "720 ISACA CDPSE practice questions in six progressive mock exams across all four domains: privacy-enhancing techniques, privacy by design and the data life cycle.",
