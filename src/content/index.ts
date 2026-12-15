@@ -151,6 +151,10 @@ import { paloAltoNetsecAnalystGuide } from "./guides/palo-alto-netsec-analyst";
 import { paloAltoNetsecAnalystQuestions } from "./practice-questions/palo-alto-netsec-analyst";
 import { paloAltoNetsecProGuide } from "./guides/palo-alto-netsec-pro";
 import { paloAltoNetsecProQuestions } from "./practice-questions/palo-alto-netsec-pro";
+import { istqbCtalTmGuide } from "./guides/istqb-ctal-tm";
+import { istqbCtalTmQuestions } from "./practice-questions/istqb-ctal-tm";
+import { mo200Guide } from "./guides/mo-200";
+import { mo200Questions } from "./practice-questions/mo-200";
 import { iso27001LeadImplementerGuide } from "./guides/iso-27001-lead-implementer";
 import { iso27001LeadImplementerQuestions } from "./practice-questions/iso-27001-lead-implementer";
 import { comptiaSecurityPlus801Guide } from "./guides/comptia-security-plus-sy0-801";
@@ -323,6 +327,8 @@ export const guides: ExamGuide[] = [
   ab900Guide,
   ab730Guide,
   iso27001LeadImplementerGuide,
+  istqbCtalTmGuide,
+  mo200Guide,
   paloAltoNetsecAnalystGuide,
   paloAltoNetsecProGuide,
   az802Guide,
@@ -446,6 +452,8 @@ export const questionSets: PracticeQuestionSet[] = [
   ab900Questions,
   ab730Questions,
   iso27001LeadImplementerQuestions,
+  istqbCtalTmQuestions,
+  mo200Questions,
   paloAltoNetsecAnalystQuestions,
   paloAltoNetsecProQuestions,
   az802Questions,
