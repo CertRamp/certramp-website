@@ -14,6 +14,15 @@ export interface ExamChangeDetailPage {
   description: string;
   intro: string;
   faq: { q: string; a: string }[];
+  /** Optional German edition under /de/pruefungsaenderungen/<slug>/ (only where a German course exists). */
+  de?: {
+    slug: string;
+    title: string;
+    seoTitle: string;
+    description: string;
+    intro: string;
+    faq: { q: string; a: string }[];
+  };
 }
 
 export const examChangeDetailPages: ExamChangeDetailPage[] = [
@@ -120,6 +129,20 @@ export const examChangeDetailPages: ExamChangeDetailPage[] = [
         a: "120 minutes and a passing score of 700 or greater, offered in 13 languages. Its skill areas include containerised solutions, AI solutions with Azure data services, connecting to Azure services, and securing, monitoring and troubleshooting solutions.",
       },
     ],
+    de: {
+      slug: "az-204-eingestellt",
+      title: "AZ-204 eingestellt: AI-200 ist die neue Azure-Entwicklerprüfung",
+      seoTitle: "AZ-204 eingestellt: AI-200 ist der Nachfolger",
+      description:
+        "AZ-204 und die Zertifizierung Azure Developer Associate wurden am 31. Juli 2026 eingestellt. Microsoft nennt AI-200 als Nachfolger. Termine und Prüfungsdaten.",
+      intro:
+        "Microsoft hat die langjährige Azure-Entwicklerprüfung AZ-204 eingestellt und verweist auf AI-200. Hier sind die Termine, die Eckdaten von AI-200 und was du tun solltest, wenn du jetzt anfängst.",
+      faq: [
+        { q: "Wann wurde AZ-204 eingestellt?", a: "AZ-204 und die Zertifizierung Azure Developer Associate wurden am 31. Juli 2026 eingestellt. Die Prüfung kann weder abgelegt noch verlängert werden." },
+        { q: "Was ersetzt AZ-204?", a: "Prüfung AI-200: Developing AI Cloud Solutions on Azure. Sie führt zu Microsoft Certified: Azure AI Cloud Developer Associate und ist laut Microsoft Partner Center seit 9. Juli 2026 verfügbar." },
+        { q: "Gibt es AI-200 auf Deutsch?", a: "Ja. AI-200 wird in 13 Sprachen angeboten, darunter Deutsch. Die Prüfung dauert 120 Minuten, bestanden ist sie ab 700 Punkten." },
+      ],
+    },
   },
   {
     slug: "az-500-retirement",
@@ -144,6 +167,20 @@ export const examChangeDetailPages: ExamChangeDetailPage[] = [
         a: "120 minutes and a passing score of 700 or greater, offered in 10 languages. The largest skill area is Secure storage, databases, and networking (25–30%); identity and governance, compute, and security posture are 20–25% each.",
       },
     ],
+    de: {
+      slug: "az-500-eingestellt",
+      title: "AZ-500 eingestellt: SC-500 ist die neue Azure-Security-Prüfung",
+      seoTitle: "AZ-500 eingestellt: SC-500 ist der Nachfolger",
+      description:
+        "AZ-500, die Zertifizierung und die Verlängerung wurden am 31. August 2026 eingestellt. SC-500 (Cloud and AI Security Engineer Associate) ersetzt sie. Termine und Prüfungsdaten.",
+      intro:
+        "Microsoft hat die Prüfung AZ-500 für Azure Security Engineers durch SC-500 ersetzt, die auch KI-Sicherheit abdeckt. Hier sind die offiziellen Termine und die Inhalte der neuen Prüfung.",
+      faq: [
+        { q: "Wann wurde AZ-500 eingestellt?", a: "AZ-500, die Zertifizierung Azure Security Engineer Associate und das Verlängerungs-Assessment wurden am 31. August 2026 eingestellt." },
+        { q: "Was ersetzt AZ-500?", a: "SC-500. Sie führt zu Microsoft Certified: Cloud and AI Security Engineer Associate und ist laut Microsoft Partner Center seit 21. Juli 2026 verfügbar." },
+        { q: "Gibt es SC-500 auf Deutsch?", a: "Ja. SC-500 wird in 10 Sprachen angeboten, darunter Deutsch. Die Prüfung dauert 120 Minuten, bestanden ist sie ab 700 Punkten. Der größte Bereich ist Secure storage, databases, and networking mit 25–30 %." },
+      ],
+    },
   },
   {
     slug: "ai-102-retirement",
@@ -168,6 +205,20 @@ export const examChangeDetailPages: ExamChangeDetailPage[] = [
         a: "120 minutes and a passing score of 700 or greater, offered in 10 languages. Implement generative AI and agentic solutions is the largest skill area at 30–35%, followed by Plan and manage an Azure AI solution at 25–30%.",
       },
     ],
+    de: {
+      slug: "ai-102-eingestellt",
+      title: "AI-102 eingestellt: AI-103 ist die neue Azure-AI-Prüfung",
+      seoTitle: "AI-102 eingestellt: AI-103 ist der Nachfolger",
+      description:
+        "AI-102 und die Zertifizierung Azure AI Engineer Associate wurden am 30. Juni 2026 eingestellt. AI-103 (Azure AI Apps and Agents Developer Associate) ersetzt sie. Termine und Prüfungsdaten.",
+      intro:
+        "Microsoft hat AI-102 durch AI-103 ersetzt, die sich auf generative KI-Apps und Agenten konzentriert. Hier sind die offiziellen Termine und worauf du dich jetzt vorbereiten solltest.",
+      faq: [
+        { q: "Wann wurde AI-102 eingestellt?", a: "AI-102 und die Zertifizierung Azure AI Engineer Associate wurden am 30. Juni 2026 eingestellt." },
+        { q: "Was ersetzt AI-102?", a: "Prüfung AI-103: Developing AI Apps and Agents on Azure. Sie führt zu Microsoft Certified: Azure AI Apps and Agents Developer Associate." },
+        { q: "Gibt es AI-103 auf Deutsch?", a: "Ja. AI-103 wird in 10 Sprachen angeboten, darunter Deutsch. Die Prüfung dauert 120 Minuten, bestanden ist sie ab 700 Punkten. Der größte Bereich ist Implement generative AI and agentic solutions mit 30–35 %." },
+      ],
+    },
   },
   {
     slug: "dp-100-retirement",
@@ -216,6 +267,20 @@ export const examChangeDetailPages: ExamChangeDetailPage[] = [
         a: "Two skill areas: Identify AI concepts and capabilities (40–45%) and Implement AI solutions by using Microsoft Foundry (55–60%). The passing score is 700 or greater, and the exam is offered in 13 languages.",
       },
     ],
+    de: {
+      slug: "ai-900-eingestellt",
+      title: "AI-900 eingestellt: AI-901 ist die neue Azure AI Fundamentals-Prüfung",
+      seoTitle: "AI-900 eingestellt: AI-901 ist der Nachfolger",
+      description:
+        "AI-900 wurde am 30. Juni 2026 eingestellt. Für Azure AI Fundamentals brauchst du jetzt AI-901 mit Schwerpunkt Microsoft Foundry. Termine und Prüfungsdaten.",
+      intro:
+        "Microsoft hat die beliebte Prüfung AI-900 für Azure AI Fundamentals durch AI-901 ersetzt. Hier steht, was sich geändert hat und worauf du dich vorbereiten solltest.",
+      faq: [
+        { q: "Wann wurde AI-900 eingestellt?", a: "AI-900 wurde am 30. Juni 2026 eingestellt." },
+        { q: "Was ersetzt AI-900?", a: "Prüfung AI-901: Microsoft Azure AI Fundamentals. Der Name der Zertifizierung bleibt Azure AI Fundamentals." },
+        { q: "Was prüft AI-901?", a: "Zwei Bereiche: Identify AI concepts and capabilities (40–45 %) und Implement AI solutions by using Microsoft Foundry (55–60 %). Bestanden ist die Prüfung ab 700 Punkten. Sie wird in 13 Sprachen angeboten, darunter Deutsch." },
+      ],
+    },
   },
   {
     slug: "sy0-701-retirement",
@@ -248,6 +313,11 @@ export const examChangeDetailPages: ExamChangeDetailPage[] = [
 ];
 
 export const examChangeDetailBase = "/exam-changes";
+export const deExamChangeDetailBase = "/de/pruefungsaenderungen";
+
+export function deExamChangeDetailPath(slug: string): string {
+  return `${deExamChangeDetailBase}/${slug}`;
+}
 
 export function examChangeDetailPath(slug: string): string {
   return `${examChangeDetailBase}/${slug}`;

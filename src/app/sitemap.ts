@@ -6,7 +6,7 @@ import { getAllCertifications, isIndexable } from "@/lib/certifications";
 import { getAllGuides, getAllQuestionSets, guidePath, guidesHubPath, questionsPath } from "@/lib/content";
 import { deGuidePath, deHubPath, deQuestionsPath, getAllDe } from "@/lib/content-de";
 import { deExamChangesPath, examChangesPath, getExamChanges, lastVerified } from "@/lib/exam-changes";
-import { examChangeDetailPages, examChangeDetailPath } from "@/content/exam-changes/detail-pages";
+import { deExamChangeDetailPath, examChangeDetailPages, examChangeDetailPath } from "@/content/exam-changes/detail-pages";
 import { comparePath } from "@/content/compare";
 import { getAllComparisons, getAllCourseData, glossaryCanonical, glossaryPath, questionsMadePath } from "@/lib/course-data";
 
@@ -51,6 +51,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       lastModified: getExamChanges().find((c) => c.id === p.changeId)?.verified,
     })),
+    ...examChangeDetailPages
+      .filter((p) => p.de)
+      .map((p) => ({
+        url: absoluteUrl(deExamChangeDetailPath(p.de!.slug)),
+        changeFrequency: "weekly" as const,
+        priority: 0.7,
+        lastModified: "2026-12-16",
+      })),
     { url: absoluteUrl("/how-it-works"), changeFrequency: "monthly", priority: 0.6 },
     { url: absoluteUrl(readinessReviewPath("en")), changeFrequency: "monthly", priority: 0.6 },
     { url: absoluteUrl(readinessReviewPath("de")), changeFrequency: "monthly", priority: 0.5 },
