@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ExamChangeCard } from "@/components/content/ExamChangeCard";
+import { ExamAlertSignup } from "@/components/blocks/ExamAlertSignup";
+import { getCertification } from "@/lib/certifications";
 import { PageHero } from "@/components/layout/PageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import Link from "@/components/ui/Link";
@@ -43,6 +45,10 @@ export default async function PruefungsaenderungDetail({ params }: { params: Pro
   const data = load((await params).slug);
   if (!data) notFound();
   const { page, change } = data;
+  // Alert for the exam people should prepare for now: the successor if CertRamp covers it, else the first matching exam.
+  const alertSlug =
+    change.certramp.find((s) => change.successor && getCertification(s)?.name.includes(change.successor)) ?? change.certramp[0];
+  const alertCert = alertSlug ? getCertification(alertSlug) : undefined;
   const path = deExamChangeDetailPath(page.slug);
   return (
     <div lang="de">
@@ -60,6 +66,9 @@ export default async function PruefungsaenderungDetail({ params }: { params: Pro
           <ol>
             <ExamChangeCard c={change} locale="de" showDetailLink={false} />
           </ol>
+          {alertCert && (
+            <ExamAlertSignup slug={alertCert.slug} exam={alertCert.name} locale="de" className="mt-10 rounded-[var(--radius-card)] border border-line bg-white p-6" />
+          )}
           <h2 className="mt-12 text-2xl font-semibold sm:text-3xl">Fragen und Antworten</h2>
           <dl className="mt-6 grid gap-6">
             {page.faq.map((f) => (
