@@ -113,12 +113,12 @@ export function ExamChangeCard({ c, locale = "en", showDetailLink = true }: { c:
       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
         {detail && showDetailLink && locale === "en" && (
           <Link href={examChangeDetailPath(detail.slug)} className="font-semibold text-accent-600 hover:underline">
-            {c.exam} retirement: dates and what next
+            {c.change === "new-version" ? `${c.exam} exam change: what is new` : `${c.exam} retirement: dates and what next`}
           </Link>
         )}
         {detail?.de && showDetailLink && locale === "de" && (
           <Link href={deExamChangeDetailPath(detail.de.slug)} className="font-semibold text-accent-600 hover:underline">
-            {c.exam} eingestellt: Termine und Nachfolger
+            {c.change === "new-version" ? `${c.exam}: was sich ändert` : `${c.exam}: Termine und was jetzt`}
           </Link>
         )}
         {c.links.map((k) => (

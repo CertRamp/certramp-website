@@ -310,6 +310,143 @@ export const examChangeDetailPages: ExamChangeDetailPage[] = [
       },
     ],
   },
+  {
+    slug: "clf-c02-german-retirement",
+    changeId: "aws-clf-c02-german",
+    title: "AWS Cloud Practitioner (CLF-C02) in German Ends on 31 December 2026",
+    seoTitle: "CLF-C02 German Exam Retires 31 Dec 2026",
+    description:
+      "AWS retires the German and Italian versions of CLF-C02 after 31 December 2026. The exam stays current in English and other languages. Dates and exam facts.",
+    intro:
+      "AWS is dropping the German and Italian language versions of the Cloud Practitioner exam. The exam itself does not change. Here is what that means if you planned to take it in German.",
+    faq: [
+      { q: "When does the German CLF-C02 exam end?", a: "AWS retires the German and Italian versions of CLF-C02 after 31 December 2026." },
+      { q: "Is CLF-C02 itself retiring?", a: "No. CLF-C02 stays current in English and the other offered languages. Only the German and Italian versions end." },
+      { q: "What does the CLF-C02 exam look like?", a: "65 questions (50 scored, 15 unscored) in 90 minutes. You pass with a scaled score of 700 out of 1,000. The largest domain is Cloud Technology and Services at 34%." },
+    ],
+    de: {
+      slug: "clf-c02-deutsch-eingestellt",
+      title: "AWS Cloud Practitioner (CLF-C02) auf Deutsch: nur noch bis 31.12.2026",
+      seoTitle: "CLF-C02 auf Deutsch endet am 31.12.2026",
+      description:
+        "AWS stellt die deutsche Fassung der Cloud-Practitioner-Prüfung CLF-C02 nach dem 31. Dezember 2026 ein. Die Prüfung bleibt auf Englisch aktuell. Termine und Prüfungsdaten.",
+      intro:
+        "AWS streicht die deutsche und die italienische Sprachfassung der Cloud-Practitioner-Prüfung. Am Inhalt ändert sich nichts. Hier steht, was das bedeutet, wenn du die Prüfung auf Deutsch ablegen wolltest.",
+      faq: [
+        { q: "Bis wann kann ich CLF-C02 auf Deutsch ablegen?", a: "Bis einschließlich 31. Dezember 2026. Danach bietet AWS die Prüfung nicht mehr auf Deutsch und Italienisch an." },
+        { q: "Wird CLF-C02 eingestellt?", a: "Nein. CLF-C02 bleibt auf Englisch und in den anderen angebotenen Sprachen aktuell. Nur die deutsche und die italienische Fassung entfallen." },
+        { q: "Wie ist die Prüfung aufgebaut?", a: "65 Fragen (50 gewertet, 15 ungewertet) in 90 Minuten. Bestanden ist sie mit einem skalierten Ergebnis von 700 von 1.000. Der größte Bereich ist Cloud Technology and Services mit 34 %." },
+        { q: "Ich lerne auf Deutsch. Was mache ich ab 2027?", a: "Du kannst weiter auf Deutsch lernen, solltest aber die Fachbegriffe auf Englisch üben, bevor du die Prüfung auf Englisch buchst." },
+      ],
+    },
+  },
+  {
+    slug: "aif-c01-german-retirement",
+    changeId: "aws-aif-c01-german",
+    title: "AWS AI Practitioner (AIF-C01) No Longer Offered in German",
+    seoTitle: "AIF-C01 German Exam Retired (Oct 2026)",
+    description:
+      "AWS retired the German and Italian versions of AIF-C01 after 15 October 2026. The exam stays current in English and other languages. Dates and exam facts.",
+    intro:
+      "AWS no longer offers the AI Practitioner exam in German or Italian. The exam content is unchanged. Here is what that means for German-speaking candidates.",
+    faq: [
+      { q: "When did the German AIF-C01 exam end?", a: "AWS retired the German and Italian versions of AIF-C01 after 15 October 2026." },
+      { q: "Is AIF-C01 itself retired?", a: "No. AIF-C01 stays current in English and the other offered languages." },
+      { q: "What does the AIF-C01 exam look like?", a: "65 questions (50 scored, 15 unscored) in 90 minutes, including multiple response, ordering and matching items. You pass with a scaled score of 700 out of 1,000." },
+    ],
+    de: {
+      slug: "aif-c01-deutsch-eingestellt",
+      title: "AWS AI Practitioner (AIF-C01) gibt es nicht mehr auf Deutsch",
+      seoTitle: "AIF-C01 auf Deutsch eingestellt (Okt. 2026)",
+      description:
+        "AWS hat die deutsche Fassung der AI-Practitioner-Prüfung AIF-C01 nach dem 15. Oktober 2026 eingestellt. Die Prüfung bleibt auf Englisch aktuell. Termine und Prüfungsdaten.",
+      intro:
+        "AWS bietet die AI-Practitioner-Prüfung nicht mehr auf Deutsch und Italienisch an. Am Inhalt ändert sich nichts. Hier steht, was das für deutschsprachige Kandidaten bedeutet.",
+      faq: [
+        { q: "Seit wann gibt es AIF-C01 nicht mehr auf Deutsch?", a: "AWS hat die deutsche und die italienische Fassung nach dem 15. Oktober 2026 eingestellt." },
+        { q: "Wird AIF-C01 eingestellt?", a: "Nein. AIF-C01 bleibt auf Englisch und in den anderen angebotenen Sprachen aktuell." },
+        { q: "Wie ist die Prüfung aufgebaut?", a: "65 Fragen (50 gewertet, 15 ungewertet) in 90 Minuten, auch mit Mehrfachauswahl-, Reihenfolge- und Zuordnungsfragen. Bestanden ist sie mit 700 von 1.000 Punkten." },
+        { q: "Kann ich trotzdem auf Deutsch lernen?", a: "Ja. Übe aber die Fragen auch auf Englisch, damit dich die Prüfungssprache nicht ausbremst." },
+      ],
+    },
+  },
+  {
+    slug: "ct-ai-v1-retirement",
+    changeId: "istqb-ct-ai-v1-0",
+    title: "ISTQB CT-AI v1.0 Retirement: Dates and CT-AI v2.0",
+    seoTitle: "CT-AI v1.0 Retirement 2027: ISTQB CT-AI v2.0 Next",
+    description:
+      "ISTQB CT-AI v1.0 exams end on 21 April 2027 (English) and 21 October 2027 (other languages). CT-AI v2.0 replaces it with a new syllabus. Dates and exam facts.",
+    intro:
+      "ISTQB replaces the AI Testing certification v1.0 with v2.0, released in April 2026. The syllabus changed substantially and there is no bridging exam. Here are the dates and how to choose.",
+    faq: [
+      { q: "When does CT-AI v1.0 end?", a: "The last day for v1.0 exams, including retakes, is 21 April 2027 in English and 21 October 2027 in other languages." },
+      { q: "What changed in CT-AI v2.0?", a: "The AI-for-testing content was removed and GenAI and LLM testing was added. There is no bridging exam from v1.0 to v2.0." },
+      { q: "What does the CT-AI v2.0 exam look like?", a: "40 multiple-choice questions in 60 minutes (plus 25% in a non-native language). You pass with 29 of 44 points (65%). The ISTQB Foundation Level (CTFL) is required." },
+    ],
+    de: {
+      slug: "ct-ai-v1-auslauf",
+      title: "ISTQB CT-AI v1.0 läuft aus: Termine und CT-AI v2.0",
+      seoTitle: "CT-AI v1.0 läuft aus: ISTQB CT-AI v2.0 ist Nachfolger",
+      description:
+        "Prüfungen zu ISTQB CT-AI v1.0 enden am 21. April 2027 (Englisch) und 21. Oktober 2027 (andere Sprachen). CT-AI v2.0 ersetzt sie. Termine und Prüfungsdaten.",
+      intro:
+        "ISTQB ersetzt die Zertifizierung AI Testing v1.0 durch v2.0 aus dem April 2026. Der Lehrplan hat sich stark geändert, eine Brückenprüfung gibt es nicht. Hier sind die Termine und wie du dich entscheidest.",
+      faq: [
+        { q: "Bis wann kann ich CT-AI v1.0 ablegen?", a: "Prüfungen zu v1.0 einschließlich Wiederholungen sind auf Englisch bis 21. April 2027 und in anderen Sprachen, also auch auf Deutsch, bis 21. Oktober 2027 möglich." },
+        { q: "Was ist neu in CT-AI v2.0?", a: "Die Inhalte zu KI im Testen wurden gestrichen, Testen von GenAI und LLMs kam dazu. Eine Brückenprüfung von v1.0 zu v2.0 gibt es nicht." },
+        { q: "Wie ist die Prüfung zu CT-AI v2.0 aufgebaut?", a: "40 Multiple-Choice-Fragen in 60 Minuten (plus 25 % in einer Fremdsprache). Bestanden ist sie mit 29 von 44 Punkten (65 %). Voraussetzung ist das ISTQB Foundation Level (CTFL)." },
+      ],
+    },
+  },
+  {
+    slug: "cobit-2019-foundation-retirement",
+    changeId: "isaca-cobit-2019-foundation",
+    title: "COBIT 2019 Foundation Replaced by COBIT 7 Foundation",
+    seoTitle: "COBIT 2019 Foundation Retirement: COBIT 7 Next",
+    description:
+      "ISACA replaced COBIT 2019 Foundations with COBIT 7 Foundation on 19 November 2026. The COBIT 2019 exam stays on sale until 30 June 2027. Dates and exam facts.",
+    intro:
+      "ISACA has launched COBIT 7 Foundation as the successor to COBIT 2019 Foundations. Both can be taken for now. Here are the dates and which one to prepare for.",
+    faq: [
+      { q: "When was COBIT 2019 Foundation replaced?", a: "On 19 November 2026, when ISACA launched the COBIT 7 Foundation Certificate." },
+      { q: "Can I still take COBIT 2019 Foundation?", a: "Yes. You can buy the COBIT 2019 Foundation exam or exam prep until 30 June 2027." },
+      { q: "What does the COBIT 7 Foundation exam look like?", a: "75 multiple-choice questions in 2 hours, online and remotely proctored, with a passing score of 65%. The largest areas are Governance System and Components (31%) and Governance and Management Objectives (25%)." },
+      { q: "Which one should I take?", a: "If you are starting now, prepare for COBIT 7 Foundation. If you already studied COBIT 2019 and buy the exam by 30 June 2027, you can still take it." },
+    ],
+  },
+  {
+    slug: "ans-c01-retirement",
+    changeId: "aws-ans-c01",
+    title: "AWS ANS-C01 Retirement: Last Exam Day Is 31 December 2026",
+    seoTitle: "ANS-C01 Retirement: Last Day 31 December 2026",
+    description:
+      "AWS retires the Advanced Networking Specialty exam ANS-C01 with no named replacement. The last day to take it is 31 December 2026. Dates and exam facts.",
+    intro:
+      "AWS is retiring the Advanced Networking Specialty certification without a successor. If you want it, you have until the end of 2026. Here is what you need to know.",
+    faq: [
+      { q: "When does ANS-C01 retire?", a: "The last day to take the exam is 31 December 2026. AWS will not issue new Advanced Networking Specialty certifications after that." },
+      { q: "Is there a replacement exam?", a: "No. AWS has not named a replacement." },
+      { q: "What happens to my existing certification?", a: "Certifications already earned stay active for their standard three-year period." },
+      { q: "What does the ANS-C01 exam look like?", a: "65 questions (50 scored, 15 unscored) in 170 minutes. You pass with a scaled score of 750 out of 1,000. Network Design is the largest domain at 30%." },
+    ],
+  },
+  {
+    slug: "pmp-exam-change-2026",
+    changeId: "pmi-pmp",
+    title: "PMP Exam Change 2026: New Weights and Training Rules",
+    seoTitle: "PMP Exam Change July 2026: What Is New",
+    description:
+      "PMI launched an updated PMP exam on 9 July 2026 with new domain weights, and from 1 December 2026 live training only counts from approved providers. Dates and exam facts.",
+    intro:
+      "PMI updated the PMP exam in July 2026 and tightened which live training counts towards the 35 hours from December 2026. Here is what changed and what it means for your preparation.",
+    faq: [
+      { q: "When did the PMP exam change?", a: "PMI launched the updated PMP exam on 9 July 2026. All candidates now take the updated exam." },
+      { q: "What are the new domain weights?", a: "People 33%, Process 41% and Business Environment 26%." },
+      { q: "What changed for the 35 training hours?", a: "From 1 December 2026, live classes count toward the 35 hours only if delivered by a PMI Authorized Training Partner, a China REP or an eligible accredited higher-education program." },
+      { q: "What does the PMP exam look like?", a: "180 questions (170 scored, 10 unscored pretest) in 240 minutes with two 10-minute breaks, including multiple response, scenario and graphic-based items." },
+    ],
+  },
 ];
 
 export const examChangeDetailBase = "/exam-changes";
