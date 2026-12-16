@@ -96,6 +96,21 @@ export const giacGaipsGuide: ExamGuide = {
         "GIAC certifications are renewed every four years. You either collect 36 CPE credits during that period or retake the exam, and pay the renewal fee.",
     },
     {
+      question: "What topics does the GAIPS exam cover?",
+      answer:
+        "GIAC lists eight objective areas: AI and LLM foundations; AI application architecture and development frameworks; agentic systems and AI integrations; knowledge augmentation and retrieval; model customization and alignment; development pipelines and MLOps security; AI infrastructure and deployment security; and AI risk management and strategic application.",
+    },
+    {
+      question: "Does GAIPS include hands-on tasks?",
+      answer:
+        "Yes. The exam uses GIAC's CyberLive format, which includes hands-on tasks alongside the questions.",
+    },
+    {
+      question: "Are there prerequisites for GAIPS?",
+      answer:
+        "No. GIAC lists no prerequisites for the exam.",
+    },
+    {
       question: "Are CertRamp's GAIPS questions real exam questions?",
       answer:
         "No. All CertRamp questions are original practice questions written against GIAC's published exam certification objectives. They are not taken from the real exam.",
@@ -107,5 +122,5 @@ export const giacGaipsGuide: ExamGuide = {
       "GIAC AI Platform Security (GAIPS) guide: 54 questions, 2 hours, 65% to pass, open book, the eight exam objectives and a six-step study plan.",
   },
   published: "2026-10-27",
-  updated: "2026-10-27",
+  updated: "2026-12-16",
 };
