@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import Link from "@/components/ui/Link";
 import { Section } from "@/components/ui/Section";
 import { absoluteUrl } from "@/config/site";
-import { examChangeDetailPages, examChangeDetailPath } from "@/content/exam-changes/detail-pages";
+import { deExamChangeDetailPath, examChangeDetailPages, examChangeDetailPath } from "@/content/exam-changes/detail-pages";
 import { examChangesPath, getExamChanges } from "@/lib/exam-changes";
 import { buildMetadata } from "@/lib/seo";
 
@@ -33,6 +33,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     description: data.page.description,
     path: examChangeDetailPath(data.page.slug),
     ogType: "article",
+    languages: data.page.de
+      ? { en: examChangeDetailPath(data.page.slug), de: deExamChangeDetailPath(data.page.de.slug) }
+      : undefined,
   });
 }
 

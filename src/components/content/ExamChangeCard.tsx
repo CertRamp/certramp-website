@@ -1,7 +1,7 @@
 import { UdemyCta } from "@/components/certification/CertCta";
 import Link from "@/components/ui/Link";
 import { getCertification } from "@/lib/certifications";
-import { examChangeDetailPath, getDetailPageForChange } from "@/content/exam-changes/detail-pages";
+import { deExamChangeDetailPath, examChangeDetailPath, getDetailPageForChange } from "@/content/exam-changes/detail-pages";
 import { formatChangeDate, type ResolvedExamChange } from "@/lib/exam-changes";
 
 /** The CertRamp course that matches this change (German course on German pages when one exists). */
@@ -114,6 +114,11 @@ export function ExamChangeCard({ c, locale = "en", showDetailLink = true }: { c:
         {detail && showDetailLink && locale === "en" && (
           <Link href={examChangeDetailPath(detail.slug)} className="font-semibold text-accent-600 hover:underline">
             {c.exam} retirement: dates and what next
+          </Link>
+        )}
+        {detail?.de && showDetailLink && locale === "de" && (
+          <Link href={deExamChangeDetailPath(detail.de.slug)} className="font-semibold text-accent-600 hover:underline">
+            {c.exam} eingestellt: Termine und Nachfolger
           </Link>
         )}
         {c.links.map((k) => (
