@@ -89,6 +89,21 @@ export const pl900Guide: ExamGuide = {
         "No. Power BI was already absent from the outline before the 24 July 2026 update, and the current skills measured do not list it. The five areas are business value, environment management (Dataverse and administration), Power Apps, Power Automate and Copilot Studio agents.",
     },
     {
+      question: "What does PL-900 cover?",
+      answer:
+        "Five skill areas: Describe the business value of Microsoft Power Platform (5–10%); Manage the Microsoft Power Platform environment; Demonstrate the capabilities of Power Apps; Demonstrate the capabilities of Power Automate; and Describe features and capabilities of agents in Microsoft Copilot Studio (20–25% each).",
+    },
+    {
+      question: "Is Copilot Studio part of PL-900?",
+      answer:
+        "Yes. Agents in Microsoft Copilot Studio are one of the five skill areas and count for 20–25% of the exam.",
+    },
+    {
+      question: "Which languages is PL-900 available in?",
+      answer:
+        "12 languages, including English, German, Spanish, French, Japanese and Chinese (Simplified and Traditional).",
+    },
+    {
       question: "Are CertRamp's PL-900 questions real exam questions?",
       answer:
         "No. All CertRamp questions are original practice questions written against Microsoft's published skills outline. They are not taken from the real exam.",
@@ -100,5 +115,5 @@ export const pl900Guide: ExamGuide = {
       "PL-900 guide for the skills measured as of 24 July 2026: 45 minutes, passing score 700, five skill areas incl. Copilot Studio agents, and a five-step study plan.",
   },
   published: "2026-10-27",
-  updated: "2026-10-27",
+  updated: "2026-12-16",
 };

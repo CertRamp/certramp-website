@@ -105,6 +105,16 @@ export const ccspGuide: ExamGuide = {
         "ISC2 requires at least five years of cumulative, full-time IT work experience. Three of those years must be in cybersecurity and one year in one or more of the six CCSP exam domains. According to ISC2, an active CISSP can replace the entire requirement, and CSA's CCSK or a relevant bachelor's or master's degree can each replace one year. Candidates without enough experience can pass the exam and become an Associate of ISC2. See ISC2's CCSP experience requirements page for details.",
     },
     {
+      question: "How long is the CCSP exam?",
+      answer:
+        "3 hours. The exam uses computerized adaptive testing (CAT) with 100 to 150 questions.",
+    },
+    {
+      question: "What are the CCSP domains?",
+      answer:
+        "Six domains: Cloud Concepts, Architecture and Design; Cloud Data Security; Cloud Platform and Infrastructure Security; Cloud Application Security; Cloud Security Operations; and Legal, Risk and Compliance.",
+    },
+    {
       question: "Are CertRamp's CCSP questions real exam questions?",
       answer:
         "No. All CertRamp questions are original practice questions written against ISC2's published exam outline. They are not taken from the real exam, and nobody can legitimately offer real exam questions.",
@@ -116,5 +126,5 @@ export const ccspGuide: ExamGuide = {
       "CCSP exam guide for the ISC2 outline effective 1 August 2026: adaptive format, 100–150 items in 3 hours, all six domains and a six-step study plan.",
   },
   published: "2026-10-01",
-  updated: "2026-10-01",
+  updated: "2026-12-16",
 };
