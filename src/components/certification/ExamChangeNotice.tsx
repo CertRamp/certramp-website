@@ -1,5 +1,6 @@
 import Link from "@/components/ui/Link";
 import { Icon } from "@/components/ui/Icon";
+import { examChangeDetailPath, getDetailPageForChange } from "@/content/exam-changes/detail-pages";
 import { examChangesPath, formatChangeDate, getChangesForSlug } from "@/lib/exam-changes";
 
 /** Slim notice under the hero when the exam has a recent or upcoming change on /exam-changes/. */
@@ -17,7 +18,8 @@ export function ExamChangeNotice({ slug }: { slug: string }) {
                 {c.upcoming ? "Upcoming exam change" : "Recent exam change"}, {formatChangeDate(c.keyDate, "en")}:
               </span>{" "}
               {c.summary}{" "}
-              <Link href={`${examChangesPath}/#change-${c.id}`} className="whitespace-nowrap font-semibold text-accent-600 hover:underline">
+              <Link
+                href={getDetailPageForChange(c.id) ? examChangeDetailPath(getDetailPageForChange(c.id)!.slug) : `${examChangesPath}/#change-${c.id}`} className="whitespace-nowrap font-semibold text-accent-600 hover:underline">
                 Details and source
               </Link>
             </span>
