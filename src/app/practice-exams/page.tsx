@@ -7,7 +7,7 @@ import { FinalCta } from "@/components/marketing/Sections";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge, Section } from "@/components/ui/Section";
 import { Val } from "@/components/ui/Placeholder";
-import { categoryList } from "@/config/categories";
+import { categoryList, categoryPath } from "@/config/categories";
 import { productPolicy } from "@/config/product";
 import { absoluteUrl } from "@/config/site";
 import { getAllCertifications, getCatalogueStats, isIndexable, toCardData } from "@/lib/certifications";
@@ -41,13 +41,13 @@ export default function PracticeExamsPage() {
       >
         <nav aria-label="Categories" className="mt-8 flex flex-wrap gap-2">
           {usedCategories.map((c) => (
-            <a
+            <Link
               key={c.id}
-              href={`#${c.id}`}
+              href={categoryPath(c.id)}
               className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm font-medium text-white/85 transition-colors hover:border-white/40 hover:text-white"
             >
-              {c.name}
-            </a>
+              {c.name} <span className="text-white/55 tabular-nums">{certs.filter((x) => x.categoryId === c.id).length}</span>
+            </Link>
           ))}
         </nav>
         <p className="mt-6 text-sm text-white/70">

@@ -26,7 +26,7 @@ export function DesktopNav() {
               aria-current={active ? "page" : undefined}
               className={cn(
                 "whitespace-nowrap rounded-full px-2.5 py-2 text-[0.9375rem] font-medium transition-colors xl:px-4",
-                active ? "bg-surface text-ink" : "text-muted hover:bg-surface hover:text-ink",
+                active ? "bg-white/10 text-white" : "text-white/70 hover:bg-white/5 hover:text-white",
               )}
             >
               {item.label}
@@ -76,7 +76,7 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         data-mobile-menu-toggle=""
-        className="group grid size-11 place-items-center rounded-full text-ink hover:bg-surface"
+        className="group grid size-11 place-items-center rounded-full text-white hover:bg-white/10 focus-visible:outline-white"
       >
         {/* Both icons are rendered and swapped via aria-expanded, so the static-page
             script (public/site.js) can toggle the menu without React. */}

@@ -1,5 +1,5 @@
 import Link from "@/components/ui/Link";
-import { categoryList } from "@/config/categories";
+import { categoryList, categoryPath } from "@/config/categories";
 import { getAllCertifications, isIndexable } from "@/lib/certifications";
 import { getResources, guidesHubPath } from "@/lib/content";
 
@@ -24,7 +24,7 @@ export function CertDirectory() {
         {groups.map(({ cat, items }) => (
           <div key={cat.id} className="mb-8 break-inside-avoid">
             <h3 className="font-display text-base font-semibold text-ink">
-              <Link href={`/practice-exams#${cat.id}`} className="hover:text-accent-700">
+              <Link href={categoryPath(cat.id)} className="hover:text-accent-700">
                 {cat.name}
               </Link>
             </h3>

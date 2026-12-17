@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 import { Icon, type IconName } from "./Icon";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "inverse" | "inverse-outline" | "inverse-ghost" | "inverse-link";
-export type ButtonSize = "md" | "lg" | "inline";
+export type ButtonSize = "sm" | "md" | "lg" | "inline";
 
 const base =
   "group inline-flex items-center justify-center gap-2 rounded-full font-display font-semibold tracking-[-0.01em] transition-[background-color,color,box-shadow,border-color,transform] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed whitespace-nowrap";
@@ -23,6 +23,7 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
+  sm: "h-9 px-4 text-sm",
   md: "h-11 px-5 text-[0.9375rem]",
   lg: "h-13 px-7 text-base",
   inline: "text-[inherit]",

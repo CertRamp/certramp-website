@@ -353,6 +353,8 @@ export interface CertificationCardData {
   languages: { code: string; label: string }[];
   /** Date of the latest course update (course changelog), when recorded. */
   lastUpdated?: string | null;
+  /** Udemy rating of the primary course, only when Udemy has published one. */
+  rating?: { value: number; count: number } | null;
 }
 
 export function toCardData(c: ResolvedCertification): CertificationCardData {
@@ -368,5 +370,8 @@ export function toCardData(c: ResolvedCertification): CertificationCardData {
     questionCount: c.questionCount,
     languages: c.languages,
     lastUpdated: lastUpdatedFor(c.slug),
+    rating: c.primaryCourse?.udemyRating
+      ? { value: c.primaryCourse.udemyRating.value, count: c.primaryCourse.udemyRating.count }
+      : null,
   };
 }

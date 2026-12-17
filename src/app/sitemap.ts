@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { categoryList, categoryPath } from "@/config/categories";
 import { legalPages } from "@/config/legal";
 import { readinessReviewPath } from "@/config/readiness-review";
 import { absoluteUrl } from "@/config/site";
@@ -42,6 +43,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1, lastModified: latest },
     { url: absoluteUrl("/practice-exams"), changeFrequency: "weekly", priority: 0.9, lastModified: latest },
+    ...categoryList
+      .filter((cat) => certs.some((c) => c.categoryId === cat.id))
+      .map((cat) => ({ url: absoluteUrl(categoryPath(cat.id)), changeFrequency: "weekly" as const, priority: 0.8, lastModified: latest })),
     { url: absoluteUrl(guidesHubPath), changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl(examChangesPath), changeFrequency: "weekly", priority: 0.9, lastModified: lastVerified() },
     { url: absoluteUrl(deExamChangesPath), changeFrequency: "weekly", priority: 0.8, lastModified: lastVerified() },

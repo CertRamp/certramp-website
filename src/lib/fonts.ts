@@ -17,3 +17,11 @@ export const interTight = localFont({
   weight: "100 900",
   display: "swap",
 });
+
+/** Monospace for exam codes (SC-200, SAA-C03): makes codes a recognisable visual element. */
+export const jetbrainsMono = localFont({
+  src: "../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+  variable: "--font-jetbrains-mono",
+  weight: "100 800",
+  display: "swap",
+});

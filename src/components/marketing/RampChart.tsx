@@ -7,10 +7,17 @@ import { cn } from "@/lib/cn";
  * for screen readers and needs no chart library.
  */
 function barColor(index: number, dark: boolean): string {
-  if (index === 5) return dark ? "bg-white" : "bg-navy-900"; // CertRamp Challenge: beyond the exam
-  if (index === 4) return "bg-accent-400"; // Advanced
-  if (index === 3) return "bg-accent-500 shadow-[var(--shadow-glow)]"; // Exam level
-  return dark ? "bg-accent-500/40" : "bg-accent-500/30";
+  // One blue family: T1 white, every step darker. T4 (pass level) is marked with a ring, not its own hue.
+  const fills = ["bg-ramp-1", "bg-ramp-2", "bg-ramp-3", "bg-ramp-4", "bg-ramp-5", "bg-ramp-6"];
+  const extra =
+    index === 3
+      ? dark
+        ? "ring-2 ring-white ring-offset-2 ring-offset-navy-950"
+        : "ring-2 ring-ink ring-offset-2 ring-offset-white"
+      : index === 0 && !dark
+        ? "ring-1 ring-inset ring-line-strong"
+        : "";
+  return cn(fills[index], extra);
 }
 
 export function RampChart({
@@ -62,7 +69,7 @@ export function RampChart({
                 </span>
                 <div
                   aria-hidden="true"
-                  className={cn("origin-bottom animate-rise rounded-t-lg rounded-b-sm", barColor(i, dark))}
+                  className={cn("origin-bottom animate-rise rounded-md", barColor(i, dark))}
                   style={{ height: `${heights[i]}%` }}
                 />
               </li>

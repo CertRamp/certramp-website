@@ -4,7 +4,7 @@ import { Logo } from "@/components/brand/Logo";
 import { NewsletterSignup } from "@/components/blocks/NewsletterSignup";
 import { newsletterEnabled } from "@/config/newsletter";
 import { Val } from "@/components/ui/Placeholder";
-import { categoryList } from "@/config/categories";
+import { categoryList, categoryPath } from "@/config/categories";
 import { legalNav, mainNav, siteConfig } from "@/config/site";
 import { deHubPath, getAllDe } from "@/lib/content-de";
 import { isPlaceholder } from "@/lib/placeholder";
@@ -46,7 +46,7 @@ export function SiteFooter() {
             </li>
             {categoryList.map((c) => (
               <li key={c.id}>
-                <Link className="hover:text-white" href={`/practice-exams#${c.id}`}>
+                <Link className="hover:text-white" href={categoryPath(c.id)}>
                   {c.name}
                 </Link>
               </li>

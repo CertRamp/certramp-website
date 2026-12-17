@@ -20,7 +20,7 @@ import { siteConfig } from "@/config/site";
 import { about } from "@/config/about";
 import Image from "next/image";
 import { formatDate } from "@/lib/format";
-import { getAllCertifications, getCatalogueStats, getFeaturedCertifications, getFirstFreeTest, toCardData } from "@/lib/certifications";
+import { getAllCertifications, getCatalogueStats, getCertification, getFeaturedCertifications, getFirstFreeTest, toCardData } from "@/lib/certifications";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -38,6 +38,10 @@ export default function HomePage() {
   const all = getAllCertifications();
   const featured = getFeaturedCertifications();
   const freeTestCert = getFirstFreeTest();
+  // Quick picks under the hero search: frequently searched exams that exist in the catalogue.
+  const popular = ["sc-200", "az-104", "isc2-cissp", "prince2-7-foundation", "aws-saa-c03"]
+    .map((slug) => getCertification(slug))
+    .filter((c): c is NonNullable<typeof c> => Boolean(c));
   const faqItems = allGlobalFaqItems().filter((i) => homeFaqQuestions.includes(i.question));
 
   return (
@@ -47,10 +51,9 @@ export default function HomePage() {
         <div className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" aria-hidden="true" />
         <div className="absolute -right-32 top-0 size-[40rem] rounded-full bg-accent-500/25 blur-[120px]" aria-hidden="true" />
         <div className="container-page relative grid items-center gap-14 pb-20 pt-16 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:gap-10 lg:pb-28 lg:pt-24">
-          <div className="lg:col-span-7">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[0.8125rem] font-medium text-white/80">
-              <span className="size-1.5 rounded-full bg-accent-400" aria-hidden="true" />
-              {siteConfig.philosophy}
+          <div className="min-w-0 lg:col-span-7">
+            <p className="font-mono text-[0.8125rem] font-medium text-accent-300">
+              T1 → T6 · {siteConfig.philosophy}
             </p>
             <h1
               id="hero-title"
@@ -64,66 +67,78 @@ export default function HomePage() {
               Progressive practice exams built to help you understand where you stand, strengthen your knowledge and
               walk into certification day with confidence.
             </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/practice-exams" size="lg" icon="arrow-right">
-                Explore Practice Exams
-              </ButtonLink>
+            {/* Search first: most visitors arrive knowing their exam code. Submits to the catalogue (?q=). */}
+            <form action="/practice-exams/" method="get" role="search" className="mt-10 max-w-xl">
+              <label className="flex h-14 items-center gap-3 rounded-2xl bg-white pl-5 pr-2 shadow-2xl shadow-black/30 focus-within:ring-4 focus-within:ring-accent-500/40">
+                <Icon name="search" className="size-5 shrink-0 text-muted" />
+                <span className="sr-only">Which exam are you preparing for?</span>
+                <input
+                  type="search"
+                  name="q"
+                  placeholder="Which exam are you preparing for?"
+                  className="h-full min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-muted focus:outline-none"
+                />
+                <button type="submit" className={buttonClasses("primary", "md", "shrink-0")}>
+                  Find exam
+                </button>
+              </label>
+            </form>
+            <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-white/60">
+              <span>Popular:</span>
+              {popular.map((c) => (
+                <Link key={c.slug} href={c.path} className="font-mono text-[0.8125rem] text-white/85 hover:text-white">
+                  {c.name}
+                </Link>
+              ))}
+            </p>
+            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              <Link href="/practice-exams" className="font-semibold text-white underline-offset-4 hover:underline">
+                Explore all {stats.certifications} practice exams →
+              </Link>
               {freeTestCert?.cta.freeTest.href ? (
                 <TrackedLink
                   href={freeTestCert.cta.freeTest.href}
                   external={freeTestCert.cta.freeTest.external}
                   event="free_test_clicked"
                   eventProps={{ certification: freeTestCert.slug, location: "home_hero" }}
-                  className={buttonClasses("inverse-outline", "lg")}
+                  className="font-semibold text-accent-300 underline-offset-4 hover:underline"
                 >
-                  Try a Free Practice Test
+                  Try a free practice test
                 </TrackedLink>
               ) : (
-                // No free test configured yet → don't promise one; point to the method instead.
-                <Link href="/how-it-works" className={buttonClasses("inverse-outline", "lg")}>
-                  How CertRamp Works
+                <Link href="/how-it-works" className="font-semibold text-accent-300 underline-offset-4 hover:underline">
+                  How CertRamp works
                 </Link>
               )}
-            </div>
-            <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/60">
-              {[
-                "Six tests, rising difficulty",
-                `${stats.certifications} certifications`,
-                `${stats.providers} providers`,
-                `${stats.languages} languages`,
-              ].map((t) => (
-                <li key={t} className="flex items-center gap-2">
-                  <Icon name="check" className="size-4 text-accent-400" />
-                  {t}
-                </li>
-              ))}
-            </ul>
+            </p>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/30 backdrop-blur-sm sm:p-8">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-300">The CertRamp method</p>
                   <p className="mt-1.5 font-display text-lg font-semibold text-white">Six tests that grow with you</p>
                 </div>
-                <span className="shrink-0 whitespace-nowrap rounded-full bg-white/10 px-2.5 py-1 text-[0.6875rem] font-semibold text-white/80">
-                  Test 1 → 6
-                </span>
+                <span className="shrink-0 whitespace-nowrap font-mono text-xs text-white/60">T1 → T6</span>
               </div>
               <RampChart className="mt-8" showNames={false} />
-              <div className="mt-7 grid grid-cols-3 gap-2 border-t border-white/10 pt-5 text-center text-[0.75rem] leading-tight text-white/60">
+              <div className="mt-7 grid grid-cols-3 gap-3 border-t border-white/10 pt-5 text-[0.8125rem] leading-snug text-white/60">
                 <div>
-                  <span className="block font-display text-sm font-semibold text-white">Start</span>
-                  Find your level
+                  <span className="block font-display font-semibold text-white">
+                    T1<span className="mx-[0.35em]">–</span>T3 · Build
+                  </span>
+                  find and close gaps
                 </div>
                 <div>
-                  <span className="block font-display text-sm font-semibold text-white">Test 4</span>
-                  Real exam level
+                  <span className="block font-display font-semibold text-white">T4 · Pass level</span>
+                  ready for the exam
                 </div>
                 <div>
-                  <span className="block font-display text-sm font-semibold text-white">Test 6</span>
-                  Beyond the exam
+                  <span className="block font-display font-semibold text-white">
+                    T5<span className="mx-[0.35em]">–</span>T6 · Beyond
+                  </span>
+                  build a buffer
                 </div>
               </div>
             </div>
