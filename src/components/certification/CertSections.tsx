@@ -1,3 +1,4 @@
+import { categoryPath } from "@/config/categories";
 import type { ReactNode } from "react";
 import { TrackOnView } from "@/components/analytics/Tracked";
 import { StatusBadge } from "@/components/marketing/CertificationCard";
@@ -45,6 +46,7 @@ export function CertHero({ cert }: { cert: ResolvedCertification }) {
           invert
           items={[
             { name: "Practice Exams", path: "/practice-exams" },
+            { name: cert.categoryName, path: categoryPath(cert.categoryId) },
             { name: cert.name, path: cert.path },
           ]}
         />

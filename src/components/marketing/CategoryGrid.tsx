@@ -1,5 +1,5 @@
 import Link from "@/components/ui/Link";
-import { categoryList } from "@/config/categories";
+import { categoryList, categoryPath } from "@/config/categories";
 import type { ResolvedCertification } from "@/lib/certifications";
 import { Icon } from "@/components/ui/Icon";
 
@@ -13,7 +13,7 @@ export function CategoryGrid({ certs }: { certs: ResolvedCertification[] }) {
       {cats.map(({ cat, count }) => (
         <li key={cat.id}>
           <Link
-            href={`/practice-exams#${cat.id}`}
+            href={categoryPath(cat.id)}
             style={{ borderTopColor: cat.accent }}
             className="group flex h-full flex-col rounded-2xl border border-t-[3px] border-line bg-white p-5 transition-[border-color,box-shadow] duration-200 hover:shadow-[var(--shadow-card)]"
           >

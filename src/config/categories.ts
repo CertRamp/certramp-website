@@ -107,3 +107,10 @@ export function getCategoryByCsvName(csvName: string): Category {
 export function getCategory(id: string): Category | undefined {
   return categoryList.find((x) => x.id === id);
 }
+
+/**
+ * Category landing page, e.g. /practice-exams/cloud. Each category has a small route file in
+ * src/app/practice-exams/<id>/page.tsx (a static folder, so it does not inherit the certification
+ * route's Open Graph image). A new category needs that folder too; scripts/check-category-routes.mjs fails the build otherwise.
+ */
+export const categoryPath = (id: string) => `/practice-exams/${id}`;
