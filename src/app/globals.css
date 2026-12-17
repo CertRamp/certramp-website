@@ -7,6 +7,16 @@
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* The ramp: one blue family, T1 white and every step darker (decided 17 Dec 2026).
+     T4 is the pass level and is marked with a ring plus the dashed exam line, not with its own hue. */
+  --color-ramp-1: #ffffff;
+  --color-ramp-2: #dfe5ff;
+  --color-ramp-3: #9dafff;
+  --color-ramp-4: #6b84ff;
+  --color-ramp-5: #3a5cff;
+  --color-ramp-6: #1f36bd;
 
   --color-navy-950: #060a1f;
   --color-navy-900: #0a1130;

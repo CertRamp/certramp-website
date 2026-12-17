@@ -10,19 +10,19 @@ export function LanguageSwitch({ className }: { className?: string }) {
   const german = pathname === "/de" || pathname.startsWith("/de/");
   const item = "rounded-md px-1.5 py-1 font-display text-[0.8125rem] font-semibold";
   return (
-    <nav aria-label="Language" className={cn("flex items-center text-muted", className)}>
+    <nav aria-label="Language" className={cn("flex items-center text-white/50", className)}>
       {german ? (
-        <Link href="/" hrefLang="en" lang="en" className={cn(item, "hover:text-ink")}>
+        <Link href="/" hrefLang="en" lang="en" className={cn(item, "hover:text-white")}>
           EN
         </Link>
       ) : (
-        <span aria-current="true" className={cn(item, "text-ink")}>EN</span>
+        <span aria-current="true" className={cn(item, "text-white")}>EN</span>
       )}
       <span aria-hidden="true">·</span>
       {german ? (
-        <span aria-current="true" className={cn(item, "text-ink")}>DE</span>
+        <span aria-current="true" className={cn(item, "text-white")}>DE</span>
       ) : (
-        <Link href="/de/" hrefLang="de" lang="de" className={cn(item, "hover:text-ink")}>
+        <Link href="/de/" hrefLang="de" lang="de" className={cn(item, "hover:text-white")}>
           DE
         </Link>
       )}

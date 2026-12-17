@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import type { Category } from "@/config/categories";
 import type { CertificationCardData } from "@/lib/certifications";
 import { cn } from "@/lib/cn";
@@ -24,6 +24,14 @@ function normalise(s: string) {
 export function CatalogueBrowser({ certs, categories, languages }: Props) {
   const [query, setQuery] = useState("");
   const [lang, setLang] = useState("all");
+
+  // Pre-fill from the homepage search (/practice-exams/?q=SC-200). Read after mount: the page is static.
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("q");
+    if (!fromUrl) return;
+    const id = requestAnimationFrame(() => setQuery(fromUrl.slice(0, 80)));
+    return () => cancelAnimationFrame(id);
+  }, []);
   const q = normalise(useDeferredValue(query));
 
   const visible = useMemo(() => {

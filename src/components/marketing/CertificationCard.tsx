@@ -5,21 +5,7 @@ import { cn } from "@/lib/cn";
 import { Icon } from "@/components/ui/Icon";
 import { Badge } from "@/components/ui/Section";
 import { formatIsoDate } from "@/lib/date";
-
-/** Six mini bars — the difficulty progression of a certification's tests. */
-function ProgressionBars({ count }: { count: number }) {
-  return (
-    <span className="flex items-end gap-1" aria-hidden="true">
-      {Array.from({ length: count }, (_, i) => (
-        <span
-          key={i}
-          className={cn("w-2 rounded-sm", i === count - 1 ? "bg-navy-900" : i === 3 ? "bg-accent-500" : "bg-accent-500/35")}
-          style={{ height: `${8 + i * 4}px` }}
-        />
-      ))}
-    </span>
-  );
-}
+import { getCategory } from "@/config/categories";
 
 export function StatusBadge({ status }: { status: CertificationStatus }) {
   if (status === "placeholder")
@@ -51,8 +37,12 @@ export function LanguageList({ languages, className }: { languages: { code: stri
 
 export function CertificationCard({ cert, headingLevel = "h3" }: { cert: CertificationCardData; headingLevel?: "h2" | "h3" }) {
   const Heading = headingLevel;
+  const accent = getCategory(cert.categoryId)?.accent;
   return (
-    <article className="group relative flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 shadow-[var(--shadow-card)] transition-[box-shadow,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-accent-200 hover:shadow-[var(--shadow-lift)]">
+    <article
+      style={accent ? { borderTopColor: accent } : undefined}
+      className="group relative flex h-full flex-col rounded-[var(--radius-card)] border border-t-4 border-line bg-white p-6 transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]"
+    >
       <div className="flex items-start justify-between gap-3">
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{cert.vendorName}</p>
         <StatusBadge status={cert.status} />
@@ -63,32 +53,40 @@ export function CertificationCard({ cert, headingLevel = "h3" }: { cert: Certifi
           href={cert.path}
           className="rounded-sm after:absolute after:inset-0 after:rounded-[var(--radius-card)] after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent-500"
         >
-          {cert.name} Practice Exams
+          <span className="font-mono font-semibold tracking-[-0.02em]">{cert.name}</span> Practice Exams
         </Link>
       </Heading>
       <p className="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-muted">{cert.fullName}</p>
 
-      <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-4 text-sm">
-        <div>
-          <dt className="text-muted">Practice exams</dt>
-          <dd className="mt-0.5 font-display text-lg font-semibold text-ink">
-            {cert.practiceExamCount}
+      <dl className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 text-sm text-muted">
+        <div className="flex items-baseline gap-1">
+          <dt className="sr-only">Practice exams</dt>
+          <dd>
+            <span className="font-semibold text-ink">{cert.practiceExamCount}</span> tests
             {cert.questionCount ? (
-              <span className="ml-1.5 font-sans text-xs font-medium text-muted">· {cert.questionCount} questions</span>
+              <>
+                {" "}
+                · <span className="font-semibold text-ink">{cert.questionCount}</span> questions
+              </>
             ) : null}
           </dd>
         </div>
+        {cert.rating && (
+          <div className="flex items-center gap-1">
+            <dt className="sr-only">Udemy rating</dt>
+            <dd className="flex items-center gap-1">
+              <svg viewBox="0 0 20 20" className="size-3.5 text-[#d97706]" fill="currentColor" aria-hidden="true">
+                <path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8L10 1.5z" />
+              </svg>
+              <span className="font-semibold text-ink">{cert.rating.value.toLocaleString("en", { maximumFractionDigits: 2 })}</span>
+              <span className="sr-only"> out of 5 from</span> ({cert.rating.count})
+            </dd>
+          </div>
+        )}
         <div>
-          <dt className="text-muted">Languages</dt>
-          <dd className="mt-1.5">
+          <dt className="sr-only">Languages</dt>
+          <dd>
             <LanguageList languages={cert.languages} />
-          </dd>
-        </div>
-        <div className="col-span-2">
-          <dt className="sr-only">Difficulty progression</dt>
-          <dd className="flex items-center gap-3">
-            <ProgressionBars count={cert.practiceExamCount} />
-            <span className="text-xs font-medium text-body">Diagnostic → Beyond exam level</span>
           </dd>
         </div>
       </dl>

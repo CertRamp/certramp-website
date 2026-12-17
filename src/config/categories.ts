@@ -11,6 +11,8 @@ export interface Category {
   name: string;
   description: string;
   icon: IconName;
+  /** Accent used only as a thin line or dot to tell areas apart (never as a fill behind text). */
+  accent: string;
 }
 
 export const categoryList: Category[] = [
@@ -20,6 +22,7 @@ export const categoryList: Category[] = [
     name: "AI & Machine Learning",
     description: "AI governance, AI security, cloud AI engineering and generative AI.",
     icon: "cpu",
+    accent: "#7c3aed",
   },
   {
     id: "security-privacy",
@@ -27,6 +30,7 @@ export const categoryList: Category[] = [
     name: "Security & Privacy",
     description: "Cybersecurity, network and cloud security, security management and data privacy.",
     icon: "lock",
+    accent: "#e11d74",
   },
   {
     id: "audit-risk-governance",
@@ -34,6 +38,7 @@ export const categoryList: Category[] = [
     name: "Audit, Risk & Governance",
     description: "IT audit, internal audit, risk, fraud and governance frameworks.",
     icon: "shield",
+    accent: "#b45309",
   },
   {
     id: "project-management",
@@ -41,6 +46,7 @@ export const categoryList: Category[] = [
     name: "Project Management",
     description: "Project management methods, PMI and IPMA certifications.",
     icon: "compass",
+    accent: "#0d9488",
   },
   {
     id: "it-service-management",
@@ -48,6 +54,7 @@ export const categoryList: Category[] = [
     name: "IT Service Management",
     description: "IT service management frameworks and ServiceNow administration.",
     icon: "repeat",
+    accent: "#0891b2",
   },
   {
     id: "cloud",
@@ -55,6 +62,7 @@ export const categoryList: Category[] = [
     name: "Cloud",
     description: "AWS, Azure, Google Cloud, Kubernetes, DevOps and data platform certifications.",
     icon: "cloud",
+    accent: "#2745e8",
   },
   {
     id: "software-testing-requirements",
@@ -62,6 +70,7 @@ export const categoryList: Category[] = [
     name: "Software Testing & Requirements",
     description: "ISTQB software testing and IREB requirements engineering.",
     icon: "clipboard",
+    accent: "#65a30d",
   },
   {
     id: "microsoft-365-office",
@@ -69,6 +78,7 @@ export const categoryList: Category[] = [
     name: "Microsoft 365 & Office",
     description: "Microsoft 365, Copilot, endpoint administration and Office apps.",
     icon: "apps",
+    accent: "#c026d3",
   },
   {
     id: "networking-it-fundamentals",
@@ -76,6 +86,7 @@ export const categoryList: Category[] = [
     name: "Networking & IT Fundamentals",
     description: "Networking and core IT support certifications.",
     icon: "network",
+    accent: "#475569",
   },
   {
     id: "architecture-aptitude",
@@ -83,6 +94,7 @@ export const categoryList: Category[] = [
     name: "Architecture & Aptitude",
     description: "Enterprise and platform architecture, professional practice and aptitude tests.",
     icon: "blueprint",
+    accent: "#4f46e5",
   },
 ];
 

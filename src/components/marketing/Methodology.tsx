@@ -3,6 +3,8 @@ import { cn } from "@/lib/cn";
 
 /** Six-segment difficulty indicator. */
 export function DifficultyMeter({ level, tone = "light", className }: { level: number; tone?: "light" | "dark"; className?: string }) {
+  // Filled segments use the ramp's blue family (T1 white, then darker); T1 gets an outline on white.
+  const fills = ["bg-ramp-1", "bg-ramp-2", "bg-ramp-3", "bg-ramp-4", "bg-ramp-5", "bg-ramp-6"];
   return (
     <span className={cn("inline-flex items-end gap-[3px]", className)} role="img" aria-label={`Difficulty ${level} of 6`}>
       {Array.from({ length: 6 }, (_, i) => (
@@ -11,14 +13,10 @@ export function DifficultyMeter({ level, tone = "light", className }: { level: n
           className={cn(
             "w-1.5 rounded-full",
             i < level
-              ? i === 5
-                ? tone === "dark"
-                  ? "bg-white"
-                  : "bg-navy-900"
-                : "bg-accent-500"
+              ? cn(fills[i], i === 0 && tone === "light" && "ring-1 ring-inset ring-line-strong")
               : tone === "dark"
                 ? "bg-white/15"
-                : "bg-line-strong/70",
+                : "bg-line-strong/50",
           )}
           style={{ height: `${6 + i * 2.5}px` }}
         />
@@ -42,7 +40,7 @@ export function MethodologyGrid({ headingLevel = "h3" }: { headingLevel?: "h3" |
           <li
             key={step.number}
             className={cn(
-              "relative flex flex-col rounded-[var(--radius-card)] border p-6 transition-shadow sm:p-7",
+              "relative flex flex-col overflow-hidden rounded-[var(--radius-card)] border p-6 transition-shadow sm:p-7",
               beyond
                 ? "border-navy-800 bg-navy-900 text-white/70"
                 : examLevel
@@ -50,6 +48,13 @@ export function MethodologyGrid({ headingLevel = "h3" }: { headingLevel?: "h3" |
                   : "border-line bg-white shadow-[var(--shadow-card)]",
             )}
           >
+            <span
+              aria-hidden="true"
+              className={cn(
+                "absolute inset-x-0 top-0 h-1",
+                ["bg-line-strong", "bg-ramp-2", "bg-ramp-3", "bg-ramp-4", "bg-ramp-5", "bg-ramp-6"][step.number - 1],
+              )}
+            />
             <div className="flex items-center justify-between">
               <span
                 className={cn(

@@ -6,10 +6,10 @@ import { LanguageSwitch } from "./LanguageSwitch";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-white/85 backdrop-blur-md supports-[backdrop-filter]:bg-white/75">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-navy-950">
       <div className="container-page flex h-[4.25rem] items-center justify-between gap-6">
-        <Link href="/" className="-m-1 rounded-lg p-1" aria-label="CertRamp Learning: home">
-          <Logo />
+        <Link href="/" className="-m-1 rounded-lg p-1 focus-visible:outline-white" aria-label="CertRamp Learning: home">
+          <Logo onDark />
         </Link>
         <DesktopNav />
         <div className="flex items-center gap-2">
