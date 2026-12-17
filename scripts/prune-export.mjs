@@ -13,6 +13,7 @@
  *    result is visually identical at roughly a quarter of the size.
  */
 import { readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 import sharp from "sharp";
 
@@ -68,6 +69,16 @@ const umamiTag =
     : "";
 const staticStats = { pages: 0, before: 0, after: 0 };
 
+/*
+ * site.js and readiness.js keep fixed names, but .htaccess caches every .js file for a year as
+ * immutable. A content hash in the query string gives each version its own URL, so visitors get
+ * an update on their next page view instead of up to a year later.
+ */
+const versioned = (file) =>
+  `/${file}?v=${createHash("sha256").update(readFileSync(join(out, file))).digest("hex").slice(0, 10)}`;
+const siteJs = versioned("site.js");
+const readinessJs = versioned("readiness.js");
+
 function staticize(dir, rel = "") {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
@@ -91,7 +102,9 @@ function staticize(dir, rel = "") {
       console.warn(`! ${r}: unknown Next.js inline script left in place, page not staticized`);
       continue;
     }
-    next = next.replace("</body>", `<script defer src="/site.js"></script>${umamiTag}</body>`);
+    next = next
+      .replace("</body>", `<script defer src="${siteJs}"></script>${umamiTag}</body>`)
+      .replaceAll('src="/readiness.js"', `src="${readinessJs}"`);
     staticStats.pages++;
     staticStats.before += Buffer.byteLength(html);
     staticStats.after += Buffer.byteLength(next);
