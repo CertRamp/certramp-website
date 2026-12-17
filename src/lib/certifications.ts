@@ -11,6 +11,7 @@ import courses from "@/data/udemy-courses.json";
 import { categoryList, getCategoryByCsvName } from "@/config/categories";
 import { certificationDetails } from "@/config/certifications";
 import { getVendor } from "@/config/vendors";
+import { getLevel, type Level } from "@/config/levels";
 import { coupons, siteWideCoupons, type CourseCoupon } from "@/config/coupons";
 import bestPriceCourses from "@/config/best-price-courses.json";
 
@@ -106,6 +107,8 @@ export interface ResolvedCertification {
   trademarkNotice: string | null;
   categoryId: string;
   categoryName: string;
+  /** CertRamp level (src/config/levels.ts). */
+  level: Level;
 
   description: string | null;
   /** Editorial content present → indexable. */
@@ -264,6 +267,7 @@ function build(): ResolvedCertification[] {
       trademarkNotice: d.trademarkNotice ?? vendor.trademarkNotice ?? null,
       categoryId: category.id,
       categoryName: category.name,
+      level: getLevel(slug),
       description: d.description ?? null,
       enriched: Boolean(d.description),
       outlineBadge: d.outlineBadge ?? null,
@@ -347,6 +351,7 @@ export interface CertificationCardData {
   fullName: string;
   vendorName: string;
   categoryId: string;
+  level: Level;
   status: CertificationStatus;
   practiceExamCount: number;
   questionCount: number | null;
@@ -365,6 +370,7 @@ export function toCardData(c: ResolvedCertification): CertificationCardData {
     fullName: c.fullName,
     vendorName: c.vendorName,
     categoryId: c.categoryId,
+    level: c.level,
     status: c.status,
     practiceExamCount: c.practiceExamCount,
     questionCount: c.questionCount,

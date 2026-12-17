@@ -2,6 +2,7 @@
 
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { categoryPath, type Category } from "@/config/categories";
+import { levelLabel, levelOrder } from "@/config/levels";
 import Link from "@/components/ui/Link";
 import type { CertificationCardData } from "@/lib/certifications";
 import { cn } from "@/lib/cn";
@@ -29,6 +30,7 @@ export function CatalogueBrowser({ certs, categories, languages }: Props) {
   const [query, setQuery] = useState("");
   const [lang, setLang] = useState("all");
   const [provider, setProvider] = useState("all");
+  const [level, setLevel] = useState("all");
   const providers = useMemo(
     () =>
       [
@@ -59,6 +61,7 @@ export function CatalogueBrowser({ certs, categories, languages }: Props) {
           (c) => lang === "all" || c.languages.some((l) => l.code === lang),
         )
         .filter((c) => provider === "all" || c.vendorName === provider)
+        .filter((c) => level === "all" || c.level === level)
         .filter((c) => {
           if (!words.length) return true;
           const hay = normalise(
@@ -68,13 +71,13 @@ export function CatalogueBrowser({ certs, categories, languages }: Props) {
         })
         .map((c) => c.slug),
     );
-  }, [certs, q, lang, provider]);
+  }, [certs, q, lang, provider, level]);
 
   const total = visible.size;
 
   return (
     <div>
-      <div className="sticky top-[4.25rem] z-30 -mx-5 border-b border-line bg-white/90 px-5 py-4 backdrop-blur-md sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10">
+      <div className="-mx-5 border-b sm:sticky sm:top-[4.25rem] sm:z-30 border-line bg-white/90 px-5 py-4 backdrop-blur-md sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <label className="relative flex-1">
             <span className="sr-only">Search certifications</span>
@@ -90,13 +93,28 @@ export function CatalogueBrowser({ certs, categories, languages }: Props) {
               className="h-12 w-full rounded-full border border-line-strong bg-white pl-12 pr-4 text-[0.9375rem] text-ink placeholder:text-muted/80 focus:border-accent-500 focus:outline-none focus:ring-4 focus:ring-accent-500/15"
             />
           </label>
-          <div className="flex gap-2 sm:gap-3">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-3">
+            <label className="flex min-w-0 flex-1 items-center gap-2 text-sm sm:flex-none">
+              <span className="sr-only">Level</span>
+              <select
+                value={level}
+                onChange={(e) => setLevel(e.target.value)}
+                className="h-12 w-full rounded-full border border-line-strong bg-white px-3 text-sm text-ink focus:border-accent-500 focus:outline-none focus:ring-4 focus:ring-accent-500/15 sm:px-4 sm:text-[0.9375rem]"
+              >
+                <option value="all">All levels</option>
+                {levelOrder.map((l) => (
+                  <option key={l} value={l}>
+                    {levelLabel[l]}
+                  </option>
+                ))}
+              </select>
+            </label>
             <label className="flex min-w-0 flex-1 items-center gap-2 text-sm sm:flex-none">
               <span className="sr-only">Provider</span>
               <select
                 value={provider}
                 onChange={(e) => setProvider(e.target.value)}
-                className="h-12 w-full rounded-full border border-line-strong bg-white px-4 text-[0.9375rem] text-ink focus:border-accent-500 focus:outline-none focus:ring-4 focus:ring-accent-500/15 sm:w-auto sm:max-w-[14rem]"
+                className="h-12 w-full rounded-full border border-line-strong bg-white px-3 text-sm text-ink focus:border-accent-500 focus:outline-none focus:ring-4 focus:ring-accent-500/15 sm:w-auto sm:max-w-[14rem] sm:px-4 sm:text-[0.9375rem]"
               >
                 <option value="all">All providers</option>
                 {providers.map(([name, n]) => (
@@ -106,14 +124,14 @@ export function CatalogueBrowser({ certs, categories, languages }: Props) {
                 ))}
               </select>
             </label>
-            <label className="flex min-w-0 flex-1 items-center gap-2 text-sm sm:flex-none">
+            <label className="col-span-2 flex min-w-0 flex-1 items-center gap-2 text-sm sm:flex-none">
               <span className="sr-only">
                 Udemy language
               </span>
               <select
                 value={lang}
                 onChange={(e) => setLang(e.target.value)}
-                className="h-12 w-full rounded-full border border-line-strong bg-white px-4 text-[0.9375rem] text-ink focus:border-accent-500 focus:outline-none focus:ring-4 focus:ring-accent-500/15"
+                className="h-12 w-full rounded-full border border-line-strong bg-white px-3 text-sm text-ink focus:border-accent-500 focus:outline-none focus:ring-4 focus:ring-accent-500/15 sm:px-4 sm:text-[0.9375rem]"
               >
                 <option value="all">All Udemy languages</option>
                 {languages.map((l) => (
@@ -195,6 +213,7 @@ export function CatalogueBrowser({ certs, categories, languages }: Props) {
               setQuery("");
               setLang("all");
               setProvider("all");
+              setLevel("all");
             }}
             className="mt-5 font-display font-semibold text-accent-600 hover:text-accent-700"
           >

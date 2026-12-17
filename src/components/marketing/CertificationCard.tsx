@@ -1,7 +1,8 @@
+import { levelLabel } from "@/config/levels";
 import Link from "@/components/ui/Link";
 import type { CertificationStatus } from "@/config/types";
 import type { CertificationCardData } from "@/lib/certifications";
-import { cn } from "@/lib/cn";
+import { cn, certNameFont } from "@/lib/cn";
 import { Icon } from "@/components/ui/Icon";
 import { Badge } from "@/components/ui/Section";
 import { formatIsoDate } from "@/lib/date";
@@ -44,7 +45,9 @@ export function CertificationCard({ cert, headingLevel = "h3" }: { cert: Certifi
       className="group relative flex h-full flex-col rounded-[var(--radius-card)] border border-t-4 border-line bg-white p-6 transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]"
     >
       <div className="flex items-start justify-between gap-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{cert.vendorName}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+          {cert.vendorName} <span className="text-line-strong">·</span> {levelLabel[cert.level]}
+        </p>
         <StatusBadge status={cert.status} />
       </div>
 
@@ -53,7 +56,7 @@ export function CertificationCard({ cert, headingLevel = "h3" }: { cert: Certifi
           href={cert.path}
           className="rounded-sm after:absolute after:inset-0 after:rounded-[var(--radius-card)] after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent-500"
         >
-          <span className="font-mono font-semibold tracking-[-0.02em]">{cert.name}</span> Practice Exams
+          <span className={`${certNameFont(cert.name)} font-semibold tracking-[-0.02em]`}>{cert.name}</span> Practice Exams
         </Link>
       </Heading>
       <p className="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-muted">{cert.fullName}</p>

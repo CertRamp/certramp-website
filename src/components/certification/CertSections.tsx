@@ -1,3 +1,4 @@
+import { levelLabel } from "@/config/levels";
 import { categoryPath } from "@/config/categories";
 import type { ReactNode } from "react";
 import { TrackOnView } from "@/components/analytics/Tracked";
@@ -9,7 +10,7 @@ import { Val } from "@/components/ui/Placeholder";
 import { Badge } from "@/components/ui/Section";
 import { productPolicy } from "@/config/product";
 import type { ResolvedCertification } from "@/lib/certifications";
-import { cn } from "@/lib/cn";
+import { cn, certNameFont } from "@/lib/cn";
 import { formatDate, formatPrice } from "@/lib/format";
 import { isPlaceholder, isVisible, placeholderLabel } from "@/lib/placeholder";
 import { CertCta, OtherLanguageLinks, UdemyCta } from "./CertCta";
@@ -54,13 +55,13 @@ export function CertHero({ cert }: { cert: ResolvedCertification }) {
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white/75">
-                {cert.vendorName} · {cert.categoryName}
+                {cert.vendorName} · {cert.categoryName} · {levelLabel[cert.level]}
               </span>
               <StatusBadge status={cert.status} />
               <OutlineBadge cert={cert} />
             </div>
             <h1 id="cert-title" className="mt-6 text-4xl font-semibold leading-[1.04] tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
-              <span className="font-mono font-semibold tracking-[-0.03em]">{cert.name}</span> Practice Exams
+              <span className={`${certNameFont(cert.name)} font-semibold tracking-[-0.03em]`}>{cert.name}</span> Practice Exams
             </h1>
             <p className="mt-4 font-display text-xl font-medium text-accent-300 sm:text-2xl">
               Find out if you&apos;re really exam-ready.
