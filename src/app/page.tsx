@@ -17,6 +17,9 @@ import { Icon } from "@/components/ui/Icon";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { allGlobalFaqItems, homeFaqQuestions } from "@/config/faq";
 import { siteConfig } from "@/config/site";
+import { about } from "@/config/about";
+import Image from "next/image";
+import { formatDate } from "@/lib/format";
 import { getAllCertifications, getCatalogueStats, getFeaturedCertifications, getFirstFreeTest, toCardData } from "@/lib/certifications";
 import { buildMetadata } from "@/lib/seo";
 
@@ -125,6 +128,44 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ── Trust bar: who writes the exams and verified Udemy numbers, right under the hero ── */}
+      <section aria-label="Why you can trust these practice exams" className="border-b border-line bg-white">
+        <div className="container-page flex flex-col gap-5 py-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <Link href="/about" className="group flex items-center gap-3">
+            {about.founder.photo && (
+              <Image
+                src={about.founder.photo}
+                alt=""
+                width={44}
+                height={44}
+                className="size-11 shrink-0 rounded-full object-cover ring-2 ring-accent-100"
+              />
+            )}
+            <span className="text-[0.9375rem] leading-snug text-body">
+              <span className="font-semibold text-ink group-hover:text-accent-600">Written by {about.founder.name}</span>
+              <span className="block text-sm text-muted">{about.founder.position}</span>
+            </span>
+          </Link>
+          <dl className="grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4 lg:flex lg:gap-10">
+            {[
+              { value: about.founder.udemyStats.learners.toLocaleString("en"), label: "learners on Udemy" },
+              { value: String(about.founder.udemyStats.reviews), label: "Udemy reviews" },
+              { value: String(stats.certifications), label: "certifications" },
+              { value: String(stats.providers), label: "providers" },
+            ].map((s) => (
+              <div key={s.label} className="flex flex-col-reverse">
+                <dt className="text-sm text-muted">{s.label}</dt>
+                <dd className="font-display text-xl font-semibold text-ink">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-xs leading-relaxed text-muted lg:max-w-[13rem]">
+            Udemy figures as of {formatDate(about.founder.udemyStats.asOf)}. Independent, not affiliated with any
+            certification body.
+          </p>
         </div>
       </section>
 

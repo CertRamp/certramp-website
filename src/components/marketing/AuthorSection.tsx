@@ -140,10 +140,10 @@ export function AuthorSection({
             <div className="mt-4 flex gap-5">
               <BookCover large={prominent} />
               <div className="min-w-0">
-                <p lang="de" className={cn("font-display font-semibold leading-snug", prominent ? "text-lg text-white" : "text-ink")}>
+                <p lang="de" className={cn("hyphens-auto break-words font-display font-semibold leading-snug", prominent ? "text-lg text-white" : "text-ink")}>
                   {book.title}
                 </p>
-                <p lang="de" className={cn("mt-1 text-sm", prominent ? "text-white/70" : "text-muted")}>
+                <p lang="de" className={cn("mt-1 hyphens-auto break-words text-sm", prominent ? "text-white/70" : "text-muted")}>
                   {book.subtitle}
                 </p>
                 <p className={cn("mt-2 text-xs", prominent ? "text-white/60" : "text-muted")}>

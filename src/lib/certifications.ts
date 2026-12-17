@@ -6,7 +6,7 @@
  *
  * Server-side only (reads non-public env vars).
  */
-import { lastUpdatedFor } from "@/content/course-data";
+import { courseData, lastUpdatedFor } from "@/content/course-data";
 import courses from "@/data/udemy-courses.json";
 import { categoryList, getCategoryByCsvName } from "@/config/categories";
 import { certificationDetails } from "@/config/certifications";
@@ -240,7 +240,12 @@ function build(): ResolvedCertification[] {
     if (envUdemy && primaryCourse) primaryCourse = { ...primaryCourse, url: envUdemy };
     if (primaryCourse) resolvedCourses[0] = primaryCourse;
 
-    const questionCount = d.questionCount ?? primaryCourse?.questions ?? resolvedCourses.find((c) => c.questions)?.questions ?? null;
+    // Fallback: the blueprint table counts every question in the live course (per domain and test).
+    const blueprintTotal =
+      courseData.find((x) => x.slug === slug)?.blueprint?.rows.reduce((sum, r) => sum + r.perTest.reduce((a, b) => a + b, 0), 0) ||
+      null;
+    const questionCount =
+      d.questionCount ?? primaryCourse?.questions ?? resolvedCourses.find((c) => c.questions)?.questions ?? blueprintTotal ?? null;
     const fullName = d.fullName ?? first.descriptor ?? first.name;
     const languages = [...new Map(resolvedCourses.map((c) => [c.languageCode, { code: c.languageCode, label: c.languageLabel }])).values()];
 
