@@ -42,7 +42,7 @@ const levels: Record<string, Entry> = {
   // AWS: Foundational / Associate / Professional / Specialty
   "aws-clf-c02": "foundational",
   "aws-aif-c01": "foundational",
-  "aws-aib-c01": review("intermediate", "new AI business exam; AWS tier not yet confirmed"),
+  "aws-aib-c01": "foundational", // Business category, foundational level; no prior AWS certification needed
   "aws-saa-c03": "intermediate",
   "aws-dva-c03": "intermediate",
   "aws-soa-c03": "intermediate",
@@ -52,7 +52,7 @@ const levels: Record<string, Entry> = {
   "aws-dop-c02": "advanced",
   "aws-aip-c01": "advanced",
   "aws-ans-c01": "advanced",
-  "aws-scs-c03": review("advanced", "Specialty tier in earlier versions; check the C03 tier"),
+  "aws-scs-c03": "advanced", // Specialty; AWS targets 5 years of security and 2 years of AWS experience
 
   // Anthropic: Foundations / Professional
   "claude-certified-associate-ccao-f": "foundational",
@@ -69,7 +69,7 @@ const levels: Record<string, Entry> = {
   "comptia-security-plus-sy0-801": "foundational",
   "comptia-cloud-plus-cv0-004": "intermediate",
   "comptia-cysa-plus-cs0-004": "intermediate",
-  "comptia-secai-plus-cy0-001": review("intermediate", "new exam; CompTIA recommends prior security experience"),
+  "comptia-secai-plus-cy0-001": "intermediate", // CompTIA badge level Intermediate; 2+ years of cybersecurity recommended
 
   // Databricks, MongoDB, Snowflake, Salesforce, ServiceNow, GitHub
   "databricks-machine-learning-associate": "intermediate",
@@ -93,7 +93,7 @@ const levels: Record<string, Entry> = {
   "google-cloud-professional-machine-learning-engineer": "advanced",
 
   // GIAC, HashiCorp, NVIDIA, Palo Alto Networks, The Linux Foundation
-  "giac-gaips": review("advanced", "GIAC exams target practitioners; no formal tier"),
+  "giac-gaips": "advanced", // GIAC badge level Advanced
   "terraform-associate-004": "intermediate",
   "terraform-professional-002": "advanced",
   "nvidia-nca-aiio": "foundational", // NVIDIA Certified Associate = entry tier
@@ -115,7 +115,7 @@ const levels: Record<string, Entry> = {
   "cia-part-3": "advanced",
   "ipma-level-d": "foundational",
   "ireb-cpre-foundation-level": "foundational",
-  "isaqb-cpsa-f": review("intermediate", "Foundation Level, but aimed at developers with architecture experience"),
+  "isaqb-cpsa-f": "intermediate", // Foundation Level, but iSAQB expects practical programming and design experience
 
   // ISACA, ISC2
   "cobit-2019-foundation": "foundational",
@@ -154,13 +154,13 @@ const levels: Record<string, Entry> = {
   "ab-900": "foundational",
   "mo-200": "foundational", // Office user certification
   "mo-210": "foundational",
-  "ab-730": review("foundational", "business-user AI certification; Microsoft tier not confirmed"),
-  "ab-731": review("foundational", "business-leader AI certification; Microsoft tier not confirmed"),
+  "ab-730": review("foundational", "business-user AI certification without prerequisites; Microsoft names no tier"),
+  "ab-731": review("foundational", "business-leader AI certification without prerequisites; Microsoft names no tier"),
   "az-104": "intermediate",
   "az-140": "intermediate",
   "az-700": "intermediate",
   "az-802": "intermediate",
-  "az-401": review("intermediate", "new exam; check whether Microsoft lists it as Associate or Expert"),
+  "az-401": "advanced", // Agentic DevOps Engineer Expert; successor of AZ-400
   "ai-103": "intermediate",
   "ai-200": "intermediate",
   "ai-300": "intermediate",
@@ -180,7 +180,7 @@ const levels: Record<string, Entry> = {
   "ab-410": "intermediate",
   "ab-620": "intermediate",
   "ab-650": "intermediate",
-  "ab-100": review("advanced", "architect exam; check whether Microsoft lists it as Expert"),
+  "ab-100": "advanced", // expert level; requires an Associate certification
   "az-305": "advanced",
   "az-400": "advanced",
   "sc-100": "advanced",
@@ -191,7 +191,7 @@ const levels: Record<string, Entry> = {
   "itsm-foundation-v4": "foundational",
   "itsm-foundation-v5": "foundational",
   "itsm-foundation-bridge-v5": "foundational",
-  "ai-governance-v5": review("foundational", "check whether this is a Foundation-level PeopleCert exam"),
+  "ai-governance-v5": "intermediate", // ITIL (Version 5) extension module that builds on ITIL Foundation
   "project-management-practitioner-7th-edition": "intermediate",
   capm: "foundational",
   "pmi-acp": "intermediate",
