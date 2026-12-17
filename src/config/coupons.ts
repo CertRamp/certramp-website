@@ -50,6 +50,9 @@ export const coupons: CourseCoupon[] = [
   { coursePath: "/course/cisa-practice-exams-information-systems-auditor/", code: "START-CISA", ...FREE_NOV_2026 },
   { coursePath: "/course/cissp-practice-exams-information-security-professional/", code: "START-CISSP", ...FREE_NOV_2026 },
   // Added 2026-12-14: first reviews for courses with traffic but no ratings.
+  // Created 17 Dec 2026 (free targeted, 100 uses, until 17 Jan 00:10/00:11 PST). Shown on the site once the November codes expire.
+  { coursePath: "/course/sap-c03-practice-exams-ex-sap-c02-aws-sa-pro/", code: "START-SAPC03-JAN", kind: "free", maxUses: 100, startsAt: "2026-12-27T08:00:00Z", endsAt: "2027-01-17T08:10:00Z", lastDay: "2027-01-16" },
+  { coursePath: "/course/aip-c01-practice-exams-aws-generative-ai-developer/", code: "START-AIPC01-JAN", kind: "free", maxUses: 100, startsAt: "2026-12-27T08:00:00Z", endsAt: "2027-01-17T08:11:00Z", lastDay: "2027-01-16" },
   { coursePath: "/course/sc-300-practice-exams-identity-and-access-admin/", code: "START-SC300", ...FREE_DEC_2026 },
   { coursePath: "/course/ccao-f-practice-exams-claude-certified-associate/", code: "START-CCAOF", ...FREE_DEC_2026 },
   { coursePath: "/course/az-305-practice-tests-azure-solutions-architect-expert/", code: "START-AZ305", ...FREE_DEC_2026 },
