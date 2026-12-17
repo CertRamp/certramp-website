@@ -83,6 +83,20 @@ export function CertHero({ cert }: { cert: ResolvedCertification }) {
                 <UdemyCta cert={cert} variant="inverse-ghost" size="md" location="hero" className="-ml-5" />
               </div>
             )}
+            {!direct && cert.primaryCourse?.udemyRating && (
+              <p className="mt-4 flex items-center gap-1.5 text-sm text-white/70">
+                <svg viewBox="0 0 20 20" className="size-4 text-[#f5b544]" fill="currentColor" aria-hidden="true">
+                  <path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8L10 1.5z" />
+                </svg>
+                <span>
+                  <span className="font-semibold text-white">
+                    {cert.primaryCourse.udemyRating.value.toLocaleString("en", { maximumFractionDigits: 2 })}
+                  </span>
+                  <span className="sr-only"> out of 5</span> · {cert.primaryCourse.udemyRating.count}{" "}
+                  {cert.primaryCourse.udemyRating.count === 1 ? "rating" : "ratings"} on Udemy
+                </span>
+              </p>
+            )}
             <OtherLanguageLinks cert={cert} location="hero" onDark className="mt-6" />
           </div>
 
@@ -134,8 +148,11 @@ function HeroStat({ label, value }: { label: string; value: string | number }) {
    ───────────────────────────────────────────────────────────────────────── */
 export function CertOffer({ cert }: { cert: ResolvedCertification }) {
   const direct = hasDirectOffer(cert);
+  // While the simulator is not on sale, the Udemy course is the only product: give it the full width and
+  // show the simulator as a one-line note instead of a card that competes with it.
+  const simulatorLive = Boolean(cert.cta.simulator.href);
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
+    <div className={cn("grid gap-5", simulatorLive || cert.cta.freeTest.href ? "lg:grid-cols-2" : "mx-auto max-w-4xl")}>
       {/* Left: free test when configured, otherwise Udemy */}
       {cert.cta.freeTest.href ? (
         <div id="free-test" className="flex flex-col rounded-[1.5rem] border border-line bg-white p-7 shadow-[var(--shadow-card)] sm:p-9">
@@ -167,7 +184,7 @@ export function CertOffer({ cert }: { cert: ResolvedCertification }) {
           </p>
           <ul className="mt-7 flex-1 space-y-3">
             {cert.courses.map((c) => (
-              <li key={c.id} className="flex items-start justify-between gap-4 rounded-2xl border border-line p-4">
+              <li key={c.id} className="flex flex-col gap-4 rounded-2xl border border-line p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
                 <div className="min-w-0">
                   <p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted" lang={c.languageCode}>
                     {c.languageLabel}
@@ -188,7 +205,7 @@ export function CertOffer({ cert }: { cert: ResolvedCertification }) {
                     </p>
                   )}
                   {c.coupon && (
-                    <p className="mt-2 inline-flex flex-wrap items-center gap-x-1.5 rounded-full bg-[#e8f5ec] px-3 py-1 text-sm font-medium text-[#1d6b3a]">
+                    <p className="mt-2 inline-flex flex-wrap items-baseline gap-x-1.5 rounded-lg bg-[#e8f5ec] px-2.5 py-1.5 text-sm font-medium leading-snug text-[#1d6b3a]">
                       <span>{c.coupon.kind === "free" ? "Free access code" : "Discount code"}</span>
                       <code className="font-semibold">{c.coupon.code}</code>
                       <span className="font-normal">
@@ -201,9 +218,9 @@ export function CertOffer({ cert }: { cert: ResolvedCertification }) {
                   cert={cert}
                   course={c}
                   size="md"
-                  variant="secondary"
+                  variant="primary"
                   location="offer"
-                  label="Udemy"
+                  label="View on Udemy"
                   className="shrink-0"
                 />
               </li>
@@ -218,7 +235,16 @@ export function CertOffer({ cert }: { cert: ResolvedCertification }) {
         </div>
       )}
 
-      {/* Right: the direct simulator */}
+      {/* Right: the direct simulator (a slim note while it is in preparation) */}
+      {!simulatorLive && !cert.cta.freeTest.href ? (
+        <p id="exam-simulator" className="flex items-start gap-2 px-1 text-sm leading-relaxed text-muted">
+          <Icon name="clock" className="mt-0.5 size-4 shrink-0" />
+          <span>
+            <span className="font-semibold text-ink">{cert.name} Exam Simulator:</span> in preparation. Until then, the same
+            six-test ramp is available on Udemy.
+          </span>
+        </p>
+      ) : (
       <div
         id="exam-simulator"
         className="relative flex flex-col overflow-hidden rounded-[1.5rem] bg-navy-900 p-7 text-white/70 shadow-[var(--shadow-lift)] sm:p-9"
@@ -270,6 +296,7 @@ export function CertOffer({ cert }: { cert: ResolvedCertification }) {
           </div>
         </div>
       </div>
+      )}
     </div>
   );
 }

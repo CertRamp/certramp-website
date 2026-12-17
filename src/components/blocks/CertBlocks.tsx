@@ -63,7 +63,9 @@ export function ExamWatchSection({ cert, tone = "white" }: { cert: ResolvedCerti
           </p>
         </div>
         <div className="lg:col-span-7">
-          <dl className="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2">
+          <dl
+            className={`grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line ${w.lastChecked && w.examVersion ? "sm:grid-cols-2" : ""}`}
+          >
             {w.lastChecked && (
               <div className="bg-white p-5">
                 <dt className="text-sm text-muted">Last checked</dt>
@@ -152,8 +154,8 @@ export function BlueprintSection({ cert, data, tone = "surface" }: { cert: Resol
             : `${cert.vendorName} does not publish weights for the ${cert.name} domains, so every practice test spreads its questions evenly across all of them.`
         }
       />
-      <div className="mt-10 grid gap-10 lg:grid-cols-12">
-        <div className="overflow-x-auto lg:col-span-7">
+      <div className="mt-10 grid gap-10 xl:grid-cols-12">
+        <div className="overflow-x-auto xl:col-span-7">
           <table className="w-full min-w-[34rem] border-collapse text-left text-[0.9375rem]">
             <caption className="mb-3 text-left text-sm text-muted">
               Questions per domain in Test 1–6. Exam version: {t(bp.examVersion, "en")}. Counted from the live course
@@ -187,7 +189,7 @@ export function BlueprintSection({ cert, data, tone = "surface" }: { cert: Resol
             </tbody>
           </table>
         </div>
-        <figure className="lg:col-span-5">
+        <figure className="max-w-2xl xl:col-span-5">
           <figcaption className="text-sm font-semibold text-ink">{hasWeights ? "Official weight vs. share of our questions" : "Share of our questions per domain"}</figcaption>
           <ul className="mt-4 space-y-5" aria-hidden="true">
             {rows.map((r) => (

@@ -16,7 +16,7 @@ import {
   ExamWatchSection,
   StudyToolsSection,
 } from "@/components/blocks/CertBlocks";
-import { getCourseData } from "@/lib/course-data";
+import { getCourseData, getExamWatch } from "@/lib/course-data";
 import { VendorDisclaimer } from "@/components/certification/VendorDisclaimer";
 import { StudyResources } from "@/components/content/StudyResources";
 import { CertificationCard } from "@/components/marketing/CertificationCard";
@@ -81,6 +81,18 @@ export default async function CertificationPage({ params }: { params: Promise<Pa
   const sample = getQuestionSet(cert.slug)?.questions[0];
   const data = getCourseData(cert.slug);
   const hasResources = Boolean(resources.guide || resources.questions || getDe(cert.slug));
+  // Sections below the overview alternate surface/white. Each call happens only for a section that renders,
+  // so two grey (or two white) sections never meet.
+  const watch = getExamWatch(cert);
+  const shows = {
+    watch: Boolean(watch.lastChecked || watch.entries.length),
+    blueprint: Boolean(data?.blueprint && cert.exam?.domains),
+    tools: Boolean(data && (data.readiness || data.glossary)),
+    changelog: Boolean(data?.changelog?.length),
+    path: Boolean(data?.path),
+  };
+  let toneIndex = 0;
+  const nextTone = (): "white" | "surface" => (toneIndex++ % 2 === 0 ? "surface" : "white");
   // Rotate through the category (the next certs after this one, wrapping around) so every exam page
   // receives "related" links, not only the first few in config order. Same-vendor neighbours come first.
   const sameCategory = getAllCertifications().filter((c) => c.categoryId === cert.categoryId && isIndexable(c));
@@ -123,7 +135,7 @@ export default async function CertificationPage({ params }: { params: Promise<Pa
       <Section labelledBy="overview-title">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionHeader id="overview-title" eyebrow="Exam overview" title={`About the ${cert.name} exam`} intro={cert.fullName} />
+            <SectionHeader id="overview-title" eyebrow="Exam overview" title={<>About the <span className="whitespace-nowrap">{cert.name}</span> exam</>} intro={cert.fullName} />
             <p className="mt-6 flex items-start gap-2 text-sm leading-relaxed text-muted">
               <Icon name="info" className="mt-0.5 size-4 shrink-0" />
               <span>
@@ -162,14 +174,27 @@ export default async function CertificationPage({ params }: { params: Promise<Pa
         </div>
       </Section>
 
-      <ExamWatchSection cert={cert} tone="surface" />
+      {/* How to get it: directly after the exam facts, so the course is reachable without scrolling the whole page */}
+      <Section tone={nextTone()} labelledBy="offer-title">
+        <SectionHeader
+          id="offer-title"
+          eyebrow={direct ? "Start free, then go all the way" : "Get the practice exams"}
+          title={direct ? "Measure first. Then prepare properly." : `Start your ${cert.name} ramp`}
+          align="center"
+        />
+        <div className="mt-12">
+          <CertOffer cert={cert} />
+        </div>
+      </Section>
 
-      {data && <BlueprintSection cert={cert} data={data} tone="white" />}
-      {data && <StudyToolsSection cert={cert} data={data} tone="surface" />}
+      {shows.watch && <ExamWatchSection cert={cert} tone={nextTone()} />}
+
+      {data && shows.blueprint && <BlueprintSection cert={cert} data={data} tone={nextTone()} />}
+      {data && shows.tools && <StudyToolsSection cert={cert} data={data} tone={nextTone()} />}
 
       {/* Free study resources — only when a guide or question set exists */}
       {hasResources && (
-        <Section tone="surface" labelledBy="resources-title" className="!py-16 sm:!py-20">
+        <Section tone={nextTone()} labelledBy="resources-title" className="!py-16 sm:!py-20">
           <SectionHeader
             id="resources-title"
             eyebrow="Free study resources"
@@ -201,7 +226,7 @@ export default async function CertificationPage({ params }: { params: Promise<Pa
 
       {/* What you'll practice — only when topics have been provided */}
       {cert.topics.length > 0 && (
-        <Section tone="surface" labelledBy="topics-title">
+        <Section tone={nextTone()} labelledBy="topics-title">
           <SectionHeader
             id="topics-title"
             eyebrow="What you'll practice"
@@ -227,7 +252,7 @@ export default async function CertificationPage({ params }: { params: Promise<Pa
       )}
 
       {/* Method in brief: the full explanation lives on /how-it-works and /how-our-questions-are-made */}
-      <Section tone={cert.topics.length > 0 ? "white" : "surface"} labelledBy="progression-title" className="!py-14 sm:!py-16">
+      <Section tone={nextTone()} labelledBy="progression-title" className="!py-14 sm:!py-16">
         <SectionHeader
           id="progression-title"
           eyebrow="Six tests that grow with you"
@@ -244,24 +269,11 @@ export default async function CertificationPage({ params }: { params: Promise<Pa
         </p>
       </Section>
 
-      {/* How to get it */}
-      <Section tone={cert.topics.length > 0 ? "surface" : "white"} labelledBy="offer-title">
-        <SectionHeader
-          id="offer-title"
-          eyebrow={direct ? "Start free, then go all the way" : "Get the practice exams"}
-          title={direct ? "Measure first. Then prepare properly." : `Start your ${cert.name} ramp`}
-          align="center"
-        />
-        <div className="mt-12">
-          <CertOffer cert={cert} />
-        </div>
-      </Section>
-
-      {data && <CourseChangelogSection cert={cert} data={data} tone={cert.topics.length > 0 ? "surface" : "white"} />}
-      {data && <CertPathSection cert={cert} data={data} tone={cert.topics.length > 0 ? "white" : "surface"} />}
+      {data && shows.changelog && <CourseChangelogSection cert={cert} data={data} tone={nextTone()} />}
+      {data && shows.path && <CertPathSection cert={cert} data={data} tone={nextTone()} />}
 
       {/* FAQ */}
-      <Section tone={cert.topics.length > 0 ? "surface" : "white"} labelledBy="cert-faq-title">
+      <Section tone={nextTone()} labelledBy="cert-faq-title">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeader id="cert-faq-title" eyebrow="FAQ" title={`${cert.name} practice exam questions`} />
@@ -274,7 +286,7 @@ export default async function CertificationPage({ params }: { params: Promise<Pa
 
       {/* Related */}
       {related.length > 0 && (
-        <Section tone={cert.topics.length > 0 ? "white" : "surface"} labelledBy="related-title">
+        <Section tone={nextTone()} labelledBy="related-title">
           <SectionHeader id="related-title" eyebrow={cert.categoryName} title="Related practice exams" />
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => (
@@ -287,7 +299,7 @@ export default async function CertificationPage({ params }: { params: Promise<Pa
       )}
 
       {/* Disclaimer */}
-      <AuthorSection tone="surface" certSlug={cert.slug} location="exam-page" compact />
+      <AuthorSection tone={nextTone()} certSlug={cert.slug} location="exam-page" compact />
 
       <section aria-label="Disclaimer" className="bg-white pb-4 pt-16 sm:pt-20">
         <div className="container-page">

@@ -63,7 +63,7 @@ export function RampChart({
                 <div
                   aria-hidden="true"
                   className={cn("origin-bottom animate-rise rounded-t-lg rounded-b-sm", barColor(i, dark))}
-                  style={{ height: `${heights[i]}%`, animationDelay: `${120 + i * 90}ms` }}
+                  style={{ height: `${heights[i]}%` }}
                 />
               </li>
             );
