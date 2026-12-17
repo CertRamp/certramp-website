@@ -5,6 +5,7 @@
  * instead. It reproduces the only client behaviour those pages need:
  *   1. the mobile menu (src/components/layout/Nav.tsx, MobileNav)
  *   2. analytics events (src/components/analytics/Tracked.tsx, src/lib/analytics.ts)
+ * plus the glossary search and the catalogue filters (/practice-exams/).
  */
 (function () {
   "use strict";
@@ -114,7 +115,58 @@
     if (input.value) filter();
   }
 
-  function init() { initMenu(); initViews(); initAlerts(); initGlossary(); }
+  /* ── Catalogue filters (src/components/marketing/CatalogueBrowser.tsx) ── */
+  function initCatalogue() {
+    var root = document.querySelector("[data-catalogue]");
+    if (!root) return;
+    var get = function (name) { return root.querySelector('[data-filter="' + name + '"]'); };
+    var q = get("q"), level = get("level"), provider = get("provider"), lang = get("lang");
+    var status = root.querySelector("[data-catalogue-status]");
+    var empty = root.querySelector("[data-catalogue-empty]");
+    var cards = root.querySelectorAll("[data-cert]");
+    var sections = root.querySelectorAll("[data-catalogue-section]");
+    var total = cards.length;
+    var norm = function (s) { return String(s || "").toLowerCase().replace(/[^a-z0-9+]+/g, " ").trim(); };
+    for (var c = 0; c < cards.length; c++) cards[c]._hay = norm(cards[c].getAttribute("data-hay"));
+
+    function apply() {
+      var words = norm(q.value).split(" ").filter(Boolean);
+      var lv = level.value, pv = provider.value, lg = lang.value, shown = 0;
+      for (var i = 0; i < cards.length; i++) {
+        var el = cards[i], hit = true;
+        if (lv !== "all" && el.getAttribute("data-level") !== lv) hit = false;
+        else if (pv !== "all" && el.getAttribute("data-provider") !== pv) hit = false;
+        else if (lg !== "all" && (" " + el.getAttribute("data-langs") + " ").indexOf(" " + lg + " ") < 0) hit = false;
+        else for (var w = 0; w < words.length; w++) if (el._hay.indexOf(words[w]) < 0) { hit = false; break; }
+        el.hidden = !hit;
+        if (hit) shown++;
+      }
+      for (var s = 0; s < sections.length; s++) {
+        var n = sections[s].querySelectorAll("[data-cert]:not([hidden])").length;
+        sections[s].hidden = n === 0;
+        var count = sections[s].querySelector("[data-catalogue-count]");
+        if (count) count.textContent = String(n);
+      }
+      status.textContent = shown === total ? total + " certifications" : shown + " of " + total + " certifications";
+      empty.hidden = shown !== 0;
+    }
+
+    var timer;
+    q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(apply, 80); });
+    level.addEventListener("change", apply);
+    provider.addEventListener("change", apply);
+    lang.addEventListener("change", apply);
+    root.querySelector("[data-catalogue-clear]").addEventListener("click", function () {
+      q.value = ""; level.value = "all"; provider.value = "all"; lang.value = "all"; apply(); q.focus();
+    });
+    // Pre-fill from the homepage search (/practice-exams/?q=SC-200). Browsers may also restore
+    // field values on back/forward navigation, so apply whatever the fields hold now.
+    var fromUrl = new URLSearchParams(window.location.search).get("q");
+    if (fromUrl) q.value = fromUrl.slice(0, 80);
+    if (q.value || level.value !== "all" || provider.value !== "all" || lang.value !== "all") apply();
+  }
+
+  function init() { initMenu(); initViews(); initAlerts(); initGlossary(); initCatalogue(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
