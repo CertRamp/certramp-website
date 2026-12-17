@@ -107,7 +107,7 @@ export function CatalogueBrowser({ certs, categories, languages }: Props) {
               </select>
             </label>
             <label className="flex min-w-0 flex-1 items-center gap-2 text-sm sm:flex-none">
-              <span className="sr-only shrink-0 font-medium text-body lg:not-sr-only">
+              <span className="sr-only">
                 Udemy language
               </span>
               <select
