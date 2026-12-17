@@ -28,7 +28,7 @@ export function Logo({ invert, onDark, className }: { invert?: boolean; onDark?:
       <span className="flex flex-col leading-none">
         <span className={cn("font-display text-[1.1875rem] font-bold tracking-[-0.03em]", light ? "text-white" : "text-ink")}>
           CertRamp
-        </span>
+        </span>{" "}
         <span
           className={cn(
             "mt-0.5 font-display text-[0.625rem] font-semibold uppercase tracking-[0.22em]",

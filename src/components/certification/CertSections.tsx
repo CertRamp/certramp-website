@@ -203,7 +203,7 @@ export function CertOffer({ cert }: { cert: ResolvedCertification }) {
                       <span>
                         <span className="font-semibold text-ink">{c.udemyRating.value.toLocaleString("en", { maximumFractionDigits: 2 })}</span>
                         <span className="sr-only"> out of 5</span> · {c.udemyRating.count} {c.udemyRating.count === 1 ? "rating" : "ratings"} on Udemy
-                        <span className="text-muted/80"> (as of {formatDate(c.udemyRating.asOf)})</span>
+                        <span className="text-muted"> (as of {formatDate(c.udemyRating.asOf)})</span>
                       </span>
                     </p>
                   )}
