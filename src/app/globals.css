@@ -144,3 +144,8 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Headings that the in-page navigation jumps to clear the sticky header and the section bar. */
+h2[id] {
+  scroll-margin-top: 8.5rem;
+}

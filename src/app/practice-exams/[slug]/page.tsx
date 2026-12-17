@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AuthorSection } from "@/components/marketing/AuthorSection";
+import { CertJumpNav } from "@/components/certification/CertJumpNav";
 import { notFound } from "next/navigation";
 import {
   CertHero,
@@ -129,6 +130,23 @@ export default async function CertificationPage({ params }: { params: Promise<Pa
       )}
 
       <CertHero cert={cert} />
+      <CertJumpNav
+        cert={cert}
+        showUdemy={Boolean(cert.primaryCourse) && !hasDirectOffer(cert)}
+        items={[
+          { href: "#overview-title", label: "Overview" },
+          { href: "#offer-title", label: "Get the exams" },
+          ...(shows.watch ? [{ href: "#watch-title", label: "Exam changes" }] : []),
+          ...(shows.blueprint
+            ? [{ href: "#blueprint-title", label: "Blueprint" }]
+            : cert.topics.length > 0
+              ? [{ href: "#topics-title", label: "Topics" }]
+              : []),
+          ...(hasResources ? [{ href: "#resources-title", label: "Free prep" }] : []),
+          ...(shows.path ? [{ href: "#path-title", label: "Certification path" }] : []),
+          { href: "#cert-faq-title", label: "FAQ" },
+        ]}
+      />
       <ExamChangeNotice slug={cert.slug} />
 
       {/* Exam overview */}
@@ -224,8 +242,8 @@ export default async function CertificationPage({ params }: { params: Promise<Pa
         </Section>
       )}
 
-      {/* What you'll practice — only when topics have been provided */}
-      {cert.topics.length > 0 && (
+      {/* What you'll practice: only when topics exist and the blueprint chart does not already show the domains */}
+      {cert.topics.length > 0 && !shows.blueprint && (
         <Section tone={nextTone()} labelledBy="topics-title">
           <SectionHeader
             id="topics-title"

@@ -58,7 +58,7 @@ export function CertHero({ cert }: { cert: ResolvedCertification }) {
               <OutlineBadge cert={cert} />
             </div>
             <h1 id="cert-title" className="mt-6 text-4xl font-semibold leading-[1.04] tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
-              {cert.name} Practice Exams
+              <span className="font-mono font-semibold tracking-[-0.03em]">{cert.name}</span> Practice Exams
             </h1>
             <p className="mt-4 font-display text-xl font-medium text-accent-300 sm:text-2xl">
               Find out if you&apos;re really exam-ready.

@@ -1,4 +1,5 @@
 import { ExamAlertSignup } from "@/components/blocks/ExamAlertSignup";
+import { Icon } from "@/components/ui/Icon";
 import Link from "@/components/ui/Link";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { siteConfig } from "@/config/site";
@@ -139,8 +140,17 @@ export function BlueprintSection({ cert, data, tone = "surface" }: { cert: Resol
     return { ...r, name: d.name, weight: d.weight ?? "–", total };
   });
   const grand = rows.reduce((a, r) => a + r.total, 0);
-  const weightNum = (w: string) => Number(w.match(/\d+/)?.[0] ?? 0);
   const hasWeights = rows.every((r) => r.weight !== "–");
+  // "40–45%" → [40, 45]; "37%" → [37, 37]; no weight → [null, null].
+  const weightRange = (w: string): [number | null, number | null] => {
+    const nums = (w.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+    return nums.length ? [nums[0], nums[nums.length - 1]] : [null, null];
+  };
+  // Common scale for all bars, so lengths compare across domains.
+  const scale = Math.min(
+    100,
+    Math.ceil(Math.max(...rows.map((r) => Math.max((r.total / grand) * 100, weightRange(r.weight)[1] ?? 0))) / 10) * 10 + 5,
+  );
   const sameMix = rows.every((r) => r.perTest.every((n) => n === r.perTest[0]));
   return (
     <Section tone={tone} labelledBy="blueprint-title" className="!py-16 sm:!py-20">
@@ -154,28 +164,86 @@ export function BlueprintSection({ cert, data, tone = "surface" }: { cert: Resol
             : `${cert.vendorName} does not publish weights for the ${cert.name} domains, so every practice test spreads its questions evenly across all of them.`
         }
       />
-      <div className="mt-10 grid gap-10 xl:grid-cols-12">
-        <div className="overflow-x-auto xl:col-span-7">
+      {/* One picture of the weights: our share as a bar, the official range as a band behind it.
+          The per-test table stays available (and crawlable) in a disclosure underneath. */}
+      <div className="mt-10 grid gap-10 lg:grid-cols-12">
+        <ul className="space-y-7 lg:col-span-8">
+          {rows.map((r) => {
+            const share = (r.total / grand) * 100;
+            const [lo, hi] = weightRange(r.weight);
+            const perTest = sameMix ? r.perTest[0] : null;
+            return (
+              <li key={r.domain}>
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                  <p className="font-semibold text-ink">{r.name}</p>
+                  <p className="shrink-0 text-sm text-muted">
+                    <span className="font-semibold text-ink tabular-nums">{r.total}</span> questions
+                    {perTest !== null && <> · {perTest} per test</>}
+                  </p>
+                </div>
+                <div className="relative mt-2.5 h-3 rounded-full bg-surface-2" aria-hidden="true">
+                  {lo !== null && (
+                    <span
+                      className="absolute -inset-y-1 rounded bg-navy-900/15"
+                      style={{ left: `${(lo / scale) * 100}%`, width: `${Math.max(((hi! - lo) / scale) * 100, 0.8)}%` }}
+                    />
+                  )}
+                  <span className="absolute inset-y-0 left-0 rounded-full bg-accent-500" style={{ width: `${(share / scale) * 100}%` }} />
+                </div>
+                <p className="mt-1.5 text-sm text-muted">
+                  Ours {Math.round(share)}%{hasWeights ? ` · official ${r.weight}` : ""}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="space-y-5 text-sm leading-relaxed text-muted lg:col-span-4">
+          {hasWeights && (
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-2" aria-hidden="true">
+              <span className="inline-flex items-center gap-2">
+                <span className="inline-block h-3 w-5 rounded bg-navy-900/15" /> official range
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="inline-block h-3 w-5 rounded-full bg-accent-500" /> share of our questions
+              </span>
+            </p>
+          )}
+          <p>
+            {sameMix ? "Each test has the same domain mix" : "Each test has almost the same domain mix (within a question or two)"}, so you can
+            compare your domain results from test to test. The difficulty rises from Test 1 to Test 6; the weighting stays the same.
+          </p>
+          <p>
+            Exam version: {t(bp.examVersion, "en")}. Counted from the live course
+            {bp.courseNote ? ` (${t(bp.courseNote, "en")})` : ""} on {formatIsoDate(bp.counted, "en")}.
+          </p>
+        </div>
+      </div>
+
+      <details className="group mt-10 rounded-[var(--radius-card)] border border-line bg-white">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-display font-semibold text-ink [&::-webkit-details-marker]:hidden">
+          Questions per domain in each test (table)
+          <Icon name="chevron-down" className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="overflow-x-auto border-t border-line px-5 pb-5">
           <table className="w-full min-w-[34rem] border-collapse text-left text-[0.9375rem]">
-            <caption className="mb-3 text-left text-sm text-muted">
-              Questions per domain in Test 1–6. Exam version: {t(bp.examVersion, "en")}. Counted from the live course
-              {bp.courseNote ? ` (${t(bp.courseNote, "en")})` : ""} on {formatIsoDate(bp.counted, "en")}.
+            <caption className="sr-only">
+              Questions per domain in Test 1–6. Exam version: {t(bp.examVersion, "en")}.
             </caption>
             <thead>
               <tr className="border-b border-line-strong text-sm text-muted">
-                <th scope="col" className="py-2 pr-3 font-semibold">Domain</th>
-                <th scope="col" className="px-2 py-2 text-right font-semibold">Official weight</th>
+                <th scope="col" className="py-3 pr-3 font-semibold">Domain</th>
+                <th scope="col" className="px-2 py-3 text-right font-semibold">Official weight</th>
                 {[1, 2, 3, 4, 5, 6].map((n) => (
-                  <th key={n} scope="col" className="px-2 py-2 text-right font-semibold">
+                  <th key={n} scope="col" className="px-2 py-3 text-right font-semibold">
                     <abbr title={`Test ${n}`} className="no-underline">T{n}</abbr>
                   </th>
                 ))}
-                <th scope="col" className="py-2 pl-2 text-right font-semibold">Total</th>
+                <th scope="col" className="py-3 pl-2 text-right font-semibold">Total</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.domain} className="border-b border-line">
+                <tr key={r.domain} className="border-b border-line last:border-0">
                   <th scope="row" className="py-3 pr-3 font-semibold text-ink">{r.name}</th>
                   <td className="px-2 py-3 text-right">{r.weight}</td>
                   {r.perTest.map((n, i) => (
@@ -189,38 +257,7 @@ export function BlueprintSection({ cert, data, tone = "surface" }: { cert: Resol
             </tbody>
           </table>
         </div>
-        <figure className="max-w-2xl xl:col-span-5">
-          <figcaption className="text-sm font-semibold text-ink">{hasWeights ? "Official weight vs. share of our questions" : "Share of our questions per domain"}</figcaption>
-          <ul className="mt-4 space-y-5" aria-hidden="true">
-            {rows.map((r) => (
-              <li key={r.domain}>
-                <p className="text-sm text-body">{r.name}</p>
-                <div className="mt-1.5 space-y-1">
-                  {hasWeights && (
-                    <div className="flex items-center gap-2">
-                      <span className="h-3 rounded-sm bg-navy-900" style={{ width: `${weightNum(r.weight) * 2}%` }} />
-                      <span className="text-xs text-muted">{r.weight} official</span>
-                    </div>
-                  )}
-                  <div className="flex items-center gap-2">
-                    <span className="h-3 rounded-sm bg-accent-500" style={{ width: `${(r.total / grand) * 200}%` }} />
-                    <span className="text-xs text-muted">{Math.round((r.total / grand) * 100)}% of our questions</span>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <p className="sr-only">
-            {rows
-              .map((r) => `${r.name}: ${hasWeights ? `official weight ${r.weight}, ` : ""}${Math.round((r.total / grand) * 100)} percent of our questions.`)
-              .join(" ")}
-          </p>
-          <p className="mt-6 text-sm leading-relaxed text-muted">
-            {sameMix ? "Each test has the same domain mix" : "Each test has almost the same domain mix (within a question or two)"}, so you can
-            compare your domain results from test to test. The difficulty rises from Test 1 to Test 6; the weighting stays the same.
-          </p>
-        </figure>
-      </div>
+      </details>
     </Section>
   );
 }
@@ -279,9 +316,17 @@ export function CourseChangelogSection({ cert, data, tone = "white" }: { cert: R
 
 /* ── Baustein 5: certification path ───────────────────────────────────── */
 
-function PathList({ items, locale }: { items: NonNullable<CourseData["path"]>["after"]; locale: Locale }) {
+function PathList({
+  items,
+  locale,
+  grid = false,
+}: {
+  items: NonNullable<CourseData["path"]>["after"];
+  locale: Locale;
+  grid?: boolean;
+}) {
   return (
-    <ul className="mt-4 space-y-3">
+    <ul className={grid ? "mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3" : "mt-4 space-y-3"}>
       {items.map((p) => {
         const cert = p.slug ? getCertification(p.slug) : undefined;
         return (
@@ -327,27 +372,54 @@ export function CertPathSection({ cert, data, tone = "surface" }: { cert: Resolv
         title={`What comes before and after ${cert.name}?`}
         intro={p.note ? t(p.note, "en") : undefined}
       />
-      <div className="mt-10 grid gap-10 lg:grid-cols-2">
+      {/* The path as a flow: before → this exam → after. Similar exams and comparisons follow underneath. */}
+      <div className="mt-10 grid items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_2rem_minmax(0,0.8fr)_2rem_minmax(0,1fr)]">
         <div>
-          <h3 className="text-lg font-semibold">Before</h3>
-          {p.before.length ? <PathList items={p.before} locale="en" /> : <p className="mt-4 text-[0.9375rem] text-muted">No earlier {cert.vendorName} certification is required.</p>}
-          <h3 className="mt-8 text-lg font-semibold">After</h3>
+          <h3 className="text-sm font-semibold uppercase tracking-[0.1em] text-muted">Before</h3>
+          {p.before.length ? (
+            <PathList items={p.before} locale="en" />
+          ) : (
+            <p className="mt-4 rounded-xl border border-dashed border-line-strong p-5 text-[0.9375rem] text-muted">
+              No earlier {cert.vendorName} certification is required.
+            </p>
+          )}
+        </div>
+        <div className="hidden place-items-center text-muted lg:grid" aria-hidden="true">
+          <Icon name="arrow-right" className="size-5" />
+        </div>
+        <div>
+          <h3 className="text-sm font-semibold uppercase tracking-[0.1em] text-accent-600">You are here</h3>
+          <div className="mt-4 rounded-xl border-2 border-ramp-4 bg-accent-50 p-5">
+            <p className="font-mono text-lg font-semibold text-ink">{cert.name}</p>
+            <p className="mt-1 text-[0.9375rem] leading-relaxed text-body">{cert.fullName}</p>
+          </div>
+        </div>
+        <div className="hidden place-items-center text-muted lg:grid" aria-hidden="true">
+          <Icon name="arrow-right" className="size-5" />
+        </div>
+        <div>
+          <h3 className="text-sm font-semibold uppercase tracking-[0.1em] text-muted">After</h3>
           {p.after.length ? (
             <PathList items={p.after} locale="en" />
           ) : (
-            <p className="mt-4 text-[0.9375rem] text-muted">No direct follow-on certification listed here. The source below shows the vendor’s full certification portfolio.</p>
+            <p className="mt-4 rounded-xl border border-dashed border-line-strong p-5 text-[0.9375rem] text-muted">
+              No direct follow-on certification listed here. The source below shows the vendor’s full certification portfolio.
+            </p>
           )}
         </div>
-        <div>
+      </div>
+
+      {(p.similar.length > 0 || compares.length > 0) && (
+        <div className={`mt-10 grid gap-10 border-t border-line pt-8 ${p.similar.length > 0 && compares.length > 0 ? "lg:grid-cols-2" : ""}`}>
           {p.similar.length > 0 && (
-            <>
+            <div>
               <h3 className="text-lg font-semibold">Similar certifications</h3>
-              <PathList items={p.similar} locale="en" />
-            </>
+              <PathList items={p.similar} locale="en" grid={compares.length === 0} />
+            </div>
           )}
           {compares.length > 0 && (
-            <>
-              <h3 className="mt-8 text-lg font-semibold">Side-by-side comparisons</h3>
+            <div>
+              <h3 className="text-lg font-semibold">Side-by-side comparisons</h3>
               <ul className="mt-3 space-y-2">
                 {compares.map((c) => {
                   const a = getCertification(c.a.slug)!;
@@ -361,10 +433,10 @@ export function CertPathSection({ cert, data, tone = "surface" }: { cert: Resolv
                   );
                 })}
               </ul>
-            </>
+            </div>
           )}
         </div>
-      </div>
+      )}
       <p className="mt-8 text-xs text-muted">
         Source:{" "}
         <a href={p.source.url} target="_blank" rel="noopener nofollow" className="underline underline-offset-2">
