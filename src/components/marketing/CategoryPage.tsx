@@ -1,9 +1,11 @@
+import { certNameFont } from "@/lib/cn";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Icon } from "@/components/ui/Icon";
 import Link from "@/components/ui/Link";
 import { categoryList, categoryPath, getCategory, type Category } from "@/config/categories";
+import { levelHint, levelLabel, levelOrder } from "@/config/levels";
 import { absoluteUrl } from "@/config/site";
 import { getAllCertifications, isIndexable, type ResolvedCertification } from "@/lib/certifications";
 import { getResources, guidesHubPath } from "@/lib/content";
@@ -50,10 +52,10 @@ function ExamRow({ cert }: { cert: ResolvedCertification }) {
         href={cert.path}
         className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-5 py-4 transition-colors hover:bg-surface sm:grid-cols-[9.5rem_minmax(0,1fr)_auto_auto] sm:gap-x-6"
       >
-        <span className="font-mono text-[0.9375rem] font-semibold tracking-[-0.02em] text-ink">{cert.name}</span>
+        <span className={`${certNameFont(cert.name)} text-[0.9375rem] font-semibold tracking-[-0.02em] text-ink`}>{cert.name}</span>
         <span className="col-start-1 row-start-2 text-[0.9375rem] text-body sm:col-start-auto sm:row-start-auto">{cert.fullName}</span>
         <span className="col-start-1 row-start-3 text-sm text-muted sm:col-start-auto sm:row-start-auto sm:text-right">
-          {cert.questionCount ? `${cert.questionCount.toLocaleString("en")} questions · ` : ""}
+          {levelLabel[cert.level]} · {cert.questionCount ? `${cert.questionCount.toLocaleString("en")} questions · ` : ""}
           {cert.languages.map((l) => l.code.toUpperCase()).join(" · ")}
         </span>
         <Icon
@@ -108,6 +110,55 @@ export function CategoryPage({ id }: { id: string }) {
       <div className="bg-white py-14 sm:py-20">
         <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-8">
+            {/* Where to start: the category's exams by CertRamp level. */}
+            <section aria-labelledby="by-level" className="mb-12">
+              <h2 id="by-level" className="sr-only">
+                Exams by level
+              </h2>
+              <ol className="grid gap-3 md:grid-cols-3">
+                {levelOrder.map((lvl, i) => {
+                  const items = certs.filter((c) => c.level === lvl).sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
+                  const shown = items.slice(0, 6);
+                  return (
+                    <li key={lvl} className="rounded-xl border border-line bg-white p-5">
+                      <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+                        <span className="flex items-end gap-0.5" aria-hidden="true">
+                          {[0, 1, 2].map((b) => (
+                            <span
+                              key={b}
+                              className={`w-1.5 rounded-sm ${b <= i ? "bg-accent-500" : "bg-line-strong"}`}
+                              style={{ height: `${6 + b * 4}px` }}
+                            />
+                          ))}
+                        </span>
+                        {levelHint[lvl]}
+                      </p>
+                      <p className="mt-2 font-display text-lg font-semibold text-ink">
+                        {levelLabel[lvl]} <span className="font-sans text-sm font-medium text-muted">{items.length}</span>
+                      </p>
+                      {items.length ? (
+                        <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+                          {shown.map((c) => (
+                            <li key={c.slug} className="min-w-0 max-w-full">
+                              <Link href={c.path} className={`${certNameFont(c.name)} block truncate font-semibold text-accent-600 hover:underline`}>
+                                {c.name}
+                              </Link>
+                            </li>
+                          ))}
+                          {items.length > shown.length && <li className="text-muted">+{items.length - shown.length} more below</li>}
+                        </ul>
+                      ) : (
+                        <p className="mt-2 text-sm text-muted">None in this category.</p>
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+              <p className="mt-3 text-xs text-muted">
+                Levels are CertRamp’s own scale, based on each provider’s tiers and experience requirements.
+              </p>
+            </section>
+
             {byProvider.length > 1 && (
               <nav aria-label="Providers" className="mb-10">
                 <p className="text-sm font-semibold uppercase tracking-[0.1em] text-muted">Jump to provider</p>

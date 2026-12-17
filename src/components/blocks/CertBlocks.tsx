@@ -1,3 +1,4 @@
+import { certNameFont } from "@/lib/cn";
 import { ExamAlertSignup } from "@/components/blocks/ExamAlertSignup";
 import { Icon } from "@/components/ui/Icon";
 import Link from "@/components/ui/Link";
@@ -390,7 +391,7 @@ export function CertPathSection({ cert, data, tone = "surface" }: { cert: Resolv
         <div>
           <h3 className="text-sm font-semibold uppercase tracking-[0.1em] text-accent-600">You are here</h3>
           <div className="mt-4 rounded-xl border-2 border-ramp-4 bg-accent-50 p-5">
-            <p className="font-mono text-lg font-semibold text-ink">{cert.name}</p>
+            <p className={`${certNameFont(cert.name)} text-lg font-semibold text-ink`}>{cert.name}</p>
             <p className="mt-1 text-[0.9375rem] leading-relaxed text-body">{cert.fullName}</p>
           </div>
         </div>
