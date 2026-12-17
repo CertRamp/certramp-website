@@ -37,10 +37,16 @@ function load(id: string) {
 
 export function categoryMetadata(id: string): Metadata {
   const { category, certs, byProvider } = load(id);
-  const providers = byProvider.slice(0, 3).map((p) => p.name);
+  // Keep the description within ~160 characters (what Google shows): name fewer providers if needed.
+  const describe = (n: number) =>
+    `Practice exams for ${certs.length} ${category.name} certifications from ${byProvider
+      .slice(0, n)
+      .map((p) => p.name)
+      .join(", ")}${byProvider.length > n ? " and more" : ""}. Six progressive tests each, from diagnostic to beyond exam level.`;
+  const description = [3, 2, 1].map(describe).find((d) => d.length <= 160) ?? describe(1);
   return buildMetadata({
     title: `${category.name} Certification Practice Exams`,
-    description: `Practice exams for ${certs.length} ${category.name} certifications from ${providers.join(", ")}${byProvider.length > 3 ? " and more" : ""}. Six progressive tests per exam, from diagnostic to beyond exam level.`,
+    description,
     path: categoryPath(id),
   });
 }

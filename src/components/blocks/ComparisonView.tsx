@@ -95,7 +95,8 @@ export function ComparisonView({ c, a, b, locale }: { c: Comparison; a: Resolved
       </PageHero>
 
       <Section className="!pt-12">
-        <div className="overflow-x-auto">
+        {/* Focusable so keyboard users can scroll the table sideways on small screens. */}
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={l.caption(title)}>
           <table className="w-full min-w-[40rem] border-collapse text-left text-[0.9375rem]">
             <caption className="sr-only">{l.caption(title)}</caption>
             <thead>
