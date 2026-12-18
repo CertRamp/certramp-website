@@ -144,7 +144,7 @@ export const itsmFoundationV5De: DeContent = {
     seo: {
       title: "ITSM Foundation V5 auf Deutsch: Prüfung & Lernplan",
       description:
-        "ITSM Foundation Version 5 auf Deutsch vorbereiten: 40 Fragen, 60 Minuten, 65 % zum Bestehen, Leitprinzipien, vier Dimensionen, Wertsystem, Lebenszyklus und Praktiken.",
+        "ITSM Foundation Version 5 auf Deutsch vorbereiten: 40 Fragen, 60 Minuten, 65 % zum Bestehen, Leitprinzipien, vier Dimensionen, Wertsystem, Praktiken.",
     },
     published: "2026-11-25",
     updated: "2026-11-25",
@@ -160,7 +160,7 @@ export const itsmFoundationV5De: DeContent = {
     seo: {
       title: "ITSM Foundation V5 Übungsfragen mit Lösungen (Deutsch)",
       description:
-        "30 kostenlose Übungsfragen zur ITSM Foundation Version 5 auf Deutsch: Leitprinzipien, Incident und Problem, Change, Wertschöpfung und Lebenszyklus, mit Erklärung zu jeder Option.",
+        "30 kostenlose Übungsfragen zur ITSM Foundation Version 5 auf Deutsch: Leitprinzipien, Incident und Problem, Change und Lebenszyklus, mit Erklärungen.",
     },
     questions: [
       /* ── Thema 1: Konzepte ─────────────────────────────────────────────── */

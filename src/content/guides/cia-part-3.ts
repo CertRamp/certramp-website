@@ -102,7 +102,7 @@ export const ciaPart3Guide: ExamGuide = {
   seo: {
     title: "CIA Part 3 Syllabus 2026: Domains, Weights & Exam Format",
     description:
-      "CIA Part 3 syllabus 2026: four domains with weights (Engagement Results 45%), 100 questions in 120 minutes, pass mark 600, a six-step study plan and free practice questions.",
+      "CIA Part 3 syllabus 2026: four domains with weights, 100 questions in 120 minutes, pass mark 600, a six-step study plan and free practice questions.",
   },
   published: "2026-10-27",
   updated: "2026-10-27",

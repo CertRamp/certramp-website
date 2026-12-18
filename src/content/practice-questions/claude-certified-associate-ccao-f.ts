@@ -34,7 +34,7 @@ export const claudeCertifiedAssociateCcaoFQuestions: PracticeQuestionSet = {
   seo: {
     title: "CCAO-F Practice Questions with Answers (2026)",
     description:
-      "15 free, original Claude Certified Associate (CCAO-F) practice questions on prompting, hallucinations, model choice, Projects and responsible use, with explanations.",
+      "15 free, original Claude Certified Associate (CCAO-F) practice questions on prompting, hallucinations, model choice, Projects and responsible use.",
   },
   questions: [
     /* ── d1: Prompting and Task Execution (14%) ───────────────────────────── */

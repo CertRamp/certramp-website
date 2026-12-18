@@ -105,7 +105,7 @@ export const githubCopilotGh300Guide: ExamGuide = {
   seo: {
     title: "GH-300 GitHub Copilot Exam Guide 2026: Skills, Format & Study Plan",
     description:
-      "GH-300 guide: 100 minutes, 700 to pass, the six skill areas of the Aug 2026 outline with weights, and a six-step study plan for the GitHub Copilot certification.",
+      "GH-300 guide: 100 minutes, 700 to pass, the six skill areas of the Aug 2026 outline with weights, and a six-step study plan for GitHub Copilot.",
   },
   published: "2026-11-11",
   updated: "2026-11-11",

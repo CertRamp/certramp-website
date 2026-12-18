@@ -27,6 +27,12 @@ import type {
   UdemyCourse,
 } from "@/config/types";
 
+/**
+ * Udemy ratings are shown from this many ratings on. One or two ratings say little
+ * (and a lone 5.0 looks made up), so the same rule applies to every course, good or bad.
+ */
+export const MIN_RATING_COUNT = 3;
+
 const BUILD_TIME = Date.now();
 
 /** Applies an active coupon (src/config/coupons.ts) to a Udemy course URL. */
@@ -233,7 +239,9 @@ function build(): ResolvedCertification[] {
           questions: c.questions,
           ...withCoupon(safeUrl(c.referralUrl) ?? safeUrl(c.udemyUrl) ?? ""),
           udemyRating:
-            c.rating && c.ratingCount && c.ratingDate ? { value: c.rating, count: c.ratingCount, asOf: c.ratingDate } : null,
+            c.rating && c.ratingCount && c.ratingCount >= MIN_RATING_COUNT && c.ratingDate
+              ? { value: c.rating, count: c.ratingCount, asOf: c.ratingDate }
+              : null,
         };
       })
       .filter((c) => c.url)

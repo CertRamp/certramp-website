@@ -22,7 +22,7 @@ export const glossaryCopy = {
     eyebrow: "Exam glossary",
     title: (n: string) => `${n} glossary`,
     seoTitle: (n: string) => `${n} Glossary: Key Exam Terms Explained`,
-    description: (n: string, c: number) => `${c} key ${n} exam terms with short definitions and their German equivalents, for learners who study in their own language and take the exam in English.`,
+    description: (n: string, c: number) => `${c} key ${n} exam terms with short definitions and German equivalents, for learners who study in German and take the exam in English.`,
     intro: (n: string) =>
       `The terms you meet in the ${n} exam, with a short definition. The exam is in English: the German equivalent helps if you study in German. Portuguese, Spanish and French will follow.`,
     search: "Search the glossary",
@@ -46,7 +46,7 @@ export const glossaryCopy = {
     eyebrow: "Prüfungsglossar",
     title: (n: string) => `${n}: Glossar`,
     seoTitle: (n: string) => `${n} Glossar: Prüfungsbegriffe auf Deutsch erklärt`,
-    description: (n: string, c: number) => `${c} wichtige Begriffe der ${n}-Prüfung mit deutscher Erklärung und englischem Originalbegriff, für alle, die auf Deutsch lernen und die Prüfung auf Englisch ablegen.`,
+    description: (n: string, c: number) => `${c} Begriffe der ${n}-Prüfung mit deutscher Erklärung und englischem Originalbegriff: auf Deutsch lernen, auf Englisch prüfen.`,
     intro: (n: string) =>
       `Die Begriffe, die dir in der ${n}-Prüfung begegnen, mit kurzer Erklärung auf Deutsch. Die Prüfung findet auf Englisch statt: Lern den englischen Begriff mit, so wie er in der Prüfung steht.`,
     search: "Glossar durchsuchen",

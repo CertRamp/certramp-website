@@ -3,21 +3,30 @@
 import Link from "@/components/ui/Link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { mainNav } from "@/config/site";
+import { mainNav, mainNavDe } from "@/config/site";
+import { usePageLang } from "@/components/i18n/ByLang";
 import { cn } from "@/lib/cn";
 import { buttonClasses } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 
 function isActive(pathname: string, href: string) {
+  // "/de" is the German hub: only active on the hub itself, not on every German page.
+  if (href === "/de") return pathname === "/de" || pathname === "/de/";
   return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function useNav() {
+  return usePageLang() === "de" ? mainNavDe : mainNav;
 }
 
 export function DesktopNav() {
   const pathname = usePathname();
+  const nav = useNav();
+  const de = usePageLang() === "de";
   return (
-    <nav aria-label="Main" className="hidden lg:block">
+    <nav aria-label={de ? "Hauptnavigation" : "Main"} className="hidden lg:block">
     <ul className="flex items-center gap-1">
-      {mainNav.map((item) => {
+      {nav.map((item) => {
         const active = isActive(pathname, item.href);
         return (
           <li key={item.href}>
@@ -42,6 +51,8 @@ export function DesktopNav() {
 export function MobileNav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const nav = useNav();
+  const de = usePageLang() === "de";
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [lastPath, setLastPath] = useState(pathname);
 
@@ -82,7 +93,13 @@ export function MobileNav() {
             script (public/site.js) can toggle the menu without React. */}
         <Icon name="menu" className="size-6 group-aria-expanded:hidden" />
         <Icon name="close" className="hidden size-6 group-aria-expanded:block" />
-        <span className="sr-only" data-open-label="Open menu" data-close-label="Close menu">{open ? "Close menu" : "Open menu"}</span>
+        <span
+          className="sr-only"
+          data-open-label={de ? "Menü öffnen" : "Open menu"}
+          data-close-label={de ? "Menü schließen" : "Close menu"}
+        >
+          {open ? (de ? "Menü schließen" : "Close menu") : de ? "Menü öffnen" : "Open menu"}
+        </span>
       </button>
 
       <div
@@ -92,9 +109,9 @@ export function MobileNav() {
         // this fixed panel — so height is set explicitly instead of bottom: 0.
         className="fixed inset-x-0 top-[4.25rem] z-40 h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-line bg-white"
       >
-        <nav aria-label="Mobile" className="container-page flex flex-col py-6">
+        <nav aria-label={de ? "Mobile Navigation" : "Mobile"} className="container-page flex flex-col py-6">
           <ul className="flex flex-col">
-            {mainNav.map((item) => {
+            {nav.map((item) => {
               const active = isActive(pathname, item.href);
               return (
                 <li key={item.href} className="border-b border-line">
@@ -114,7 +131,7 @@ export function MobileNav() {
             })}
           </ul>
           <Link href="/practice-exams" className={buttonClasses("primary", "lg", "mt-8 w-full")}>
-            Explore Practice Exams
+            {de ? "Übungsprüfungen ansehen" : "Explore Practice Exams"}
           </Link>
         </nav>
       </div>

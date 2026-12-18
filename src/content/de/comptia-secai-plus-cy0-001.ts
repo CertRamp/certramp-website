@@ -139,7 +139,7 @@ export const comptiaSecAiPlusDe: DeContent = {
     seo: {
       title: "CompTIA SecAI+ (CY0-001) auf Deutsch: Prüfung & Lernplan",
       description:
-        "CompTIA SecAI+ CY0-001 auf Deutsch vorbereiten: maximal 60 Fragen, 60 Minuten, 600 Punkte, alle vier Bereiche mit Gewichtung, KI-Angriffe, Schutzmaßnahmen und Governance.",
+        "CompTIA SecAI+ CY0-001 auf Deutsch vorbereiten: bis zu 60 Fragen, 60 Minuten, 600 Punkte, alle vier Bereiche, KI-Angriffe, Schutz und Governance.",
     },
     published: "2026-11-25",
     updated: "2026-11-25",
@@ -155,7 +155,7 @@ export const comptiaSecAiPlusDe: DeContent = {
     seo: {
       title: "CompTIA SecAI+ CY0-001 Übungsfragen mit Lösungen (Deutsch)",
       description:
-        "30 kostenlose CompTIA SecAI+ Übungsfragen auf Deutsch: Prompt Injection, Data Poisoning, Guardrails, KI im SOC, NIST AI RMF und EU AI Act, mit Erklärung zu jeder Option.",
+        "30 kostenlose CompTIA SecAI+ Übungsfragen auf Deutsch: Prompt Injection, Data Poisoning, Guardrails, KI im SOC, NIST AI RMF und EU AI Act, erklärt.",
     },
     questions: [
       /* ── Bereich 1: Grundlagen ─────────────────────────────────────────── */

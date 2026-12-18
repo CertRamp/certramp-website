@@ -140,7 +140,7 @@ export const pmPractitioner7De: DeContent = {
     seo: {
       title: "Projektmanagement Practitioner (7. Auflage): Prüfung & Lernplan",
       description:
-        "Practitioner-Prüfung der 7. Auflage auf Deutsch vorbereiten: 70 Punkte, 150 Minuten, 60 % zum Bestehen, Open Book, Szenariofragen zu Rollen, Themen, Prozessen und Anpassung.",
+        "Practitioner-Prüfung der 7. Auflage auf Deutsch vorbereiten: 150 Minuten, 60 % zum Bestehen, Open Book, Szenariofragen zu Rollen, Themen und Prozessen.",
     },
     published: "2026-11-26",
     updated: "2026-11-26",
@@ -156,7 +156,7 @@ export const pmPractitioner7De: DeContent = {
     seo: {
       title: "Projektmanagement Practitioner Übungsfragen (7. Auflage, Deutsch)",
       description:
-        "30 kostenlose szenariobasierte Practitioner-Übungsfragen auf Deutsch: Toleranzen und Eskalation, Rollen, Risiken, Änderungen, Phasen und Anpassung, mit Erklärung zu jeder Option.",
+        "30 kostenlose Practitioner-Übungsfragen auf Deutsch: Toleranzen und Eskalation, Rollen, Risiken, Änderungen, Phasen und Anpassung, mit Erklärungen.",
     },
     questions: [
       /* ── Grundprinzipien ───────────────────────────────────────────────── */

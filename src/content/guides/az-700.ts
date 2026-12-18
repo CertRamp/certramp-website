@@ -91,7 +91,7 @@ export const az700Guide: ExamGuide = {
   seo: {
     title: "AZ-700 Exam Guide 2026: Azure Network Engineer Associate",
     description:
-      "Microsoft AZ-700 guide: 100 minutes, 700 to pass, five skill areas with weights, VNets, hybrid connectivity, load balancing and network security, plus a study plan.",
+      "Microsoft AZ-700 guide: 100 minutes, 700 to pass, five skill areas with weights: VNets, hybrid connectivity, load balancing, security, plus a study plan.",
   },
   published: "2026-11-30",
   updated: "2026-11-30",

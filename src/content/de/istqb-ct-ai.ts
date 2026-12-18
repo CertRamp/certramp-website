@@ -140,7 +140,7 @@ export const istqbCtAiDe: DeContent = {
     seo: {
       title: "ISTQB CT-AI v2.0 auf Deutsch: Prüfung, Lehrplan & Lernplan",
       description:
-        "ISTQB CT-AI v2.0 auf Deutsch vorbereiten: 40 Fragen, 60 Minuten, 65 % zum Bestehen, alle sieben Kapitel, ML-Kennzahlen, Daten- und Modelltests und generative KI.",
+        "ISTQB CT-AI v2.0 auf Deutsch vorbereiten: 40 Fragen, 60 Minuten, 65 % zum Bestehen, alle sieben Kapitel, ML-Kennzahlen, Daten- und Modelltests.",
     },
     published: "2026-11-25",
     updated: "2026-11-25",
@@ -156,7 +156,7 @@ export const istqbCtAiDe: DeContent = {
     seo: {
       title: "ISTQB CT-AI v2.0 Übungsfragen mit Lösungen (Deutsch)",
       description:
-        "30 kostenlose ISTQB CT-AI Übungsfragen auf Deutsch: Precision und Recall, Overfitting, Drift, metamorphes Testen, Red Teaming und Bias, mit Erklärung zu jeder Option.",
+        "30 kostenlose ISTQB CT-AI Übungsfragen auf Deutsch: Precision und Recall, Overfitting, Drift, metamorphes Testen, Red Teaming und Bias, mit Erklärungen.",
     },
     questions: [
       /* ── Kapitel 1 ─────────────────────────────────────────────────────── */

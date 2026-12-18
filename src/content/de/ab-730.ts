@@ -160,7 +160,7 @@ export const ab730De: DeContent = {
     seo: {
       title: "AB-730 Übungsfragen mit Lösungen (Deutsch)",
       description:
-        "30 kostenlose AB-730 Übungsfragen auf Deutsch: generative KI, Prompts, Copilot in Word, Excel und Teams, Besprechungen, vordefinierte Agents und Copilot Cowork, mit Erklärungen.",
+        "30 kostenlose AB-730 Übungsfragen auf Deutsch: generative KI, Prompts, Copilot in Word, Excel und Teams, Agents und Copilot Cowork, mit Erklärungen.",
     },
     questions: [
       /* ── Bereich 1: Grundlagen der generativen KI ──────────────────────── */

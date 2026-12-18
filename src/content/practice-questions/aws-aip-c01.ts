@@ -19,7 +19,7 @@ export const awsAipC01Questions: PracticeQuestionSet = {
   seo: {
     title: "AIP-C01 Practice Questions with Answers (AWS GenAI Developer, 2026)",
     description:
-      "16 free, original AIP-C01 practice questions on foundation models, RAG, vector stores, agents, guardrails, cost, monitoring and evaluation, each fully explained.",
+      "16 free, original AIP-C01 practice questions on foundation models, RAG, vector stores, agents, guardrails, cost, monitoring and evaluation, explained.",
   },
   questions: [
     /* ── Domain 1 (31%) ───────────────────────────────────────────────────── */

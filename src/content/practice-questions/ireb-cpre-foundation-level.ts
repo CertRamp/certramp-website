@@ -19,7 +19,7 @@ export const irebCpreQuestions: PracticeQuestionSet = {
   seo: {
     title: "CPRE Foundation Level Practice Questions with Answers (3.3.0)",
     description:
-      "30 free, original IREB CPRE Foundation Level practice questions on syllabus 3.3.0 (principles, templates, elicitation, validation, traceability) with explanations.",
+      "30 free, original IREB CPRE Foundation Level practice questions on syllabus 3.3.0: principles, templates, elicitation, validation, traceability.",
   },
   questions: [
     /* ── Chapter 1: Introduction and overview ─────────────────────────────── */

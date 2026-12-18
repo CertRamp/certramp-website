@@ -160,7 +160,7 @@ export const sc100De: DeContent = {
     seo: {
       title: "SC-100 Übungsfragen mit Lösungen (Deutsch)",
       description:
-        "30 kostenlose SC-100 Übungsfragen auf Deutsch: Zero Trust, Ransomware, Sentinel, Entra ID, PIM, Defender for Cloud, Purview und Datenschutz, mit Erklärung zu jeder Option.",
+        "30 kostenlose SC-100 Übungsfragen auf Deutsch: Zero Trust, Ransomware, Sentinel, Entra ID, PIM, Defender for Cloud und Purview, mit Erklärungen.",
     },
     questions: [
       /* ── Bereich 1: Bewährte Sicherheitsmethoden ───────────────────────── */

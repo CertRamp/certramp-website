@@ -25,7 +25,7 @@ export const databricksGenerativeAiEngineerAssociateQuestions: PracticeQuestionS
   seo: {
     title: "Databricks GenAI Engineer Associate Practice Questions",
     description:
-      "15 free, original Databricks Generative AI Engineer Associate practice questions on RAG, Vector Search, MLflow agents, ai_query, guardrails and evaluation, with explanations.",
+      "15 free, original Databricks Generative AI Engineer Associate practice questions on RAG, Vector Search, MLflow agents, ai_query and guardrails.",
   },
   questions: [
     /* ── d1: Design Applications ──────────────────────────────────────────── */

@@ -41,7 +41,7 @@ export const githubCopilotGh300Questions: PracticeQuestionSet = {
   seo: {
     title: "GH-300 GitHub Copilot Practice Questions with Answers (2026)",
     description:
-      "15 free, original GH-300 practice questions on responsible AI, Copilot CLI, agent and plan modes, code review, prompting, testing and content exclusions, each explained.",
+      "15 free, original GH-300 practice questions on responsible AI, Copilot CLI, agent and plan modes, code review, prompting and testing, each explained.",
   },
   questions: [
     /* ── d1: Use GitHub Copilot responsibly (15 to 20%) ──────────────────────── */

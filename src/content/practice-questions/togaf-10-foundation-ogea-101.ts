@@ -20,7 +20,7 @@ export const togafOgea101Questions: PracticeQuestionSet = {
   seo: {
     title: "TOGAF OGEA-101 Practice Questions with Answers (2026)",
     description:
-      "16 free, original TOGAF Part 1 practice questions on core concepts, the ADM phases, techniques, governance and architecture content, each with a full explanation.",
+      "16 free, original TOGAF Part 1 practice questions on core concepts, the ADM phases, techniques, governance and architecture content, each explained.",
   },
   questions: [
     /* ── Concepts (8 questions in the exam) ───────────────────────────────── */

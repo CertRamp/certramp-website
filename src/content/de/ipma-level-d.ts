@@ -220,7 +220,7 @@ export const ipmaLevelDDe: DeContent = {
     seo: {
       title: "IPMA Level D Prüfungsfragen: 30 Übungsfragen mit Lösung",
       description:
-        "30 kostenlose IPMA Level D Prüfungsfragen zur ICB4 mit Lösung und Erklärung: Stakeholder, Risiken, Planung, Führung, Konflikte, Governance. Für die Prüfungsvorbereitung im Selbststudium.",
+        "30 kostenlose IPMA Level D Prüfungsfragen zur ICB4 mit Lösung und Erklärung: Stakeholder, Risiken, Planung, Führung, Konflikte und Governance.",
     },
     questions: [
       /* ── Bereich 1: Kontext-Kompetenzen ───────────────────────────────── */

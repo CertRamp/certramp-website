@@ -155,7 +155,7 @@ export const itsmFoundationBridgeV5De: DeContent = {
     seo: {
       title: "ITSM Foundation Bridge V5 Übungsfragen mit Lösungen (Deutsch)",
       description:
-        "30 kostenlose Übungsfragen zur Bridge-Prüfung Version 5 auf Deutsch: Neuerungen, Lebenszyklus, neue Begriffe, Wertschöpfung und Praxis, mit Erklärung zu jeder Option.",
+        "30 kostenlose Übungsfragen zur Bridge-Prüfung Version 5 auf Deutsch: Neuerungen, Lebenszyklus, neue Begriffe und Wertschöpfung, mit Erklärungen.",
     },
     questions: [
       /* ── Thema 1: Neuerungen ───────────────────────────────────────────── */

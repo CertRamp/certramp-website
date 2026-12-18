@@ -56,7 +56,7 @@ export const examChangeDetailPages: ExamChangeDetailPage[] = [
     title: "AZ-800 and AZ-801 Retired: AZ-802 Is the New Windows Server Exam",
     seoTitle: "AZ-800 and AZ-801 Retired: AZ-802 Replaces Both",
     description:
-      "Microsoft retired AZ-800 and AZ-801 on 30 September 2026. The Windows Server Administrator Associate certification now needs only AZ-802. Dates, exam facts and what to study.",
+      "Microsoft retired AZ-800 and AZ-801 on 30 September 2026. Windows Server Administrator Associate now needs only AZ-802. Dates and what to study.",
     intro:
       "Microsoft merged its two Windows Server hybrid exams into one. Here is what happened to AZ-800 and AZ-801, what AZ-802 covers and how to prepare if you are starting now.",
     faq: [
@@ -84,7 +84,7 @@ export const examChangeDetailPages: ExamChangeDetailPage[] = [
     title: "PL-400 Retired: AB-400 Is the New Power Platform Developer Exam",
     seoTitle: "PL-400 Retired: AB-400 Replaces It (2026)",
     description:
-      "PL-400 closed for new bookings on 16 October 2026 and retired on 30 October 2026. AB-400 now leads to Power Platform Developer Associate. Dates, exam facts and what changed.",
+      "PL-400 retired on 30 October 2026. AB-400 now leads to Power Platform Developer Associate. Dates, exam facts and what changed.",
     intro:
       "Microsoft replaced the Power Platform developer exam PL-400 with AB-400, which adds code apps, Copilot Studio workflows and Foundry agents. Here are the dates and what it means if you are preparing now.",
     faq: [
@@ -112,7 +112,7 @@ export const examChangeDetailPages: ExamChangeDetailPage[] = [
     title: "AZ-204 Retired: AI-200 Is the New Azure Developer Exam",
     seoTitle: "AZ-204 Retired: AI-200 Replaces Azure Developer",
     description:
-      "AZ-204 and the Azure Developer Associate certification retired on 31 July 2026. Microsoft names AI-200 (Azure AI Cloud Developer Associate) as the replacement. Dates and exam facts.",
+      "AZ-204 and the Azure Developer Associate certification retired on 31 July 2026. Microsoft names AI-200 as the replacement. Dates and exam facts.",
     intro:
       "Microsoft retired its long-running Azure developer exam AZ-204 and points developers to AI-200. Here are the dates, what AI-200 covers and what to do if you are starting now.",
     faq: [
@@ -150,7 +150,7 @@ export const examChangeDetailPages: ExamChangeDetailPage[] = [
     title: "AZ-500 Retired: SC-500 Is the New Azure Security Engineer Exam",
     seoTitle: "AZ-500 Retired: SC-500 Replaces It (2026)",
     description:
-      "AZ-500, its certification and renewals retired on 31 August 2026. SC-500 (Cloud and AI Security Engineer Associate) replaces it. Dates, exam facts and what to study.",
+      "AZ-500, its certification and renewals retired on 31 August 2026. SC-500 (Cloud and AI Security Engineer Associate) replaces it. Dates and exam facts.",
     intro:
       "Microsoft retired the Azure Security Engineer exam AZ-500 and replaced it with SC-500, which adds AI security. Here are the official dates and what the new exam covers.",
     faq: [
@@ -172,7 +172,7 @@ export const examChangeDetailPages: ExamChangeDetailPage[] = [
       title: "AZ-500 eingestellt: SC-500 ist die neue Azure-Security-Prüfung",
       seoTitle: "AZ-500 eingestellt: SC-500 ist der Nachfolger",
       description:
-        "AZ-500, die Zertifizierung und die Verlängerung wurden am 31. August 2026 eingestellt. SC-500 (Cloud and AI Security Engineer Associate) ersetzt sie. Termine und Prüfungsdaten.",
+        "AZ-500, die Zertifizierung und die Verlängerung wurden am 31. August 2026 eingestellt. Nachfolger ist SC-500. Termine und Prüfungsdaten.",
       intro:
         "Microsoft hat die Prüfung AZ-500 für Azure Security Engineers durch SC-500 ersetzt, die auch KI-Sicherheit abdeckt. Hier sind die offiziellen Termine und die Inhalte der neuen Prüfung.",
       faq: [
@@ -188,7 +188,7 @@ export const examChangeDetailPages: ExamChangeDetailPage[] = [
     title: "AI-102 Retired: AI-103 Is the New Azure AI Engineer Exam",
     seoTitle: "AI-102 Retired: AI-103 Replaces Azure AI Engineer",
     description:
-      "AI-102 and the Azure AI Engineer Associate certification retired on 30 June 2026. AI-103 (Azure AI Apps and Agents Developer Associate) replaces it. Dates and exam facts.",
+      "AI-102 and the Azure AI Engineer Associate certification retired on 30 June 2026. AI-103 replaces it. Dates, exam facts and what to study now.",
     intro:
       "Microsoft replaced AI-102 with AI-103, which focuses on generative AI apps and agents. Here are the official dates and what to prepare for now.",
     faq: [
@@ -210,7 +210,7 @@ export const examChangeDetailPages: ExamChangeDetailPage[] = [
       title: "AI-102 eingestellt: AI-103 ist die neue Azure-AI-Prüfung",
       seoTitle: "AI-102 eingestellt: AI-103 ist der Nachfolger",
       description:
-        "AI-102 und die Zertifizierung Azure AI Engineer Associate wurden am 30. Juni 2026 eingestellt. AI-103 (Azure AI Apps and Agents Developer Associate) ersetzt sie. Termine und Prüfungsdaten.",
+        "AI-102 und die Zertifizierung Azure AI Engineer Associate wurden am 30. Juni 2026 eingestellt. Nachfolger ist AI-103. Termine und Prüfungsdaten.",
       intro:
         "Microsoft hat AI-102 durch AI-103 ersetzt, die sich auf generative KI-Apps und Agenten konzentriert. Hier sind die offiziellen Termine und worauf du dich jetzt vorbereiten solltest.",
       faq: [
@@ -226,7 +226,7 @@ export const examChangeDetailPages: ExamChangeDetailPage[] = [
     title: "DP-100 Retired: AI-300 Is the New Azure ML Exam",
     seoTitle: "DP-100 Retired: AI-300 Replaces Azure Data Scientist",
     description:
-      "DP-100 and the Azure Data Scientist Associate certification retired on 1 June 2026. AI-300 (Machine Learning Operations Engineer Associate) replaces it. Dates and exam facts.",
+      "DP-100 and the Azure Data Scientist Associate certification retired on 1 June 2026. AI-300 (MLOps Engineer Associate) replaces it. Dates and exam facts.",
     intro:
       "Microsoft replaced the Azure data scientist exam DP-100 with AI-300, which covers MLOps and generative AI operations. Here are the official dates and what the new exam tests.",
     faq: [
@@ -329,7 +329,7 @@ export const examChangeDetailPages: ExamChangeDetailPage[] = [
       title: "AWS Cloud Practitioner (CLF-C02) auf Deutsch: nur noch bis 31.12.2026",
       seoTitle: "CLF-C02 auf Deutsch endet am 31.12.2026",
       description:
-        "AWS stellt die deutsche Fassung der Cloud-Practitioner-Prüfung CLF-C02 nach dem 31. Dezember 2026 ein. Die Prüfung bleibt auf Englisch aktuell. Termine und Prüfungsdaten.",
+        "AWS stellt die deutsche Fassung der CLF-C02 nach dem 31. Dezember 2026 ein. Auf Englisch bleibt die Prüfung aktuell. Termine und Prüfungsdaten.",
       intro:
         "AWS streicht die deutsche und die italienische Sprachfassung der Cloud-Practitioner-Prüfung. Am Inhalt ändert sich nichts. Hier steht, was das bedeutet, wenn du die Prüfung auf Deutsch ablegen wolltest.",
       faq: [
@@ -359,7 +359,7 @@ export const examChangeDetailPages: ExamChangeDetailPage[] = [
       title: "AWS AI Practitioner (AIF-C01) gibt es nicht mehr auf Deutsch",
       seoTitle: "AIF-C01 auf Deutsch eingestellt (Okt. 2026)",
       description:
-        "AWS hat die deutsche Fassung der AI-Practitioner-Prüfung AIF-C01 nach dem 15. Oktober 2026 eingestellt. Die Prüfung bleibt auf Englisch aktuell. Termine und Prüfungsdaten.",
+        "AWS hat die deutsche Fassung der AIF-C01 nach dem 15. Oktober 2026 eingestellt. Auf Englisch bleibt die Prüfung aktuell. Termine und Prüfungsdaten.",
       intro:
         "AWS bietet die AI-Practitioner-Prüfung nicht mehr auf Deutsch und Italienisch an. Am Inhalt ändert sich nichts. Hier steht, was das für deutschsprachige Kandidaten bedeutet.",
       faq: [
@@ -437,7 +437,7 @@ export const examChangeDetailPages: ExamChangeDetailPage[] = [
     title: "PMP Exam Change 2026: New Weights and Training Rules",
     seoTitle: "PMP Exam Change July 2026: What Is New",
     description:
-      "PMI launched an updated PMP exam on 9 July 2026 with new domain weights, and from 1 December 2026 live training only counts from approved providers. Dates and exam facts.",
+      "PMI launched an updated PMP exam on 9 July 2026 with new domain weights; from 1 December 2026 live training counts only from approved providers.",
     intro:
       "PMI updated the PMP exam in July 2026 and tightened which live training counts towards the 35 hours from December 2026. Here is what changed and what it means for your preparation.",
     faq: [

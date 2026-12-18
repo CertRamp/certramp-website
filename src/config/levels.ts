@@ -27,6 +27,8 @@ export const levelHint: Record<Level, string> = {
 };
 
 type Entry = Level | { level: Level; review: string };
+// Helper for entries without a clear vendor tier (none open as of 18 Dec 2026).
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const review = (level: Level, why: string): Entry => ({ level, review: why });
 
 const levels: Record<string, Entry> = {
@@ -36,8 +38,8 @@ const levels: Record<string, Entry> = {
   "ascm-cpim": "intermediate",
   "ascm-cscp": "advanced", // requires experience or a degree plus certification
   "hrci-phr": "intermediate", // requires 1–4 years of HR experience
-  ccat: review("foundational", "aptitude test, no certification tier"),
-  nppe: review("intermediate", "law and ethics exam taken on the way to engineering licensure"),
+  ccat: "foundational", // aptitude test, no prerequisites (checked 18 Dec 2026)
+  nppe: "intermediate", // law and ethics exam on the way to licensure; requires confirmed academic eligibility (checked 18 Dec 2026)
 
   // AWS: Foundational / Associate / Professional / Specialty
   "aws-clf-c02": "foundational",
@@ -154,8 +156,8 @@ const levels: Record<string, Entry> = {
   "ab-900": "foundational",
   "mo-200": "foundational", // Office user certification
   "mo-210": "foundational",
-  "ab-730": review("foundational", "business-user AI certification without prerequisites; Microsoft names no tier"),
-  "ab-731": review("foundational", "business-leader AI certification without prerequisites; Microsoft names no tier"),
+  "ab-730": "foundational", // business-user AI certification, beginner level, no prerequisites (checked 18 Dec 2026)
+  "ab-731": "foundational", // business-leader AI certification, fundamentals level, no prerequisites (checked 18 Dec 2026)
   "az-104": "intermediate",
   "az-140": "intermediate",
   "az-700": "intermediate",

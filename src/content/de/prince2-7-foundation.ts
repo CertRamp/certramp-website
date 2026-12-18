@@ -157,7 +157,7 @@ export const prince27FoundationDe: DeContent = {
     seo: {
       title: "PRINCE2 7 Foundation Übungsfragen mit Lösungen (Deutsch)",
       description:
-        "30 kostenlose PRINCE2 7 Foundation Übungsfragen auf Deutsch: Grundprinzipien, Rollen, Business Case, Risiko, Toleranzen und Prozesse, mit Erklärung zu jeder Option.",
+        "30 kostenlose PRINCE2 7 Foundation Übungsfragen auf Deutsch: Grundprinzipien, Rollen, Business Case, Risiko, Toleranzen und Prozesse, mit Erklärungen.",
     },
     questions: [
       /* ── Bereich 1: Grundprinzipien ────────────────────────────────────── */
