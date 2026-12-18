@@ -153,7 +153,7 @@ export const isaqbCpsaFDe: DeContent = {
     seo: {
       title: "iSAQB CPSA-F Übungsfragen mit Lösungen (Deutsch)",
       description:
-        "30 kostenlose CPSA-F Übungsfragen auf Deutsch: Kopplung und Kohäsion, Architekturmuster, Querschnittsthemen, Sichten, ADRs und Qualitätsszenarien, mit Erklärung zu jeder Option.",
+        "30 kostenlose CPSA-F Übungsfragen auf Deutsch: Kopplung und Kohäsion, Architekturmuster, Querschnittsthemen, Sichten und ADRs, mit Erklärungen.",
     },
     questions: [
       /* ── Kapitel 1 ─────────────────────────────────────────────────────── */

@@ -27,7 +27,7 @@ export const isoIec42001FoundationQuestions: PracticeQuestionSet = {
   seo: {
     title: "ISO/IEC 42001 Foundation Practice Questions (2026)",
     description:
-      "15 free, original PECB ISO/IEC 42001 Foundation practice questions on AI concepts, AI risk and impact assessment, Annex A and the AIMS clauses, with explanations.",
+      "15 free, original PECB ISO/IEC 42001 Foundation practice questions on AI concepts, risk and impact assessment, Annex A and the AIMS clauses, explained.",
   },
   questions: [
     /* ── d1: Fundamental principles and concepts of an AIMS ───────────────── */

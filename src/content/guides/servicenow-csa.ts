@@ -90,7 +90,7 @@ export const servicenowCsaGuide: ExamGuide = {
   seo: {
     title: "ServiceNow CSA Exam Guide 2026: Domains, Format, Study Plan",
     description:
-      "ServiceNow Certified System Administrator guide: 60 questions in 90 minutes, six domains with weights (blueprint January 2026), common mistakes and a study plan.",
+      "ServiceNow CSA guide: 60 questions in 90 minutes, six domains with weights (blueprint January 2026), common mistakes and a study plan.",
   },
   published: "2026-11-30",
   updated: "2026-11-30",

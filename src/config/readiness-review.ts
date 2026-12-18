@@ -111,7 +111,7 @@ export const readinessReviewCopy = {
   },
   de: {
     seoTitle: "Persönliche Readiness-Auswertung: schriftliche Prüfungsanalyse",
-    description: `Eine persönliche, schriftliche Analyse deiner CertRamp-Testergebnisse: klare Einschätzung (bereit / fast bereit / noch nicht), deine drei größten Baustellen, deine Fehlermuster und ein Lernplan bis zur Prüfung. Per E-Mail innerhalb von ${r.turnaroundDays} Werktagen.`,
+    description: `Schriftliche Analyse deiner CertRamp-Testergebnisse: klare Einschätzung, deine größten Baustellen und ein Lernplan bis zur Prüfung, in ${r.turnaroundDays} Werktagen.`,
     crumb: "Readiness-Auswertung",
     eyebrow: "Persönliche Readiness-Auswertung",
     title: "Bist du bereit für die Prüfung – oder fühlt es sich nur so an?",

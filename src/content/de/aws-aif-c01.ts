@@ -146,7 +146,7 @@ export const awsAifC01De: DeContent = {
     seo: {
       title: "AWS AI Practitioner AIF-C01 auf Deutsch: Prüfung & Lernplan",
       description:
-        "AWS AIF-C01 auf Deutsch vorbereiten: 65 Fragen, 90 Minuten, 700 Punkte, alle fünf Bereiche mit Gewichtung, Bedrock, RAG, Prompt Engineering und verantwortungsvolle KI.",
+        "AWS AIF-C01 auf Deutsch vorbereiten: 65 Fragen, 90 Minuten, 700 Punkte, alle fünf Bereiche mit Gewichtung, Bedrock, RAG und verantwortungsvolle KI.",
     },
     published: "2026-11-25",
     updated: "2026-11-25",
@@ -162,7 +162,7 @@ export const awsAifC01De: DeContent = {
     seo: {
       title: "AWS AIF-C01 Übungsfragen mit Lösungen (Deutsch)",
       description:
-        "30 kostenlose AWS AI Practitioner Übungsfragen auf Deutsch: ML-Grundlagen, generative KI, Bedrock, RAG, Prompting, verantwortungsvolle KI und Sicherheit, mit Erklärung zu jeder Option.",
+        "30 kostenlose AWS AI Practitioner Übungsfragen auf Deutsch: ML-Grundlagen, generative KI, Bedrock, RAG, Prompting und Sicherheit, mit Erklärungen.",
     },
     questions: [
       /* ── Bereich 1: Grundlagen von KI und ML ───────────────────────────── */

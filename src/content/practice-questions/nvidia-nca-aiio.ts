@@ -35,7 +35,7 @@ export const nvidiaNcaAiioQuestions: PracticeQuestionSet = {
   seo: {
     title: "NVIDIA NCA-AIIO Practice Questions with Answers (2026)",
     description:
-      "15 free, original NCA-AIIO practice questions on GPU vs CPU, NVIDIA software, AI networking, DPUs, MIG, DCGM and GPU virtualization, each with a full explanation.",
+      "15 free, original NCA-AIIO practice questions on GPU vs CPU, NVIDIA software, AI networking, DPUs, MIG, DCGM and GPU virtualization, explained.",
   },
   questions: [
     /* ── d1: Essential AI Knowledge (38%) ─────────────────────────────────── */

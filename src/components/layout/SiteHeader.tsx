@@ -3,6 +3,7 @@ import { Logo } from "@/components/brand/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { DesktopNav, MobileNav } from "./Nav";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { ByLang } from "@/components/i18n/ByLang";
 
 export function SiteHeader() {
   return (
@@ -14,9 +15,19 @@ export function SiteHeader() {
         <DesktopNav />
         <div className="flex items-center gap-2">
           <LanguageSwitch className="hidden sm:flex lg:hidden xl:flex" />
-          <div className="hidden sm:block">
-            <ButtonLink href="/practice-exams">Explore Practice Exams</ButtonLink>
-          </div>
+          <ByLang
+            en={
+              <div className="hidden sm:block">
+                <ButtonLink href="/practice-exams">Explore Practice Exams</ButtonLink>
+              </div>
+            }
+            de={
+              /* German labels are longer: between lg and xl the nav already links to the practice exams. */
+              <div className="hidden sm:block lg:hidden xl:block">
+                <ButtonLink href="/practice-exams">Übungsprüfungen ansehen</ButtonLink>
+              </div>
+            }
+          />
           <MobileNav />
         </div>
       </div>

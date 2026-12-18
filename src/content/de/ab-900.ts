@@ -146,7 +146,7 @@ export const ab900De: DeContent = {
     seo: {
       title: "AB-900 auf Deutsch: Copilot- und Agent-Verwaltung, Prüfung & Lernplan",
       description:
-        "Microsoft AB-900 auf Deutsch vorbereiten: 45 Minuten, 700 Punkte, Purview, Übersharing, Copilot-Lizenzen und Agent-Verwaltung, alle drei Bereiche mit Gewichtung.",
+        "Microsoft AB-900 auf Deutsch vorbereiten: 45 Minuten, 700 Punkte, Purview, Übersharing, Copilot-Lizenzen und Agents, alle drei Bereiche mit Gewichtung.",
     },
     published: "2026-11-25",
     updated: "2026-11-25",
@@ -162,7 +162,7 @@ export const ab900De: DeContent = {
     seo: {
       title: "AB-900 Übungsfragen mit Lösungen (Deutsch)",
       description:
-        "30 kostenlose AB-900 Übungsfragen auf Deutsch: Microsoft 365, bedingter Zugriff, Purview, DLP, Übersharing, Copilot-Lizenzen und Agents, mit Erklärung zu jeder Option.",
+        "30 kostenlose AB-900 Übungsfragen auf Deutsch: Microsoft 365, bedingter Zugriff, Purview, DLP, Übersharing, Copilot-Lizenzen und Agents, mit Erklärungen.",
     },
     questions: [
       /* ── Bereich 1: Microsoft-365-Grundlagen ───────────────────────────── */

@@ -137,7 +137,7 @@ export const isc2CcDe: DeContent = {
     seo: {
       title: "ISC2 CC auf Deutsch: Prüfung 2026 & Lernplan",
       description:
-        "ISC2 Certified in Cybersecurity auf Deutsch vorbereiten: neue Prüfungsübersicht ab September 2026, 100 bis 125 Fragen, 2 Stunden, 700 Punkte, alle Bereiche mit Gewichtung.",
+        "ISC2 Certified in Cybersecurity auf Deutsch vorbereiten: neue Prüfungsübersicht ab September 2026, 100 bis 125 Fragen, 2 Stunden, 700 Punkte.",
     },
     published: "2026-11-24",
     updated: "2026-11-24",
@@ -153,7 +153,7 @@ export const isc2CcDe: DeContent = {
     seo: {
       title: "ISC2 CC Übungsfragen mit Lösungen (Deutsch, 2026)",
       description:
-        "30 kostenlose ISC2 CC Übungsfragen auf Deutsch zur neuen Prüfungsübersicht 2026: CIA, Risiko, IAM, Zero Trust, Cloud, Incident Response, mit Erklärung zu jeder Option.",
+        "30 kostenlose ISC2 CC Übungsfragen auf Deutsch zur Prüfungsübersicht 2026: CIA, Risiko, IAM, Zero Trust, Cloud und Incident Response, mit Erklärungen.",
     },
     questions: [
       /* ── Bereich 1: Sicherheitsprinzipien ──────────────────────────────── */

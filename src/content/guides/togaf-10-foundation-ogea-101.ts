@@ -100,7 +100,7 @@ export const togafOgea101Guide: ExamGuide = {
   seo: {
     title: "TOGAF OGEA-101 Exam Guide 2026: Topics, Format & Study Plan",
     description:
-      "TOGAF Enterprise Architecture Part 1 (OGEA-101) guide: 40 questions in 60 minutes, 60% to pass, the exam plan by topic, common mistakes and a six-step study plan.",
+      "TOGAF Part 1 (OGEA-101) guide: 40 questions in 60 minutes, 60% to pass, the exam plan by topic, common mistakes and a six-step study plan.",
   },
   published: "2026-11-30",
   updated: "2026-11-30",

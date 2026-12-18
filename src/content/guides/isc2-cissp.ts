@@ -100,7 +100,7 @@ export const isc2CisspGuide: ExamGuide = {
   seo: {
     title: "CISSP Exam Guide 2026: Domains, Adaptive Format & Study Plan",
     description:
-      "CISSP guide for the April 2024 outline: 100 to 150 adaptive items in 3 hours, all eight domains, experience requirements, common mistakes and a six-step study plan.",
+      "CISSP guide for the April 2024 outline: 100 to 150 adaptive items in 3 hours, all eight domains, experience requirements and a six-step study plan.",
   },
   published: "2026-11-30",
   updated: "2026-11-30",

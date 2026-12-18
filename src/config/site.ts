@@ -43,6 +43,18 @@ export const mainNav = [
   { label: "FAQ", href: "/faq" },
 ] as const;
 
+/**
+ * Main navigation on German pages (/de/…). German pages where they exist; the practice exams
+ * and the About page are English-only, so those items link to the English pages.
+ */
+export const mainNavDe = [
+  { label: "Leitfäden", href: "/de" },
+  { label: "Übungsprüfungen", href: "/practice-exams" },
+  { label: "Prüfungsänderungen", href: "/de/pruefungsaenderungen" },
+  { label: "Unsere Fragen", href: "/de/wie-unsere-fragen-entstehen" },
+  { label: "Über CertRamp", href: "/about" },
+] as const;
+
 /** Footer legal links — only pages marked `listed` in legal.ts. */
 export const legalNav = (["imprint", "privacy", "cookies", "terms"] as const)
   .map((slug) => legalPages[slug])

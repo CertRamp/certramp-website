@@ -160,7 +160,7 @@ export const comptiaAPlusCore2De: DeContent = {
     seo: {
       title: "CompTIA A+ 220-1202 Übungsfragen mit Lösungen (Deutsch)",
       description:
-        "30 kostenlose CompTIA A+ Core 2 Übungsfragen auf Deutsch: Windows, Linux, Befehle, Malware, Social Engineering und Betriebsabläufe, mit Erklärung zu jeder Option.",
+        "30 kostenlose CompTIA A+ Core 2 Übungsfragen auf Deutsch: Windows, Linux, Befehle, Malware, Social Engineering und Betriebsabläufe, mit Erklärungen.",
     },
     questions: [
       /* ── Bereich 1: Betriebssysteme ────────────────────────────────────── */

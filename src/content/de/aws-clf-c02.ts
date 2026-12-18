@@ -141,7 +141,7 @@ export const awsClfC02De: DeContent = {
     seo: {
       title: "AWS Cloud Practitioner CLF-C02 auf Deutsch: Prüfung & Lernplan",
       description:
-        "AWS CLF-C02 auf Deutsch vorbereiten: 65 Fragen, 90 Minuten, 700 Punkte zum Bestehen, alle vier Bereiche mit Gewichtung, Lernplan und deutsche Prüfung bis Ende 2026.",
+        "AWS CLF-C02 auf Deutsch vorbereiten: 65 Fragen, 90 Minuten, 700 Punkte, alle vier Bereiche mit Gewichtung, Lernplan und deutsche Prüfung bis Ende 2026.",
     },
     published: "2026-11-24",
     updated: "2026-11-24",

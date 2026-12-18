@@ -25,7 +25,7 @@ export const comptiaSecaiPlusCy0001Questions: PracticeQuestionSet = {
   seo: {
     title: "CompTIA SecAI+ (CY0-001) Practice Questions with Answers (2026)",
     description:
-      "15 free, original CompTIA SecAI+ CY0-001 practice questions on AI threats, gateway controls, excessive agency, AI-assisted SOC work and AI governance, with explanations.",
+      "15 free, original CompTIA SecAI+ CY0-001 practice questions on AI threats, gateway controls, excessive agency, AI in the SOC and AI governance.",
   },
   questions: [
     /* ── d1: Basic AI concepts related to cybersecurity (17%) ─────────────── */

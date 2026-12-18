@@ -27,7 +27,7 @@ export const ciaPart1Questions: PracticeQuestionSet = {
   seo: {
     title: "CIA Part 1 Practice Questions with Answers (2026)",
     description:
-      "30 free, original CIA Part 1 practice questions on the Global Internal Audit Standards, ethics, governance, risk, control and fraud, each with a full explanation.",
+      "30 free, original CIA Part 1 practice questions on the Global Internal Audit Standards, ethics, governance, risk, control and fraud, each explained.",
   },
   questions: [
     /* ── Section A: Foundations of Internal Auditing (35%) ────────────────── */

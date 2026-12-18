@@ -100,7 +100,7 @@ export const gcpPmleGuide: ExamGuide = {
   seo: {
     title: "Google Cloud ML Engineer Exam Guide 2026 (PMLE)",
     description:
-      "Google Cloud Professional Machine Learning Engineer guide: six sections with weights, 50-60 questions in 2 hours, what changed with Gemini Enterprise Agent Platform.",
+      "Google Cloud Professional ML Engineer guide: six sections with weights, 50-60 questions in 2 hours, and what changed with Gemini Enterprise Agent Platform.",
   },
   published: "2026-12-14",
   updated: "2026-12-14",

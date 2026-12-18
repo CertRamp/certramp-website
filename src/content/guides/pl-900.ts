@@ -112,7 +112,7 @@ export const pl900Guide: ExamGuide = {
   seo: {
     title: "PL-900 Exam Guide 2026: Skills, Format & Study Plan",
     description:
-      "PL-900 guide for the skills measured as of 24 July 2026: 45 minutes, passing score 700, five skill areas incl. Copilot Studio agents, and a five-step study plan.",
+      "PL-900 guide for the skills measured as of 24 July 2026: 45 minutes, 700 to pass, five skill areas incl. Copilot Studio agents, and a study plan.",
   },
   published: "2026-10-27",
   updated: "2026-12-16",

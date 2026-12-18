@@ -7330,7 +7330,7 @@ export const certificationDetails: Record<string, CertificationDetails> = {
       "360 practice questions in six progressive mock exams for Microsoft AB-250: Dynamics 365 Contact Center AI Engineer. Practise channel setup, unified routing and Copilot decisions, and find out where you stand before you book the real exam.",
     seo: {
       title: "AB-250 Practice Exams: Dynamics 365 Contact Center AI Engineer",
-      description: "360 Microsoft AB-250 practice questions in six progressive mock exams: channels, unified routing, queues and Copilot in Dynamics 365 Contact Center, with explanations.",
+      description: "360 Microsoft AB-250 practice questions in six progressive mock exams: channels, unified routing, queues and Copilot in Dynamics 365 Contact Center.",
     },
   },
   "snowpro-mlops-mla-c01": {
@@ -7372,7 +7372,7 @@ export const certificationDetails: Record<string, CertificationDetails> = {
     },
     seo: {
       title: "CDPSE Practice Exams: Data Privacy Solutions Engineer",
-      description: "720 ISACA CDPSE practice questions in six progressive mock exams across all four domains: privacy-enhancing techniques, privacy by design and the data life cycle.",
+      description: "720 ISACA CDPSE practice questions in six progressive mock exams across all four domains: privacy-enhancing techniques, privacy by design, data life cycle.",
     },
   },
   "iso-22301-lead-implementer": {

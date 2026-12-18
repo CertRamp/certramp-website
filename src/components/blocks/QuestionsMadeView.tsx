@@ -22,7 +22,7 @@ export const questionsMadeCopy = {
   en: {
     seoTitle: "How Our Practice Questions Are Made (No Exam Dumps)",
     description:
-      "Every CertRamp practice question is written from the official exam objectives, never copied from exam dumps. Our quality process, our change log and how to report a mistake.",
+      "Every CertRamp practice question is written from the official exam objectives, never from dumps. Our quality process, change log and how to report errors.",
     crumb: "How our questions are made",
     eyebrow: "Transparency",
     title: "How our questions are made",
@@ -66,7 +66,7 @@ export const questionsMadeCopy = {
   de: {
     seoTitle: "Wie unsere Übungsfragen entstehen (keine Prüfungs-Dumps)",
     description:
-      "Jede CertRamp-Übungsfrage entsteht aus den offiziellen Prüfungszielen, nie aus Prüfungs-Dumps. Unser Qualitätsprozess, unser Änderungsprotokoll und wie du einen Fehler meldest.",
+      "Jede CertRamp-Übungsfrage entsteht aus den offiziellen Prüfungszielen, nie aus Dumps. Unser Qualitätsprozess, das Änderungsprotokoll und Fehlermeldungen.",
     crumb: "Wie unsere Fragen entstehen",
     eyebrow: "Transparenz",
     title: "Wie unsere Fragen entstehen",
