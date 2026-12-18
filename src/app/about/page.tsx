@@ -14,7 +14,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "About CertRamp Learning",
   description:
-    "CertRamp Learning is an independent exam-preparation brand creating progressive practice exams for IT, project management, cybersecurity and governance certifications.",
+    "CertRamp Learning is an independent exam-prep brand: progressive practice exams for IT, cloud, security, project management and governance certifications.",
   path: "/about",
 });
 

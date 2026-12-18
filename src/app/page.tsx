@@ -75,7 +75,7 @@ export default function HomePage() {
                 <input
                   type="search"
                   name="q"
-                  placeholder="Which exam are you preparing for?"
+                  placeholder="e.g. SC-200, CISSP"
                   className="h-full min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-muted focus:outline-none"
                 />
                 <button type="submit" className={buttonClasses("primary", "md", "shrink-0")}>
