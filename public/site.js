@@ -166,7 +166,21 @@
     if (q.value || level.value !== "all" || provider.value !== "all" || lang.value !== "all") apply();
   }
 
-  function init() { initMenu(); initViews(); initAlerts(); initGlossary(); initCatalogue(); }
+  /* Exam pages: the mobile sticky CTA waits until the hero CTA has scrolled out of view. */
+  function initStickyCta() {
+    var bar = document.querySelector("[data-sticky-cta]");
+    var anchor = document.querySelector("[data-sticky-anchor]");
+    if (!bar || !anchor || !("IntersectionObserver" in window)) return;
+    bar.setAttribute("data-hidden", "");
+    new IntersectionObserver(function (entries) {
+      var e = entries[0];
+      var above = e.boundingClientRect.top < 0;
+      if (e.isIntersecting || !above) bar.setAttribute("data-hidden", "");
+      else bar.removeAttribute("data-hidden");
+    }).observe(anchor);
+  }
+
+  function init() { initMenu(); initViews(); initAlerts(); initGlossary(); initCatalogue(); initStickyCta(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

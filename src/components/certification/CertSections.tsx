@@ -71,7 +71,7 @@ export function CertHero({ cert }: { cert: ResolvedCertification }) {
                 `Six progressive practice exams for the ${cert.fullName} exam, from a diagnostic that shows where you stand to a challenge set above exam level.`}
             </p>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-start">
+            <div data-sticky-anchor className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-start">
               {direct ? (
                 <>
                   <CertCta cert={cert} kind="free" location="hero" />
@@ -382,7 +382,14 @@ export function MobileStickyCta({ cert }: { cert: ResolvedCertification }) {
   if (!content) return null;
   return (
     <>
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 p-3 backdrop-blur md:hidden">{content}</div>
+      {/* public/site.js hides the bar (data-hidden) while the hero CTA (data-sticky-anchor) is on screen,
+          so the same button is never shown twice. Without the script the bar simply stays visible. */}
+      <div
+        data-sticky-cta
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 p-3 backdrop-blur transition duration-200 data-[hidden]:invisible data-[hidden]:translate-y-full data-[hidden]:opacity-0 motion-reduce:transition-none md:hidden"
+      >
+        {content}
+      </div>
       <div className="h-16 md:hidden" aria-hidden="true" />
     </>
   );

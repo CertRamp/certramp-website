@@ -114,6 +114,33 @@ function staticize(dir, rel = "") {
 
 staticize(out);
 
+/*
+ * 4. German pages get <html lang="de">. The root layout is shared by every route and sets
+ *    lang="en", so without this screen readers read /de/ pages with English pronunciation
+ *    (WCAG 3.1.1) and search engines get the wrong language signal. Hydrated pages are
+ *    included: React does not touch the <html> attributes after load.
+ */
+const langStats = { pages: 0 };
+function setLang(dir) {
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) setLang(p);
+    else if (name.endsWith(".html")) {
+      const html = readFileSync(p, "utf8");
+      const next = html.replace(/<html lang="en"/, '<html lang="de"');
+      if (next !== html) {
+        writeFileSync(p, next);
+        langStats.pages++;
+      }
+    }
+  }
+}
+try {
+  if (statSync(join(out, "de")).isDirectory()) setLang(join(out, "de"));
+} catch {
+  /* no German pages in this build */
+}
+
 for (const p of ogFiles) {
   const input = readFileSync(p);
   // Only touch real PNGs; leave anything unexpected alone.
@@ -133,3 +160,4 @@ console.log(`✓ compressed ${stats.og} Open Graph images (${mb(stats.ogBefore)}
 console.log(
   `✓ served ${staticStats.pages} pages as static HTML without React runtime (${mb(staticStats.before)} MB → ${mb(staticStats.after)} MB)`,
 );
+console.log(`✓ set lang="de" on ${langStats.pages} German pages`);

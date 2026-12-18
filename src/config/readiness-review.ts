@@ -40,7 +40,7 @@ const priceLabelDe = (p: number) => `${p} €`;
 export const readinessReviewCopy = {
   en: {
     seoTitle: "Personal Readiness Review: written exam-readiness analysis",
-    description: `A personal, written analysis of your CertRamp practice test results: a clear ready / almost ready / not yet verdict, your three weakest areas, your error patterns and a study plan to exam day. By email within ${r.turnaroundDays} working days.`,
+    description: `A written analysis of your CertRamp practice test results: a clear readiness verdict, your weakest areas and a study plan to exam day, within ${r.turnaroundDays} working days.`,
     crumb: "Readiness Review",
     eyebrow: "Personal Readiness Review",
     title: "Ready for the exam, or does it just feel that way?",
