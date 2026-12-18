@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AuthorSection } from "@/components/marketing/AuthorSection";
+import { RampSteps } from "@/components/marketing/Methodology";
 import { CertJumpNav } from "@/components/certification/CertJumpNav";
 import { notFound } from "next/navigation";
 import {
@@ -221,7 +222,7 @@ export default async function CertificationPage({ params }: { params: Promise<Pa
           />
           <StudyResources cert={cert} current="exam" className="mt-10" />
           {sample && (
-            <div className="mt-10 max-w-3xl rounded-[var(--radius-card)] border border-line bg-white p-6 sm:p-8">
+            <div className="mt-4 rounded-[var(--radius-card)] border border-line bg-white p-6 sm:p-8">
               <p className="font-display text-sm font-semibold text-accent-600">Sample question</p>
               <p className="mt-3 text-lg font-semibold text-ink">{sample.question}</p>
               <ol className="mt-4 space-y-2 text-[0.9375rem] leading-relaxed text-body">
@@ -277,7 +278,8 @@ export default async function CertificationPage({ params }: { params: Promise<Pa
           title={`Your ${cert.name} ramp, test by test`}
           intro={`Test 1 shows where you start, Test 4 matches the level of the real ${cert.name} exam, and Tests 5 and 6 go beyond it.`}
         />
-        <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-display font-semibold">
+        <RampSteps className="mt-10" />
+        <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-display font-semibold">
           <Link href="/how-it-works" className="text-accent-600 hover:underline">
             How the six-test ramp works
           </Link>

@@ -218,19 +218,6 @@ export default function HomePage() {
         </ul>
       </Section>
 
-      {/* ── Directory ────────────────────────────────────────────────────── */}
-      <Section labelledBy="directory-title">
-        <SectionHeader
-          id="directory-title"
-          eyebrow="A to Z"
-          title="Every practice exam and free guide"
-          intro="The full catalogue on one page: jump straight to the practice exams or the free exam guide for your certification."
-        />
-        <div className="mt-12">
-          <CertDirectory />
-        </div>
-      </Section>
-
       {/* ── Methodology ──────────────────────────────────────────────────── */}
       <Section labelledBy="method-title">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
@@ -308,6 +295,19 @@ export default function HomePage() {
           <div className="lg:col-span-8">
             <FaqList items={faqItems} />
           </div>
+        </div>
+      </Section>
+
+      {/* ── Directory ────────────────────────────────────────────────────── */}
+      <Section labelledBy="directory-title">
+        <SectionHeader
+          id="directory-title"
+          eyebrow="A to Z"
+          title="Every practice exam and free guide"
+          intro="The full catalogue on one page: jump straight to the practice exams or the free exam guide for your certification."
+        />
+        <div className="mt-12">
+          <CertDirectory />
         </div>
       </Section>
 

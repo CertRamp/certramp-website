@@ -78,11 +78,11 @@ export function StudyResources({
     );
   }
 
+  const visible = items.filter((i) => i.key !== current);
   return (
     <div className={className}>
-      <ul className="grid gap-4 md:grid-cols-3">
-        {items
-          .filter((i) => i.key !== current)
+      <ul className={cn("grid gap-4", visible.length === 2 ? "md:grid-cols-2" : visible.length >= 3 ? "md:grid-cols-3" : "")}>
+        {visible
           .map((i) => (
             <li key={i.key}>
               <Link

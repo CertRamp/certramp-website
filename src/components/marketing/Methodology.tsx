@@ -1,10 +1,12 @@
 import { methodology } from "@/config/methodology";
 import { cn } from "@/lib/cn";
 
-/** Six-segment difficulty indicator. */
+/**
+ * Six-segment difficulty indicator. Filled segments share one strong accent so
+ * every level reads clearly on white (the pale ramp shades of the chart are
+ * too light for 6px-wide marks); empty segments stay neutral.
+ */
 export function DifficultyMeter({ level, tone = "light", className }: { level: number; tone?: "light" | "dark"; className?: string }) {
-  // Filled segments use the ramp's blue family (T1 white, then darker); T1 gets an outline on white.
-  const fills = ["bg-ramp-1", "bg-ramp-2", "bg-ramp-3", "bg-ramp-4", "bg-ramp-5", "bg-ramp-6"];
   return (
     <span className={cn("inline-flex items-end gap-[3px]", className)} role="img" aria-label={`Difficulty ${level} of 6`}>
       {Array.from({ length: 6 }, (_, i) => (
@@ -13,10 +15,12 @@ export function DifficultyMeter({ level, tone = "light", className }: { level: n
           className={cn(
             "w-1.5 rounded-full",
             i < level
-              ? cn(fills[i], i === 0 && tone === "light" && "ring-1 ring-inset ring-line-strong")
+              ? tone === "dark"
+                ? "bg-accent-300"
+                : "bg-accent-600"
               : tone === "dark"
-                ? "bg-white/15"
-                : "bg-line-strong/50",
+                ? "bg-white/20"
+                : "bg-line-strong",
           )}
           style={{ height: `${6 + i * 2.5}px` }}
         />
@@ -85,6 +89,33 @@ export function MethodologyGrid({ headingLevel = "h3" }: { headingLevel?: "h3" |
                 Beyond exam level
               </span>
             )}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** Compact six-step strip (name, goal, difficulty) for certification pages. */
+export function RampSteps({ className }: { className?: string }) {
+  return (
+    <ol className={cn("grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6", className)}>
+      {methodology.map((step) => {
+        const examLevel = step.number === 4;
+        return (
+          <li
+            key={step.number}
+            className={cn(
+              "flex flex-col rounded-xl border bg-white p-4",
+              examLevel ? "border-accent-500 ring-1 ring-accent-500" : "border-line",
+            )}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-display text-sm font-semibold text-accent-600">Test {step.number}</span>
+              <DifficultyMeter level={step.level} />
+            </div>
+            <span className="mt-2 font-display font-semibold leading-snug text-ink">{step.name}</span>
+            <span className="mt-1 text-sm leading-snug text-muted">{step.goal}</span>
           </li>
         );
       })}

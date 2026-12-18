@@ -30,7 +30,8 @@ export default function HowItWorksPage() {
   const readinessTools = getAllCourseData()
     .filter((d) => d.readiness)
     .map((d) => getCertification(d.slug)!)
-    .filter(Boolean);
+    .filter(Boolean)
+    .sort((x, y) => x.name.localeCompare(y.name, "en", { numeric: true }));
   return (
     <>
       <PageHero
@@ -159,19 +160,35 @@ export default function HowItWorksPage() {
               intro="Enter your practice test results: the check reads them along the ramp, ranks your weakest domains by official exam weight and builds a plan to your exam date. Everything stays in your browser."
               className="lg:col-span-6"
             />
-            <ul className="space-y-3 self-end lg:col-span-6">
-              {readinessTools.map((c) => (
-                <li key={c.slug}>
-                  <Link href={readinessPath(c.slug)} className="font-semibold text-accent-600 hover:underline">
-                    {c.name} readiness check
-                  </Link>
-                  <span className="text-muted"> · </span>
-                  <Link href={readinessPath(c.slug, "de")} hrefLang="de" className="text-muted underline underline-offset-2 hover:text-ink">
-                    auf Deutsch
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="self-end lg:col-span-6">
+              <p className="text-[0.9375rem] leading-relaxed text-muted">
+                Available for {readinessTools.length} certifications, in English and German. Open the check for your exam:
+              </p>
+              <details className="group mt-5 rounded-[var(--radius-card)] border border-line bg-white">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-display font-semibold text-ink hover:bg-surface [&::-webkit-details-marker]:hidden">
+                  Choose your certification ({readinessTools.length})
+                  <Icon name="chevron-down" className="size-4 shrink-0 transition-transform group-open:rotate-180" />
+                </summary>
+                <ul className="columns-1 gap-6 border-t border-line px-5 py-4 text-[0.9375rem] sm:columns-2">
+                  {readinessTools.map((c) => (
+                    <li key={c.slug} className="flex break-inside-avoid items-baseline justify-between gap-3 py-1">
+                      <Link href={readinessPath(c.slug)} className="font-medium text-accent-600 hover:underline">
+                        {c.name}
+                      </Link>
+                      <Link
+                        href={readinessPath(c.slug, "de")}
+                        hrefLang="de"
+                        lang="de"
+                        aria-label={`${c.name} Readiness-Check auf Deutsch`}
+                        className="shrink-0 text-xs font-semibold text-muted underline underline-offset-2 hover:text-ink"
+                      >
+                        DE
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </div>
           </div>
         </Section>
       )}
