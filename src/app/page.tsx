@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/ui/Link";
 import { TrackedLink } from "@/components/analytics/Tracked";
-import { MethodologyGrid } from "@/components/marketing/Methodology";
 import { CategoryGrid } from "@/components/marketing/CategoryGrid";
 import { CertDirectory } from "@/components/marketing/CertDirectory";
 import { CertificationCard } from "@/components/marketing/CertificationCard";
@@ -10,17 +9,16 @@ import { AuthorSection } from "@/components/marketing/AuthorSection";
 import { Reviews } from "@/components/marketing/Reviews";
 import { reviews } from "@/config/reviews";
 import { SHOW_PLACEHOLDERS } from "@/lib/placeholder";
-import { CoreLoop, FinalCta, HowItWorksSteps, WhyCertRamp } from "@/components/marketing/Sections";
+import { FinalCta, HomeMethod } from "@/components/marketing/Sections";
 import { ButtonLink, buttonClasses } from "@/components/ui/Button";
 import { FaqList } from "@/components/ui/FaqList";
 import { Icon } from "@/components/ui/Icon";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { allGlobalFaqItems, homeFaqQuestions } from "@/config/faq";
-import { siteConfig } from "@/config/site";
 import { about } from "@/config/about";
 import Image from "next/image";
 import { formatDate } from "@/lib/format";
-import { getAllCertifications, getCatalogueStats, getCertification, getFeaturedCertifications, getFirstFreeTest, toCardData } from "@/lib/certifications";
+import { getAllCertifications, getCatalogueStats, getCertification, getFirstFreeTest, toCardData } from "@/lib/certifications";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -36,7 +34,10 @@ export default function HomePage() {
   // Genuine reviews only; the placeholder cards are never shown in production.
   const showReviews = reviews.length > 0 || SHOW_PLACEHOLDERS;
   const all = getAllCertifications();
-  const featured = getFeaturedCertifications();
+  // Six featured exams on the home page (the full list is one click away in the catalogue).
+  const featured = ["sc-200", "isc2-cissp", "isaca-aaism", "cisa", "prince2-7-foundation", "ireb-cpre-foundation-level"]
+    .map((slug) => getCertification(slug))
+    .filter((c): c is NonNullable<typeof c> => Boolean(c));
   const freeTestCert = getFirstFreeTest();
   // Quick picks under the hero search: frequently searched exams that exist in the catalogue.
   const popular = ["sc-200", "az-104", "isc2-cissp", "prince2-7-foundation", "aws-saa-c03"]
@@ -53,7 +54,7 @@ export default function HomePage() {
         <div className="container-page relative grid items-center gap-14 pb-20 pt-16 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:gap-10 lg:pb-28 lg:pt-24">
           <div className="min-w-0 lg:col-span-7">
             <p className="font-mono text-[0.8125rem] font-medium text-accent-300">
-              T1 → T6 · {siteConfig.philosophy}
+              Independent practice exams · {stats.certifications} certifications
             </p>
             <h1
               id="hero-title"
@@ -164,15 +165,18 @@ export default function HomePage() {
               <span className="block text-sm text-muted">{about.founder.position}</span>
             </span>
           </Link>
-          <dl className="grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4 lg:flex lg:gap-10">
+          <dl className="grid grid-cols-4 gap-x-3 gap-y-3 sm:gap-x-8 lg:flex lg:gap-10">
             {[
-              { value: about.founder.udemyStats.learners.toLocaleString("en"), label: "learners on Udemy" },
-              { value: String(about.founder.udemyStats.reviews), label: "Udemy reviews" },
-              { value: String(stats.certifications), label: "certifications" },
-              { value: String(stats.providers), label: "providers" },
+              { value: about.founder.udemyStats.learners.toLocaleString("en"), label: "learners on Udemy", short: "learners" },
+              { value: String(about.founder.udemyStats.reviews), label: "Udemy reviews", short: "reviews" },
+              { value: String(stats.certifications), label: "certifications", short: "exams" },
+              { value: String(stats.providers), label: "providers", short: "providers" },
             ].map((s) => (
               <div key={s.label} className="flex flex-col-reverse">
-                <dt className="text-sm text-muted">{s.label}</dt>
+                <dt className="text-xs text-muted sm:text-sm">
+                  <span className="sm:hidden">{s.short}</span>
+                  <span className="hidden sm:inline">{s.label}</span>
+                </dt>
                 <dd className="font-display text-xl font-semibold text-ink">{s.value}</dd>
               </div>
             ))}
@@ -203,12 +207,14 @@ export default function HomePage() {
 
       {/* ── Featured ─────────────────────────────────────────────────────── */}
       <Section tone="surface" labelledBy="featured-title">
-        <SectionHeader
-          id="featured-title"
-          eyebrow="Featured practice exams"
-          title="Pick your exam. Find your starting point."
-          intro="Every CertRamp product follows the same six-test progression, so you always know what comes next."
-        />
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <SectionHeader id="featured-title" eyebrow="Featured practice exams" title="Pick your exam. Find your starting point." />
+          <div className="hidden shrink-0 md:block">
+            <ButtonLink href="/practice-exams" variant="secondary" icon="arrow-right">
+              Explore all {stats.certifications} practice exams
+            </ButtonLink>
+          </div>
+        </div>
         <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {featured.map((c) => (
             <li key={c.slug}>
@@ -216,60 +222,15 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
-      </Section>
-
-      {/* ── Methodology ──────────────────────────────────────────────────── */}
-      <Section labelledBy="method-title">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <SectionHeader
-            id="method-title"
-            eyebrow="The CertRamp methodology"
-            title="Six tests that grow with you"
-            intro="Difficulty rises with every test. You start by finding your level, reach real exam level at Test 4, then go beyond it, so exam day is not the hardest test you take."
-            className="lg:col-span-7"
-          />
-          <div className="lg:col-span-5 lg:justify-self-end">
-            <ButtonLink href="/how-it-works" variant="secondary" icon="arrow-right">
-              See the full methodology
-            </ButtonLink>
-          </div>
-        </div>
-        <div className="mt-12">
-          <MethodologyGrid />
+        <div className="mt-8 md:hidden">
+          <ButtonLink href="/practice-exams" variant="secondary" icon="arrow-right" className="w-full justify-center">
+            Explore all {stats.certifications} practice exams
+          </ButtonLink>
         </div>
       </Section>
 
-      {/* ── How it works ─────────────────────────────────────────────────── */}
-      <Section tone="navy" labelledBy="how-title" className="relative overflow-hidden">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <SectionHeader
-            id="how-title"
-            invert
-            eyebrow="How it works"
-            title="From first attempt to exam day"
-            className="lg:col-span-7"
-          />
-          <div className="lg:col-span-5 lg:justify-self-end">
-            <CoreLoop invert />
-          </div>
-        </div>
-        <div className="mt-14">
-          <HowItWorksSteps invert />
-        </div>
-      </Section>
-
-      {/* ── Why CertRamp ─────────────────────────────────────────────────── */}
-      <Section labelledBy="why-title">
-        <SectionHeader
-          id="why-title"
-          eyebrow="Why CertRamp"
-          title="Practice that tells you something"
-          intro="Random question banks tell you how many answers you got right. A structured ramp tells you whether you are ready."
-        />
-        <div className="mt-14">
-          <WhyCertRamp />
-        </div>
-      </Section>
+      {/* ── How it works: methodology and steps in one section (full detail on /how-it-works) ── */}
+      <HomeMethod />
 
       {/* ── Reviews ──────────────────────────────────────────────────────── */}
       {showReviews && (
@@ -281,7 +242,7 @@ export default function HomePage() {
         </Section>
       )}
 
-      <AuthorSection tone="surface" location="home" />
+      <AuthorSection tone="surface" location="home" withReasons />
 
       {/* ── FAQ ──────────────────────────────────────────────────────────── */}
       <Section tone="white" labelledBy="faq-title">
@@ -304,14 +265,22 @@ export default function HomePage() {
           id="directory-title"
           eyebrow="A to Z"
           title="Every practice exam and free guide"
-          intro="The full catalogue on one page: jump straight to the practice exams or the free exam guide for your certification."
+          intro={`All ${stats.certifications}, grouped by area. Open an area to see its practice exams and free guides.`}
         />
-        <div className="mt-12">
-          <CertDirectory />
+        <div className="mt-10">
+          <CertDirectory collapsible />
         </div>
       </Section>
 
-      <FinalCta />
+      <FinalCta
+        title={
+          <>
+            Find your exam. <span className="text-accent-400">Start with Test 1.</span>
+          </>
+        }
+        body=""
+        search={{ allLabel: `Explore all ${stats.certifications} practice exams` }}
+      />
     </>
   );
 }
