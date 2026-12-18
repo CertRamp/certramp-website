@@ -4,9 +4,10 @@ export function cn(...classes: Array<string | false | null | undefined>): string
 }
 
 /**
- * Font class for a certification name: monospace for exam codes ("AZ-104", "ISACA CISA", "AWS SAA-C03"),
- * the normal face for spelled-out names ("Claude Certified Architect (CCAR-F)", "AI Governance V5").
+ * Font class for a certification name in headings and card titles. Always the display face:
+ * mixing a monospace exam code into a heading looked uneven (design review, December 2026).
+ * Monospace stays reserved for small labels (hero chips, "Popular" codes).
  */
-export function certNameFont(name: string): string {
-  return /[a-z]/.test(name) ? "font-display" : "font-mono";
+export function certNameFont(_name: string): string {
+  return "font-display";
 }
