@@ -6,6 +6,7 @@ import { Section, SectionHeader } from "@/components/ui/Section";
 import { about } from "@/config/about";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/format";
+import { keyReasons } from "@/components/marketing/Sections";
 
 type Lang = "en" | "de";
 
@@ -52,6 +53,7 @@ export function AuthorSection({
   certSlug,
   location,
   compact = false,
+  withReasons = false,
 }: {
   lang?: Lang;
   tone?: "white" | "surface" | "navy";
@@ -60,6 +62,8 @@ export function AuthorSection({
   location: string;
   /** Short byline with a link to the full profile, for pages where the full block would repeat site-wide. */
   compact?: boolean;
+  /** Home page: three key reasons beside the author, the book as a small link (replaces the "Why CertRamp" section). */
+  withReasons?: boolean;
 }) {
   const t = copy[lang];
   const f = about.founder;
@@ -119,17 +123,54 @@ export function AuthorSection({
             <p className="mt-5 leading-relaxed text-body">{bio}</p>
             <p className="mt-5 text-sm font-medium text-muted">{t.credentialsLabel}</p>
             <ul className="mt-2 flex flex-wrap gap-2">
-              {f.credentials.map((c) => (
+              {(withReasons ? f.credentials.slice(0, 3) : f.credentials).map((c) => (
                 <li key={c} className="rounded-full border border-line bg-surface px-3 py-1 text-sm text-body">
                   {c}
                 </li>
               ))}
+              {withReasons && f.credentials.length > 3 && (
+                <li>
+                  <Link href="/about" className="inline-block rounded-full border border-line px-3 py-1 text-sm font-semibold text-accent-600 hover:border-accent-200">
+                    + {f.credentials.length - 3} more
+                  </Link>
+                </li>
+              )}
             </ul>
-            <p className="mt-3 text-sm text-muted">{more}</p>
+            {!withReasons && <p className="mt-3 text-sm text-muted">{more}</p>}
             <p className="mt-5 text-xs text-muted">{lang === "de" ? f.trademarkNoteDe : f.trademarkNote}</p>
           </div>
 
-          {/* Book */}
+          {withReasons && !prominent ? (
+            <div className="flex flex-col gap-4 lg:col-span-4">
+              <ul className="flex flex-col gap-4">
+                {keyReasons.map((r) => (
+                  <li key={r.title} className="flex gap-4 rounded-[1.25rem] border border-line bg-white p-5">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-50 text-accent-600">
+                      <Icon name={r.icon} className="size-5" />
+                    </span>
+                    <span>
+                      <span className="block font-display font-semibold text-ink">{r.title}</span>
+                      <span className="mt-1 block text-[0.9375rem] leading-relaxed text-muted">{r.body}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <TrackedLink
+                href={book.url}
+                external
+                event="book_clicked"
+                eventProps={{ location, certification: certSlug ?? "" }}
+                className="group flex items-center gap-4 rounded-[1.25rem] border border-line bg-white p-4 hover:border-accent-200"
+              >
+                <Image src={about.book.cover} alt="" width={745} height={972} sizes="48px" className="h-auto w-10 shrink-0 rounded-r-sm rounded-l-[2px] shadow-sm" />
+                <span className="text-sm leading-snug text-body">
+                  <span className="font-semibold text-ink">{t.bookEyebrow}:</span> {t.bookNote}
+                </span>
+                <Icon name="external" className="ml-auto size-4 shrink-0 text-muted group-hover:text-accent-600" />
+              </TrackedLink>
+            </div>
+          ) : (
+          /* Book */
           <div
             className={cn(
               "flex flex-col rounded-[1.5rem] p-6 sm:p-8",
@@ -169,6 +210,7 @@ export function AuthorSection({
               {t.bookCta} <Icon name="external" className="size-4" />
             </TrackedLink>
           </div>
+          )}
         </div>
       </div>
     </Section>
