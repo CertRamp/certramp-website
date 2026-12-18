@@ -82,7 +82,7 @@ export function RampChart({
           <div key={step.number} className="text-center">
             <div className={cn("font-display text-xs font-semibold", dark ? "text-white" : "text-ink")}>T{step.number}</div>
             {!compact && showNames && (
-              <div className={cn("mt-0.5 hidden truncate text-[0.6875rem] sm:block", dark ? "text-white/50" : "text-muted")}>
+              <div className={cn("mt-0.5 hidden text-balance break-words text-[0.6875rem] leading-tight sm:block", dark ? "text-white/50" : "text-muted")}>
                 {step.name}
               </div>
             )}
