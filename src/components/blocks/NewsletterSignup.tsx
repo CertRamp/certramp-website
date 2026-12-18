@@ -1,5 +1,6 @@
 import { newsletterFormUrl } from "@/config/newsletter";
 import Link from "@/components/ui/Link";
+import { cn } from "@/lib/cn";
 
 const copy = {
   en: {
@@ -38,12 +39,15 @@ export function NewsletterSignup({
   tone = "light",
   location,
   className,
+  split,
 }: {
   locale?: "en" | "de";
   tone?: "light" | "dark";
   /** Where the form sits, for analytics (e.g. "footer", "guide"). */
   location: string;
   className?: string;
+  /** Two columns from lg up: heading and text left, the form right (footer). */
+  split?: boolean;
 }) {
   const action = newsletterFormUrl();
   if (!action) return null;
@@ -61,24 +65,40 @@ export function NewsletterSignup({
       data-location={location}
       data-ok={l.ok}
       data-err={l.err}
-      className={className ?? (dark ? "" : "rounded-[var(--radius-card)] border border-line bg-white p-6")}
+      className={cn(
+        className ?? (dark ? "" : "rounded-[var(--radius-card)] border border-line bg-white p-6"),
+        split && "grid gap-x-16 gap-y-6 lg:grid-cols-2 lg:items-start",
+      )}
     >
-      <p className={`font-display text-lg font-semibold ${dark ? "text-white" : "text-ink"}`}>{l.title}</p>
-      <p className={`mt-1 text-sm ${dark ? "text-white/65" : "text-muted"}`}>{l.body}</p>
+      <div>
+        <p className={`font-display text-lg font-semibold ${dark ? "text-white" : "text-ink"}`}>{l.title}</p>
+        <p className={`mt-1 text-sm ${dark ? "text-white/65" : "text-muted"}`}>{l.body}</p>
+      </div>
+      <div>
       {/* Brevo form fields: honeypot must stay empty; locale sets the language of Brevo's own pages. */}
       <input type="text" name="email_address_check" defaultValue="" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <input type="hidden" name="locale" value={locale} />
-      <label htmlFor={`${id}-email`} className={`mt-4 block text-sm font-semibold ${dark ? "text-white" : "text-ink"}`}>
+      <label htmlFor={`${id}-email`} className={cn("block text-sm font-semibold", !split && "mt-4", dark ? "text-white" : "text-ink")}>
         {l.email}
       </label>
-      <input
-        id={`${id}-email`}
-        name="EMAIL"
-        type="email"
-        required
-        autoComplete="email"
-        className={`mt-1 w-full rounded-lg border px-3 py-2 ${dark ? "border-white/20 bg-white text-ink" : "border-line"}`}
-      />
+      <div className={cn("mt-1", split && "flex flex-col gap-2 sm:flex-row")}>
+        <input
+          id={`${id}-email`}
+          name="EMAIL"
+          type="email"
+          required
+          autoComplete="email"
+          className={`w-full rounded-lg border px-3 py-2 ${dark ? "border-white/20 bg-white text-ink" : "border-line"}`}
+        />
+        {split && (
+          <button
+            type="submit"
+            className={`shrink-0 rounded-full px-5 py-2 text-sm font-semibold ${dark ? "bg-white text-navy-900" : "bg-navy-900 text-white"}`}
+          >
+            {l.submit}
+          </button>
+        )}
+      </div>
       <label className={`mt-3 flex items-start gap-2 text-sm ${dark ? "text-white/75" : "text-body"}`}>
         <input type="checkbox" required className="mt-1" />
         <span>
@@ -89,14 +109,17 @@ export function NewsletterSignup({
           .
         </span>
       </label>
-      <button
-        type="submit"
-        className={`mt-4 rounded-full px-5 py-2 text-sm font-semibold ${dark ? "bg-white text-navy-900" : "bg-navy-900 text-white"}`}
-      >
-        {l.submit}
-      </button>
+      {!split && (
+        <button
+          type="submit"
+          className={`mt-4 rounded-full px-5 py-2 text-sm font-semibold ${dark ? "bg-white text-navy-900" : "bg-navy-900 text-white"}`}
+        >
+          {l.submit}
+        </button>
+      )}
       <p className={`mt-2 text-xs ${dark ? "text-white/55" : "text-muted"}`}>{l.doi}</p>
       <p data-alert-status role="status" aria-live="polite" className={`mt-2 text-sm font-semibold ${dark ? "text-white" : "text-ink"}`} />
+      </div>
     </form>
   );
 }

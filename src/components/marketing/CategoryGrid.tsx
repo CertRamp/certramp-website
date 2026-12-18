@@ -14,12 +14,17 @@ export function CategoryGrid({ certs }: { certs: ResolvedCertification[] }) {
         <li key={cat.id}>
           <Link
             href={categoryPath(cat.id)}
-            style={{ borderTopColor: cat.accent }}
-            className="group flex h-full flex-col rounded-2xl border border-t-[3px] border-line bg-white p-5 transition-[border-color,box-shadow] duration-200 hover:shadow-[var(--shadow-card)]"
+            className="group flex h-full flex-col rounded-2xl border border-line bg-white p-5 transition-[border-color,box-shadow] duration-200 hover:shadow-[var(--shadow-card)]"
           >
             <span className="flex items-start justify-between gap-3">
               <span className="font-display text-base font-semibold leading-snug text-ink">{cat.name}</span>
-              <Icon name={cat.icon} className="mt-0.5 size-5 shrink-0 text-muted transition-colors group-hover:text-accent-600" />
+              <span
+                aria-hidden="true"
+                className="flex size-9 shrink-0 items-center justify-center rounded-lg"
+                style={{ backgroundColor: `color-mix(in srgb, ${cat.accent} 12%, white)`, color: cat.accent }}
+              >
+                <Icon name={cat.icon} className="size-[1.125rem]" />
+              </span>
             </span>
             <span className="mt-2 flex-1 text-sm leading-relaxed text-muted">{cat.description}</span>
             <span className="mt-4 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.1em] text-muted">

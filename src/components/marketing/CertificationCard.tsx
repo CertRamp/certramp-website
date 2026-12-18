@@ -41,11 +41,11 @@ export function CertificationCard({ cert, headingLevel = "h3" }: { cert: Certifi
   const accent = getCategory(cert.categoryId)?.accent;
   return (
     <article
-      style={accent ? { borderTopColor: accent } : undefined}
-      className="group relative flex h-full flex-col rounded-[var(--radius-card)] border border-t-4 border-line bg-white p-6 transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]"
+      className="group relative flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]"
     >
       <div className="flex items-start justify-between gap-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+          {accent && <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ backgroundColor: accent }} />}
           {cert.vendorName} <span className="text-line-strong">·</span> {levelLabel[cert.level]}
         </p>
         <StatusBadge status={cert.status} />

@@ -109,7 +109,7 @@ export function SiteFooter() {
       {newsletterEnabled && (
         <div className="border-t border-white/10">
           <div className="container-page py-12">
-            <NewsletterSignup tone="dark" location="footer" className="max-w-xl" />
+            <NewsletterSignup tone="dark" location="footer" className="" split />
           </div>
         </div>
       )}
