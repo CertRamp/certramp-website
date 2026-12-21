@@ -885,7 +885,7 @@
  },
  {
   "id": "33",
-  "title": "MD-102 Practice Tests 2026: Endpoint Administrator Exam",
+  "title": "MD-102 Practice Exams 2026: Microsoft Endpoint Administrator",
   "certification": "Microsoft MD-102",
   "slug": "md-102",
   "name": "MD-102",
@@ -893,12 +893,12 @@
   "provider": "Microsoft",
   "category": "Microsoft 365 & Office",
   "language": "English",
-  "questions": null,
-  "udemyUrl": "https://www.udemy.com/course/md-102-practice-exam-2026-6-endpoint-administrator-tests/",
-  "referralUrl": "https://www.udemy.com/course/md-102-practice-exam-2026-6-endpoint-administrator-tests/?referralCode=C67C8A40EE443869960F",
-  "rating": 5,
-  "ratingCount": 2,
-  "ratingDate": "2026-12-18"
+  "questions": 360,
+  "udemyUrl": "https://www.udemy.com/course/md-102-practice-exams-microsoft-endpoint-administrator/",
+  "referralUrl": "https://www.udemy.com/course/md-102-practice-exams-microsoft-endpoint-administrator/?referralCode=256E9BD4438FA20D213A",
+  "rating": null,
+  "ratingCount": null,
+  "ratingDate": null
  },
  {
   "id": "106",
