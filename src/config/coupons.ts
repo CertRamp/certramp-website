@@ -62,6 +62,8 @@ export const coupons: CourseCoupon[] = [
   { coursePath: "/course/itsm-foundation-v5-practice-exams-2026-240-questions/", code: "START-ITSM5", ...FREE_DEC_2026 },
   { coursePath: "/course/sc-500-practice-exams-2026-cloud-ai-security-engineer/", code: "START-SC500", ...FREE_DEC_2026 },
   { coursePath: "/course/isc2-cc-certified-in-cybersecurity-practice-exams-2026/", code: "START-ISC2CC", ...FREE_DEC_2026 },
+  // Added 2026-12-21: new MD-102 course (7518153), free targeted, 100 uses, 21 Dec 05:58 PST until 21 Jan 05:58 PST.
+  { coursePath: "/course/md-102-practice-exams-microsoft-endpoint-administrator/", code: "START-MD102", kind: "free", maxUses: 100, startsAt: "2026-12-21T13:58:00Z", endsAt: "2027-01-21T13:58:00Z", lastDay: "2027-01-20" },
 ];
 
 /**
