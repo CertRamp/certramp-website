@@ -163,6 +163,7 @@ ${newsletterEnabled ? `
 
 <h2>${8+m}. Links to Udemy and other websites</h2>
 <p>This website contains links to our courses on Udemy and to other external websites, such as official certification bodies. These are plain links: no data is transmitted to these providers until you click a link. After you follow a link, the privacy policy of the respective provider applies, for Udemy, see <a href="https://www.udemy.com/terms/privacy/" rel="noopener nofollow">udemy.com/terms/privacy</a>.</p>
+<p><strong>Buying an Exam Simulator.</strong> The "Get Full Exam Simulator" buttons are plain links to the checkout of Polar Software, Inc. (polar.sh), which sells the simulator files as merchant of record and is your contracting party for the purchase. Polar processes the data you enter at checkout (such as email address, country and payment details) under its own privacy policy, see <a href="https://polar.sh/legal/privacy" rel="noopener nofollow">polar.sh/legal/privacy</a>. To deliver the download and handle support or refund requests, Polar shares the order details with us (product, date, amount, your email address and country); we never receive your payment details. We keep this order information for as long as tax and commercial law requires (Art. 6(1)(b) and (c) GDPR). The simulator itself is a file that runs in your browser; it saves your test results only in your browser's local storage on your device and does not send them to us.</p>
 
 <h2>${9+m}. Recipients and transfers to third countries</h2>
 ${recipients}
@@ -227,7 +228,7 @@ export const legalPages: Record<LegalPageConfig["slug"], LegalPageConfig> = {
     title: "Terms & Conditions",
     description: "Terms for the Personal Readiness Review, a written exam-readiness analysis by CertRamp Learning.",
     // Readiness Review (request by email, manual invoice). Reviewed 2026-12-01.
-    // Extend before selling the Exam Simulator directly (digital content, access period, usage rights).
+    // The Exam Simulator is sold by Polar Software, Inc. as merchant of record (Polar Buyer Terms apply); these terms cover only the Readiness Review.
     reviewed: true,
     listed: true,
     html: termsHtml,

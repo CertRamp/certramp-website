@@ -873,6 +873,15 @@ export const certificationDetails: Record<string, CertificationDetails> = {
     description:
       "Practice exams for AWS AIB-C01: AWS Certified AI Business Strategist, written to the official AIB-C01 exam guide (AI fundamentals, AI strategy and business value, governance and responsible AI, and business readiness and transformation). Test your business judgement before the beta exam, with no coding required.",
     fullName: "AWS Certified AI Business Strategist",
+    // Direct sale via Polar (merchant of record): one HTML simulator file per purchase.
+    premiumUrl: "https://buy.polar.sh/polar_cl_AWfhzAdYJxRv6NvyXOjTpgXQ6BdVfoOH30pwG00LsTL",
+    delivery: { simulator: "redirect" },
+    price: { amount: 19.99, currency: "USD", note: "One-time purchase, VAT included where applicable" },
+    features: [
+      "Exam mode with the 170-minute beta exam timer, question flags and a score per exam domain",
+      "Learning mode that explains every answer option",
+      "One offline HTML file: no account, no subscription, works in any modern browser",
+    ],
     exam: {
       officialName: "AWS Certified AI Business Strategist",
       examCode: "AIB-C01",
@@ -1776,6 +1785,15 @@ export const certificationDetails: Record<string, CertificationDetails> = {
     description:
       "Practice exams for the ISTQB Certified Tester Testing with Generative AI (CT-GenAI), written to syllabus v1.1: GenAI and LLM basics, prompt engineering for test tasks, hallucinations and data privacy risks, RAG and agents, and adopting GenAI in a test organisation. Check your level before the 40-question, 60-minute exam.",
     fullName: "ISTQB Certified Tester Testing with Generative AI",
+    // Direct sale via Polar (merchant of record): one HTML simulator file per purchase.
+    premiumUrl: "https://buy.polar.sh/polar_cl_b34Y9O2Qyx7w9c01q1s74JL0h8PWHhGUvgqZh1ZjPtL",
+    delivery: { simulator: "redirect" },
+    price: { amount: 19.99, currency: "USD", note: "One-time purchase, VAT included where applicable" },
+    features: [
+      "Exam mode with the 60-minute timer, question flags and a score per syllabus chapter",
+      "Learning mode that explains every answer option",
+      "One offline HTML file: no account, no subscription, works in any modern browser",
+    ],
     // Verified 27 Oct 2026 against istqb.org (certification page, v1.1 announcement, Exam Structures and Rules v1.2,
     // Exam Structure and Rules Tables v1.19) and the ISTQB CT-GenAI syllabus (v1.0 EN, v1.1 FR revision history).
     exam: {
