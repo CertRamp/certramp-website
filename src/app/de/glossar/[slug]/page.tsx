@@ -22,6 +22,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const data = getCourseData(slug);
   if (!cert || !data?.glossary) return {};
   return buildMetadata({
+    // Out of the index since 2026-12-23: too similar across certifications. Still reachable for visitors.
+    noindex: true,
     title: l.seoTitle(cert.name),
     description: l.description(cert.name, data.glossary.terms.length),
     path: glossaryPath(glossaryCanonical[slug] ?? slug, locale),
