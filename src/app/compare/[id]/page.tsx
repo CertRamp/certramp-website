@@ -23,6 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!getComparison(id)) return {};
   const { c, a, b } = names(id);
   return buildMetadata({
+    // Out of the index since 2026-12-23: too similar across certifications. Still reachable for visitors.
+    noindex: true,
     title: `${a.name} vs ${b.name}: Exam Comparison`,
     description: `${a.name} vs ${b.name} side by side: audience, level, exam topics and weights, format and prerequisites. ${t(c.summary, locale).split(". ")[0]}.`.slice(0, 158),
     path: comparePathFor(id, locale),
