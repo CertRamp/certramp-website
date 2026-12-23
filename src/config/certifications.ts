@@ -5679,10 +5679,31 @@ export const certificationDetails: Record<string, CertificationDetails> = {
       sources: [
         { label: "ISACA: COBIT 7 Foundation Certificate", url: "https://www.isaca.org/credentialing/cobit-7-foundation" },
         { label: "ISACA: COBIT Foundation Certificate (replacement notice)", url: "https://www.isaca.org/credentialing/cobit-foundation" },
+        { label: "ISACA: COBIT 7 launch announcement (19 November 2026)", url: "https://www.isaca.org/about-us/newsroom/press-releases/2026/isaca-launches-updated-cobit-7-with-enhanced-assessment-model-and-modern-digital-platform" },
         { label: "ISACA: Exam candidate guides", url: "https://www.isaca.org/credentialing/exam-candidate-guides" },
       ],
-      lastVerified: "2026-11-20",
+      lastVerified: "2026-12-23",
     },
+    faq: [
+      {
+        question: "What is different from the COBIT 2019 Foundation exam?",
+        answer:
+          "The format is the same: 75 questions, 2 hours, 65% to pass. The weights changed. Performance Management rose from 4% to 10%, while Principles fell from 13% to 8%. The exam guide lists all eight areas side by side.",
+      },
+      {
+        question: "Can I use COBIT 2019 practice exams for COBIT 7?",
+        answer:
+          "Only as a supplement. The five domains and forty objectives remain, but COBIT 7 adds two design factors, a new performance management and assessment module and AI risk scenarios.",
+      },
+      {
+        question: "What does the COBIT 7 Foundation exam cost?",
+        answer: "ISACA charges US$190 for members and US$250 for non-members (checked on 23 December 2026). The practice exams are sold separately on Udemy.",
+      },
+      {
+        question: "Can I still take the COBIT 2019 exam?",
+        answer: "Yes. ISACA sells the COBIT 2019 Foundation exam until 30 June 2027. If you are starting now, prepare for COBIT 7.",
+      },
+    ],
     seo: {
       title: "COBIT 7 Foundation Practice Exams (450 Qs)",
       description:

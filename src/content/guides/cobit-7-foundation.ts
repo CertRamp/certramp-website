@@ -31,6 +31,58 @@ export const cobit7FoundationGuide: ExamGuide = {
       ],
     },
     {
+      id: "what-changed-from-cobit-2019",
+      heading: "What changed from COBIT 2019 to COBIT 7",
+      paragraphs: [
+        "The core model stays: ISACA still describes COBIT as five domains and forty governance and management objectives. What you learned for COBIT 2019 therefore remains a useful base. These are the changes ISACA announced with the launch on 19 November 2026:",
+      ],
+      bullets: [
+        "A new performance management and assessment module with assessment tools at three levels.",
+        "Two new design factors: Organizational Health Context, and Information/Data Management Strategies.",
+        "New AI risk scenarios in the I&T Risk Profile design factor, and IT implementation methods that consider AI and cloud.",
+        "A shorter design guide: three steps instead of four, with revised scoring.",
+        "Objectives with expanded process activities, and organizational structures presented by role instead of task.",
+        "A digital platform. Basic access (introduction and methodology, objectives, implementation guide) is free for members and non-members.",
+      ],
+    },
+    {
+      id: "exam-weights-compared",
+      heading: "Exam weights: COBIT 7 compared with COBIT 2019 Foundation",
+      paragraphs: [
+        "Both Foundation exams use the same eight areas, 75 questions, 2 hours and a 65% pass mark. The weights moved. The biggest change is Performance Management, which went from 4% to 10%, so old study plans give it too little time.",
+      ],
+      bullets: [
+        "Framework Introduction: 12% in COBIT 2019, 10% in COBIT 7",
+        "Principles: 13%, now 8%",
+        "Governance System and Components: 30%, now 31%",
+        "Governance and Management Objectives: 23%, now 25%",
+        "Performance Management: 4%, now 10%",
+        "Designing a Tailored Governance System: 7%, now 5%",
+        "Business Case: 3%, now 1%",
+        "Implementation: 8% in both",
+      ],
+    },
+    {
+      id: "which-exam-to-take",
+      heading: "COBIT 2019 or COBIT 7: which exam should you take?",
+      paragraphs: [
+        "If you are starting now, prepare for COBIT 7 Foundation. It is the current certificate and matches the current framework.",
+        "If you are already well prepared for COBIT 2019, you can still buy that exam until 30 June 2027. ISACA says eligibility lasts six months from registration, so plan your date before you pay.",
+        "On the pages we checked, ISACA does not describe a bridge exam for COBIT 2019 holders and does not say what happens to existing COBIT 2019 certificates. Ask ISACA if that matters for your employer.",
+      ],
+    },
+    {
+      id: "cost-and-booking",
+      heading: "Cost and booking",
+      bullets: [
+        "Exam fee: US$190 for ISACA members, US$250 for non-members.",
+        "Registration is open all year. You can book an appointment 48 hours after payment, up to 90 days ahead.",
+        "Eligibility lasts six months from registration.",
+        "Rescheduling is free up to 48 hours before the appointment.",
+      ],
+      paragraphs: ["Checked on isaca.org on 23 December 2026. Confirm the current fee before you book."],
+    },
+    {
       id: "study-plan",
       heading: "A five-step preparation plan",
       steps: [
@@ -48,7 +100,7 @@ export const cobit7FoundationGuide: ExamGuide = {
         },
         {
           title: "Cover the small areas too",
-          body: "Principles, performance management, tailoring, business case and implementation add up to about a third of the exam.",
+          body: "Principles, performance management, tailoring, business case and implementation add up to about a third of the exam. Performance management alone is 10%, more than twice its COBIT 2019 weight.",
         },
         {
           title: "Practise with timed tests",
@@ -75,6 +127,14 @@ export const cobit7FoundationGuide: ExamGuide = {
     },
     { question: "What is the pass mark?", answer: "65%." },
     {
+      question: "What does the COBIT 7 Foundation exam cost?",
+      answer: "US$190 for ISACA members and US$250 for non-members (checked on 23 December 2026).",
+    },
+    {
+      question: "Can I still take the COBIT 2019 Foundation exam?",
+      answer: "Yes. ISACA sells it until 30 June 2027. New starters should prepare for COBIT 7.",
+    },
+    {
       question: "How is the exam taken?",
       answer: "Online with remote proctoring.",
     },
@@ -85,10 +145,10 @@ export const cobit7FoundationGuide: ExamGuide = {
     },
   ],
   seo: {
-    title: "COBIT 7 Foundation Exam Guide 2026: Areas, Format & Study Plan",
+    title: "COBIT 7 Foundation Exam: Changes from COBIT 2019, Cost & Study Plan",
     description:
-      "ISACA COBIT 7 Foundation guide: 75 questions in 2 hours, 65% to pass, all eight exam areas with weights, common mistakes and a study plan.",
+      "What changed from COBIT 2019 to COBIT 7, all eight exam areas with old and new weights, exam cost, booking rules and a study plan for the Foundation exam.",
   },
   published: "2026-11-30",
-  updated: "2026-11-30",
+  updated: "2026-12-23",
 };
