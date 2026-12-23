@@ -38,7 +38,7 @@ export const coupons: CourseCoupon[] = [
   { coursePath: "/course/ai-200-practice-tests-2026-ex-az-204-azure-ai-developer/", code: "START-AI200", ...FREE_NOV_2026 },
   // Added 2026-12-14: coupons created directly in Udemy (DP-700 link moved to the new course).
   { coursePath: "/course/dp-700-practice-exams-microsoft-fabric-data-engineer-e/", code: "START-DP700NEW", kind: "free", maxUses: 100, endsAt: "2027-01-07T11:34:00Z", lastDay: "2027-01-06" },
-  { coursePath: "/course/saa-c03-practice-exams-aws-solutions-architect/", code: "START-SAAC03", kind: "free", maxUses: 100, endsAt: "2026-12-31T22:17:00Z", lastDay: "2026-12-31" },
+  { coursePath: "/course/saa-c03-practice-exams-aws-solutions-architect/", code: "START-SAAC03-JAN", kind: "free", maxUses: 100, endsAt: "2027-01-23T08:22:00Z", lastDay: "2027-01-22" },
   { coursePath: "/course/aip-c01-practice-exams-aws-generative-ai-developer/", code: "START-AIPC01", ...FREE_NOV_2026 },
   { coursePath: "/course/cs0-004-practice-exams-comptia-cysa-v4-ex-cs0-003/", code: "START-CYSA4", ...FREE_NOV_2026 },
   { coursePath: "/course/aigp-practice-exams-iapp-ai-governance-professional/", code: "START-AIGP", ...FREE_NOV_2026 },
