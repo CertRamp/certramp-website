@@ -39,8 +39,8 @@ export default function HomePage() {
     .map((slug) => getCertification(slug))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
   const freeTestCert = getFirstFreeTest();
-  // Quick picks under the hero search: frequently searched exams that exist in the catalogue.
-  const popular = ["sc-200", "az-104", "isc2-cissp", "prince2-7-foundation", "aws-saa-c03"]
+  // Quick picks under the hero search: featured exams that exist in the catalogue.
+  const popular = ["prince2-7-foundation", "sc-200", "iapp-cipm", "iapp-cipp-e", "palo-alto-netsec-pro"]
     .map((slug) => getCertification(slug))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
   const faqItems = allGlobalFaqItems().filter((i) => homeFaqQuestions.includes(i.question));
