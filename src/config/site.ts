@@ -1,5 +1,4 @@
 import { legalPages } from "./legal";
-import { P } from "@/lib/placeholder";
 
 /**
  * Global site configuration.
@@ -29,7 +28,7 @@ export const siteConfig = {
 
   /** Optional social profiles. Remove entries you don't use; nothing is shown while a value is a placeholder. */
   social: {
-    linkedin: P("LinkedIn page URL (optional)"),
+    linkedin: "https://www.linkedin.com/company/certramp-learning/",
   },
 } as const;
 

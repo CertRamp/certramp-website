@@ -20,6 +20,8 @@ import { getCourseData, readinessPath } from "@/lib/course-data";
 import { formatDate } from "@/lib/format";
 import { quizSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
+import { siteConfig } from "@/config/site";
+import { isPlaceholder } from "@/lib/placeholder";
 
 type Params = { slug: string };
 
@@ -197,6 +199,15 @@ export default async function PracticeQuestionsPage({ params }: { params: Promis
         <SectionHeader id="more-title" eyebrow="Keep preparing" title={`More ${cert.name} preparation`} />
         <StudyResources cert={cert} current="questions" className="mt-10" />
         <NewsletterSignup location="practice-questions" className="mt-10 max-w-xl rounded-[var(--radius-card)] border border-line bg-white p-6" />
+        {!isPlaceholder(siteConfig.social.linkedin) && (
+          <p className="mt-6 max-w-xl text-sm text-muted">
+            Want one more question every week? We post a new exam question every Tuesday on{" "}
+            <a className="font-semibold text-accent-600 hover:underline" href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            .
+          </p>
+        )}
       </Section>
 
       <AuthorSection tone="white" certSlug={cert.slug} location="questions" />
