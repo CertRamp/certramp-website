@@ -122,6 +122,13 @@ export function SiteFooter() {
                 />
               </li>
             )}
+            {!isPlaceholder(siteConfig.social.linkedin) && (
+              <li>
+                <a className="hover:text-white" href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer">
+                  <ByLang en="Follow us on LinkedIn" de="Folge uns auf LinkedIn" />
+                </a>
+              </li>
+            )}
             <li>
               {isPlaceholder(siteConfig.contact.email) ? (
                 <span className="text-xs">
