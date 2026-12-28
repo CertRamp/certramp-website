@@ -52,6 +52,18 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
   const { guide, cert, exam } = data;
   const path = guidePath(cert.slug);
   const resources = getResources(cert.slug);
+  // Related guides: rotate through the same category (the guides after this one, wrapping around) so every
+  // guide receives internal links, not only the first few. Same-vendor guides come first.
+  const categoryGuides = getAllGuides().filter((g) => g.cert.categoryId === cert.categoryId);
+  const ownIndex = categoryGuides.findIndex((g) => g.cert.slug === cert.slug);
+  const rotatedGuides = [...categoryGuides.slice(ownIndex + 1), ...categoryGuides.slice(0, Math.max(ownIndex, 0))].filter(
+    (g) => g.cert.slug !== cert.slug,
+  );
+  const relatedGuides = [
+    ...rotatedGuides.filter((g) => g.cert.vendorKey === cert.vendorKey).slice(0, 3),
+    ...rotatedGuides.filter((g) => g.cert.vendorKey !== cert.vendorKey),
+    ...rotatedGuides.filter((g) => g.cert.vendorKey === cert.vendorKey).slice(3),
+  ].slice(0, 6);
   const toc = [
     ...(guide.whoFor ? [{ id: "who-for", heading: `Who the ${cert.name} is for` }] : []),
     { id: "exam-facts", heading: "Exam facts" },
@@ -236,6 +248,20 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
       <Section tone="surface" labelledBy="more-title">
         <SectionHeader id="more-title" eyebrow="Keep preparing" title={`More ${cert.name} preparation`} />
         <StudyResources cert={cert} current="guide" className="mt-10" />
+        {relatedGuides.length > 0 && (
+          <div className="mt-10">
+            <h3 className="font-display text-lg font-semibold">Related exam guides</h3>
+            <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedGuides.map((g) => (
+                <li key={g.cert.slug}>
+                  <Link href={guidePath(g.cert.slug)} className="font-semibold text-accent-600 hover:underline">
+                    {g.cert.name} exam guide
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <NewsletterSignup location="guide" className="mt-10 max-w-xl rounded-[var(--radius-card)] border border-line bg-white p-6" />
       </Section>
 
